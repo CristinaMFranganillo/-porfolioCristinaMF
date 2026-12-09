@@ -1,0 +1,485 @@
+<a class="skip" routerLink="/" fragment="main">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" routerLink="/" fragment="inicio" aria-label="Cristina Martínez Franganillo, ir al inicio">
+      <span class="tag" aria-hidden="true">&lt;cmf/&gt;</span>
+      <span class="full">Cristina Martínez Franganillo</span>
+    </a>
+    <div class="top-right">
+      <nav aria-label="Principal">
+        <ul>
+          <li class="hide-sm"><a routerLink="/" fragment="como-trabajo">Cómo trabajo</a></li>
+          <li><a routerLink="/" fragment="trabajo">Casos</a></li>
+          <li class="hide-sm"><a routerLink="/" fragment="trayectoria">Trayectoria</a></li>
+          <li><a routerLink="/" fragment="contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <button class="theme-btn" type="button" (click)="theme.toggle()" aria-label="Cambiar entre tema claro y oscuro">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <h1 id="hero-title">Diseño la interfaz y la <span class="hl">programo</span>. <span class="tagc" aria-hidden="true">&lt;/&gt;</span></h1>
+      <p class="lede">Soy <strong>Frontend UX/UI &amp; Design Systems Engineer</strong>. Convierto un documento funcional en un producto diseñado en Figma y programado en <strong>Angular</strong>, con la IA como apoyo en el análisis. Accesible por defecto (WCAG&nbsp;2.2&nbsp;AA).</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" routerLink="/" fragment="trabajo">Ver casos de estudio</a>
+        <a class="btn btn-ghost" href="/CV_Cristina_Martinez_Franganillo.pdf" download>Descargar CV <span class="c-cv-meta">PDF</span></a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="ha-figure">
+        <span class="ha-panel" aria-hidden="true"></span>
+        <img class="ha-portrait" src="/retrato-ilustrado-800.webp"
+             srcset="/retrato-ilustrado-480.webp 480w, /retrato-ilustrado-800.webp 800w"
+             sizes="(min-width: 980px) 380px, 300px" width="800" height="952" fetchpriority="high"
+             alt="Retrato ilustrado de Cristina Martínez Franganillo">
+      </div>
+      <div class="ha-chip ha-1" aria-hidden="true"><span class="ha-k">01 · funcional</span><span class="ha-doc"><i></i><i></i><i></i><i></i></span></div>
+      <div class="ha-chip ha-2" aria-hidden="true"><span class="ha-k">02 · Figma</span><span class="ha-frame"><i></i><i></i><i></i></span></div>
+      <div class="ha-chip ha-3" aria-hidden="true"><span class="ha-k">03 · Angular</span><code>&lt;app-tramite /&gt;</code></div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <ul>
+      <li><strong class="num">13 + 3 <em>años</em></strong><span>13 dirigiendo mi estudio de diseño y 3 diseñando y programando producto digital</span></li>
+      <li><strong>horas<em>,</em> no semanas</strong><span>del documento funcional a un diseño completo y documentado</span></li>
+      <li><strong class="num">4</strong><span>demos interactivas que puedes probar aquí mismo, en escritorio, tablet y móvil</span></li>
+      <li><strong>AA</strong><span>trabajo con WCAG 2.1 / 2.2 desde el primer boceto, no como revisión final</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="block como" id="como-trabajo" aria-labelledby="como-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="path" aria-hidden="true">cómo trabajo</span>
+      <h2 id="como-title">Del documento funcional al producto, sin perder el hilo</h2>
+      <p>Mi punto fuerte es el recorrido completo: analizo, diseño, documento y programo. Uso Claude como compañero de análisis; las decisiones de producto y de diseño son mías.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Analizar</h3><p>Desmonto el funcional con Claude: perfiles, permisos, estados y reglas. Detecto huecos y riesgos antes de dibujar nada.</p></li>
+      <li><h3>Diseñar</h3><p>Diseño en Figma sobre el design system, con estados de error, vacío y carga, y prototipos navegables.</p></li>
+      <li><h3>Documentar</h3><p>Cada pantalla queda ligada al requisito que cubre, con las decisiones pendientes y su impacto. Desarrollo no tiene que adivinar.</p></li>
+      <li><h3>Programar</h3><p>Programo en Angular y TypeScript, y me adapto a otros stacks cuando el proyecto lo pide. Con Claude Code vía MCP paso de <code>frame</code> a <code>componente</code> y reviso la accesibilidad antes de publicar.</p></li>
+    </ol>
+    <div class="proof">
+      <div class="proof-txt">
+        <span class="case-no">ejemplo reciente · portal interno de trámites de RR. HH.</span>
+        <p>Convertí un funcional técnico en un diseño completo y documentado <b>en horas</b>. Es un proyecto interno, así que no muestro pantallas: cuento el proceso y las cifras.</p>
+      </div>
+      <ul class="proof-stats">
+        <li><strong>6</strong><span>perfiles con permisos distintos</span></li>
+        <li><strong>70+</strong><span>pantallas con estados y errores</span></li>
+        <li><strong>100&nbsp;%</strong><span>requisitos trazados a su pantalla</span></li>
+        <li><strong>12</strong><span>riesgos detectados antes de programar</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="trabajo" aria-labelledby="trabajo-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="path" aria-hidden="true">casos de estudio</span>
+      <h2 id="trabajo-title">Tres proyectos, del análisis a producción</h2>
+      <p>Son productos internos en los que he trabajado: recreo las interfaces con datos ficticios, pero el proceso y las decisiones son reales.</p>
+    </div>
+
+    <nav class="case-index" aria-label="Resumen de los casos">
+      <a routerLink="/" fragment="c1"><span class="ci-n">01</span><b>Asistente IA de planificación</b><span>UX conversacional · respuestas comparables y reservables</span><em>Demo interactiva</em></a>
+      <a routerLink="/" fragment="c2"><span class="ci-n">02</span><b>Intranet de gestión y cobros</b><span>Pantallas densas, filtros, fichas y tablas con columnas fijas</span><em>Demo interactiva</em></a>
+      <a routerLink="/" fragment="c3"><span class="ci-n">03</span><b>Design system multiempresa</b><span>Tokens semánticos en Figma y en código · tres marcas, una librería</span><em>Demo interactiva</em></a>
+    </nav>
+
+    <!-- Caso 1 · asistente IA -->
+    <article class="case" aria-labelledby="c1">
+      <div class="plate">
+        <div class="card-head">
+          <span class="file"><i aria-hidden="true"><b></b><b></b><b></b></i>asistente-ia</span>
+          <div class="tabs" role="tablist" appTabs aria-label="Pantallas del asistente">
+            <button role="tab" id="c1-s" aria-selected="false" aria-controls="c1-ps" tabindex="-1">inicio</button>
+            <button role="tab" id="c1-v" aria-selected="true" aria-controls="c1-pv">chat</button>
+            <button role="tab" id="c1-r" aria-selected="false" aria-controls="c1-pr" tabindex="-1">proactivo</button>
+            <button role="tab" id="c1-t" aria-selected="false" aria-controls="c1-pt" tabindex="-1">reservas</button>
+            <button role="tab" id="c1-c" aria-selected="false" aria-controls="c1-pc" tabindex="-1">código</button>
+          </div>
+        </div>
+        <div class="plate-body">
+          <div role="tabpanel" id="c1-ps" aria-labelledby="c1-s" tabindex="0" hidden><p class="sr">Pantalla de inicio del asistente: se elige el tipo de actividad antes de escribir.</p>
+            <div class="ai" aria-hidden="true">
+              <div class="ai-top"><span class="ai-title">Chat</span><span class="ai-hint">sin tipo seleccionado</span></div>
+              <div class="start">
+                <b>¿Con qué quieres empezar?</b>
+                <span class="ai-hint">Elige un tipo de actividad para que el asistente interprete tu petición y consulte la disponibilidad correcta.</span>
+                <div class="types"><span>Revisión</span><span>Visita técnica</span><span class="on">Revisión prioritaria</span><span>Prueba previa</span></div>
+              </div>
+              <div class="composer locked"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-1px;margin-right:4px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Primero selecciona un tipo de actividad</span></div>
+              <span class="ai-hint" style="text-align:center">El asistente interpreta cliente, trabajadores, centro, fecha, hora y restricciones, y consulta la disponibilidad real.</span>
+            </div>
+          </div>
+          <div role="tabpanel" id="c1-pv" aria-labelledby="c1-v" tabindex="0"><p class="sr">Conversación de ejemplo: el asistente devuelve tres opciones de cita con su porcentaje de ajuste y el motivo de lo que no coincide.</p>
+            <div class="ai" aria-hidden="true">
+              <div class="ai-top"><span class="ai-title">Chat <span class="ai-type">Revisión prioritaria</span></span><span class="ai-hint">datos ficticios</span></div>
+              <p class="bubble me">Busca cita para Metalúrgica Guadiana en la sede Norte el 14 de junio por la mañana.</p>
+              <p class="bubble bot">Estas son las opciones ordenadas por coincidencia con tu petición:</p>
+              <div class="opts">
+                <div class="opt best">
+                  <h4>Opción 1 <span>recomendada</span></h4>
+                  <ul><li>14 jun · 08:00</li><li>Sede Norte</li><li>Lucía Prieto</li></ul>
+                  <div class="fit">Ajuste <b>96 %</b><i style="--w:96%"></i></div>
+                  <span class="why ok">Cumple todos los criterios</span>
+                  <span class="go">Confirmar</span>
+                </div>
+                <div class="opt">
+                  <h4>Opción 2</h4>
+                  <ul><li>14 jun · 11:30</li><li>Sede Norte</li><li>Andrés Gil</li></ul>
+                  <div class="fit">Ajuste <b>72 %</b><i style="--w:72%"></i></div>
+                  <span class="why">Fuera de la franja de mañana preferida</span>
+                  <span class="go">Confirmar</span>
+                </div>
+                <div class="opt">
+                  <h4>Opción 3</h4>
+                  <ul><li>15 jun · 08:30</li><li>Sede Sur</li><li>Lucía Prieto</li></ul>
+                  <div class="fit">Ajuste <b>48 %</b><i style="--w:48%;--c:var(--spec)"></i></div>
+                  <span class="why">Otro día y otro centro</span>
+                  <span class="go">Confirmar</span>
+                </div>
+              </div>
+              <div class="done"><b aria-hidden="true">✓</b><span><b>Cita reservada.</b> 14 de junio a las 08:00 en la sede Norte. Queda como reserva temporal 15 min hasta que la confirmes.</span></div>
+              <div class="composer"><span>Escribe un mensaje…</span><kbd>Enter</kbd></div>
+            </div>
+          </div>
+          <div role="tabpanel" id="c1-pr" aria-labelledby="c1-r" tabindex="0" hidden><p class="sr">Acciones recomendadas: tarjetas por cliente con prioridad, contexto y una propuesta.</p>
+            <div class="ai" aria-hidden="true">
+              <div class="ai-top"><span class="ai-title">Acciones recomendadas</span><span class="ai-hint">3 pendientes</span></div>
+              <div class="recs">
+                <div class="rec"><b>METALÚRGICA GUADIANA</b><div class="tags"><span class="tg hi">Alta</span><span class="tg pro">Proactivo</span></div><div class="ctx">Revisiones periódicas próximas a vencer<strong>18 trabajadores</strong></div><p>Agrupar en un bloque el martes con 6 citas.</p><span class="go2">Generar opciones →</span></div>
+                <div class="rec"><b>FRUTAS VEGAS ALTAS</b><div class="tags"><span class="tg md">Media</span><span class="tg pro">Reactivo</span></div><div class="ctx">Bolsa de revisiones contratada<strong>12 sin planificar</strong></div><p>Repartir en dos mañanas antes de fin de mes.</p><span class="go2">Generar opciones →</span></div>
+                <div class="rec"><b>TRANSPORTES SIERRA SUR</b><div class="tags"><span class="tg lo">Baja</span><span class="tg pro">Proactivo</span></div><div class="ctx">Altas recientes sin revisión inicial<strong>4 conductores</strong></div><p>Proponer citas en el centro más cercano.</p><span class="go2">Generar opciones →</span></div>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="c1-pt" aria-labelledby="c1-t" tabindex="0" hidden><p class="sr">Reservas temporales con cuenta atrás; las que están a punto de caducar se resaltan.</p>
+            <div aria-hidden="true" class="ranges" aria-label="Filtrar por caducidad"><span class="on">&lt; 15 min</span><span>&lt; 1 h</span><span>&lt; 4 h</span><span>&lt; 48 h</span></div>
+            <div class="res-wrap" aria-hidden="true">
+              <table class="res">
+                <caption class="sr">Reservas temporales de ejemplo con su tiempo hasta caducar</caption>
+                <thead><tr><th scope="col">Reserva</th><th scope="col">Cliente</th><th scope="col">Fecha</th><th scope="col">Caduca en</th><th scope="col">Acción</th></tr></thead>
+                <tbody>
+                  <tr><td>R-3041</td><td>Metalúrgica Guadiana</td><td>14 jun · 08:00</td><td class="cd urg">00:04:12</td><td class="act"><span class="c">Confirmar</span><span>Liberar</span></td></tr>
+                  <tr><td>R-3038</td><td>Frutas Vegas Altas</td><td>16 jun · 09:30</td><td class="cd urg">00:11:47</td><td class="act"><span class="c">Confirmar</span><span>Liberar</span></td></tr>
+                  <tr><td>R-3035</td><td>Transportes Sierra Sur</td><td>17 jun · 08:30</td><td class="cd">00:42:18</td><td class="act"><span class="c">Confirmar</span><span>Liberar</span></td></tr>
+                  <tr><td>R-3029</td><td>Cerámicas del Zújar</td><td>20 jun · 10:00</td><td class="cd">03:15:02</td><td class="act"><span class="c">Confirmar</span><span>Liberar</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div role="tabpanel" id="c1-pc" aria-labelledby="c1-c" tabindex="0" hidden>
+<pre class="code"><code [innerHTML]="code['c1']"></code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="case-info">
+        <div><span class="case-no">caso 01 · UX conversacional con IA</span><h3 id="c1">Asistente IA para planificar citas</h3></div>
+        <p class="tagline">Diseñé un asistente que entiende peticiones en lenguaje natural, consulta la agenda real y devuelve opciones comparables listas para reservar.</p>
+        <dl class="ficha">
+          <div><dt>Rol</dt><dd>Diseño UX/UI</dd></div>
+          <div><dt>Año</dt><dd class="num">2026</dd></div>
+          <div><dt>Herramientas</dt><dd>Figma · componentes y variantes</dd></div>
+          <div><dt>Usuarios</dt><dd>Equipo interno de planificación</dd></div>
+        </dl>
+        <dl class="story">
+          <div><dt>problema</dt><dd>Planificar una cita obligaba a cruzar en varias pantallas cliente, trabajadores, centro, fecha, profesional y restricciones. Un chat de texto libre no bastaba: la IA necesitaba contexto y el usuario, respuestas que pudiera comparar.</dd></div>
+          <div><dt>qué hice</dt><dd>Diseñé el flujo completo: inicio guiado, conversación, acciones recomendadas, reservas temporales, trazabilidad e historial, con sus estados, errores y confirmaciones como componentes.</dd></div>
+          <div><dt>decisión</dt><dd>Opté por respuestas estructuradas en vez de párrafos: cada opción es una tarjeta con su porcentaje de ajuste y el motivo de lo que no coincide. Además, hice que el usuario elija el tipo de actividad antes de escribir, para reducir la ambigüedad desde el diseño.</dd></div>
+        </dl>
+        <p class="result">Conseguí que buscar, comparar y reservar sea un solo flujo, sin salir de la conversación.</p>
+        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/asistente">Probar la demo interactiva →</a><a class="btn btn-ghost demo-link" routerLink="/responsive/asistente">Ver en móvil y tablet</a></span>
+      </div>
+    </article>
+
+    <!-- Caso 2 · cobros -->
+    <article class="case" aria-labelledby="c2">
+      <div class="plate">
+        <div class="card-head">
+          <span class="file"><i aria-hidden="true"><b></b><b></b><b></b></i>gestion-cobros</span>
+          <div class="tabs" role="tablist" appTabs aria-label="Pantallas de la aplicación de gestión">
+            <button role="tab" id="c2-v" aria-selected="true" aria-controls="c2-pv">bandeja</button>
+            <button role="tab" id="c2-f" aria-selected="false" aria-controls="c2-pf" tabindex="-1">ficha</button>
+            <button role="tab" id="c2-k" aria-selected="false" aria-controls="c2-pk" tabindex="-1">componentes</button>
+            <button role="tab" id="c2-c" aria-selected="false" aria-controls="c2-pc" tabindex="-1">código</button>
+          </div>
+        </div>
+        <div class="plate-body">
+          <div role="tabpanel" id="c2-pv" aria-labelledby="c2-v" tabindex="0"><p class="sr">Bandeja de expedientes con filtros, resumen de deuda y acciones masivas.</p>
+            <div class="erp" aria-hidden="true">
+              <div class="erp-bar"><span class="erp-logo">Gestión de cobros</span><span class="erp-nav">Expedientes · Recobro · Ingresos diarios · Importar movimientos</span></div>
+              <div class="erp-body">
+                <div class="erp-h">Expedientes <span class="ai-hint">datos ficticios</span></div>
+                <div class="erp-filters" aria-hidden="true">
+                  <span><small>Gestor</small>Todos ▾</span><span><small>Campaña</small>Octubre ▾</span><span><small>Estado</small>Abierto ▾</span>
+                  <span><small>Zona</small>Todas ▾</span><span><small>Importe (€)</small>Desde – hasta</span><span class="more">+14 filtros</span>
+                </div>
+                <div class="erp-sum"><b class="num">248 expedientes · deuda total 1.284.392,17 €</b><span class="erp-acts"><span>Reasignación múltiple</span><span>Exportar Excel</span></span></div>
+                <div class="res-wrap" aria-hidden="true">
+                  <table class="res">
+                    <caption class="sr">Bandeja de expedientes de ejemplo</caption>
+                    <thead><tr><th scope="col"><span class="cb on"></span></th><th scope="col">Exp.</th><th scope="col">Cliente</th><th scope="col">Provincia</th><th scope="col">Estado</th><th scope="col" style="text-align:right">Deuda</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="cb"></span></td><td>184520</td><td><b>Talleres Ribera S.L.</b></td><td>Badajoz</td><td><span class="est ab">Abierto</span></td><td class="r">1.200,00 €</td></tr>
+                      <tr class="sel"><td><span class="cb on"></span></td><td>184557</td><td><b>Construcciones Alcántara</b></td><td>Cáceres</td><td><span class="est ap">Aplazado</span></td><td class="r">2.073,45 €</td></tr>
+                      <tr><td><span class="cb"></span></td><td>184594</td><td><b>Panadería Hnos. Ruiz</b></td><td>Sevilla</td><td><span class="est ab">Abierto</span></td><td class="r">2.946,90 €</td></tr>
+                      <tr><td><span class="cb"></span></td><td>184631</td><td><b>Clínica Dental Centro</b></td><td>Madrid</td><td><span class="est ju">Jurídico</span></td><td class="r">3.820,35 €</td></tr>
+                      <tr><td><span class="cb"></span></td><td>184668</td><td><b>Transportes Almaraz</b></td><td>Cáceres</td><td><span class="est co">Cobrado</span></td><td class="r">4.693,80 €</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="c2-pf" aria-labelledby="c2-f" tabindex="0" hidden><p class="sr">Ficha de expediente con aviso de baja, indicadores clave y pestañas.</p>
+            <div class="erp" aria-hidden="true">
+              <div class="erp-bar"><span class="erp-logo">Gestión de cobros</span><span class="erp-nav">← Expedientes</span></div>
+              <div class="erp-body">
+                <div class="erp-h">Construcciones Alcántara <span class="num" style="color:var(--ink-soft);font-weight:500">Exp. 184557</span> <span class="est ap">Aplazado</span></div>
+                <div class="warn">⚠ Cliente con una solicitud de baja en curso</div>
+                <div class="kpis">
+                  <div><small>Importe pendiente</small><b class="num">2.073,45 €</b></div>
+                  <div><small>Importe negativo</small><b class="num">0,00 €</b></div>
+                  <div><small>Deuda neta</small><b class="num">2.073,45 €</b></div>
+                  <div><small>Scoring</small><b class="num">1</b></div>
+                </div>
+                <div class="ftabs" aria-hidden="true"><span class="on">Seguimiento</span><span>Fact. pendientes</span><span>Movimientos</span><span>Aplazamientos</span><span>Bajas ⚠</span><span>Reclamaciones</span><span>Logs</span></div>
+                <div class="res-wrap" aria-hidden="true">
+                  <table class="res">
+                    <caption class="sr">Seguimiento del expediente de ejemplo</caption>
+                    <thead><tr><th scope="col">Fecha</th><th scope="col">Actuación</th><th scope="col">Descripción</th><th scope="col" style="text-align:right">Recobrado</th></tr></thead>
+                    <tbody>
+                      <tr><td>05/11/2026</td><td><b>Llamada saliente</b></td><td>Pide aplazar al día 15</td><td class="r">—</td></tr>
+                      <tr><td>03/11/2026</td><td><b>Compromiso de pago</b></td><td>1.000 € antes del 15/11</td><td class="r">—</td></tr>
+                      <tr><td>01/11/2026</td><td><b>Cobro parcial</b></td><td>Transferencia recibida</td><td class="r">500,00 €</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="c2-pk" aria-labelledby="c2-k" tabindex="0" hidden><p class="sr">Componentes de la aplicación: botones, campos, estados, avisos y un modal de confirmación.</p>
+            <div class="kit" aria-hidden="true">
+              <div class="kit-row"><span class="kb p">Botón</span><span class="kb p">+ Botón</span><span class="kb s">Botón</span><span class="kb d">Eliminar</span></div>
+              <div class="kit-row"><span class="kf"><small>Etiqueta</small>Seleccionar ▾</span><span class="kf"><small>Fecha (desde / hasta)</small>Desde – Hasta</span><span class="kf"><small>Importe</small>Desde – Hasta €</span></div>
+              <div class="kit-row"><span class="est ab">Abierto</span><span class="est ap">Aplazado</span><span class="est ju">Jurídico</span><span class="est co">Cobrado</span></div>
+              <div class="kit-al">
+                <span class="al i"><b>Información</b> · Se ha copiado el número de cliente</span>
+                <span class="al o"><b>Guardado</b> · La actuación se ha creado correctamente</span>
+                <span class="al w"><b>Atención</b> · El expediente ya está asignado</span>
+                <span class="al e"><b>Error</b> · No se ha podido guardar. Inténtalo de nuevo</span>
+              </div>
+              <div class="kit-modal"><b>¿Asignar el cliente a la factura?</b><span>Se asignará el cliente Construcciones Alcántara a la factura FP-2026-0012.</span><span class="kit-row" style="justify-content:flex-end"><span class="kb s">Cancelar</span><span class="kb p">Asignar</span></span></div>
+            </div>
+          </div>
+          <div role="tabpanel" id="c2-pc" aria-labelledby="c2-c" tabindex="0" hidden>
+<pre class="code"><code [innerHTML]="code['c4']"></code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="case-info">
+        <div><span class="case-no">caso 02 · intranet de gestión</span><h3 id="c2">Aplicaciones de intranet para gestión y cobros</h3></div>
+        <p class="tagline">Diseño y programo aplicaciones internas con mucha densidad de datos: bandejas con decenas de filtros, fichas con muchas pestañas, acciones masivas y modales, todo con componentes reutilizables.</p>
+        <dl class="ficha">
+          <div><dt>Rol</dt><dd>Diseño UX/UI y frontend</dd></div>
+          <div><dt>Periodo</dt><dd class="num">2023 – hoy</dd></div>
+          <div><dt>Stack</dt><dd>HTML semántico · SCSS · componentes</dd></div>
+          <div><dt>Pantallas</dt><dd>+20 vistas y modales</dd></div>
+        </dl>
+        <dl class="story">
+          <div><dt>problema</dt><dd>Los equipos de administración trabajan todo el día con cientos de expedientes, filtros cruzados e importes. Cada vista nueva se resolvía con estilos a medida y la información importante quedaba enterrada.</dd></div>
+          <div><dt>qué hice</dt><dd>Diseñé el flujo completo de una aplicación de cobros: bandeja de expedientes, ficha de cliente con nueve pestañas, importación de movimientos, ingresos diarios y facturas sin cliente. Lo llevé a componentes globales (filtros, fichas, avisos, modales y DataTables) alineados con los iconos y piezas que ya usaba desarrollo.</dd></div>
+          <div><dt>decisión</dt><dd>Puse lo urgente arriba: avisos de estado y cifras clave en la cabecera de la ficha, importes alineados con números tabulares y acciones masivas siempre visibles. Además, preparé las piezas para que cualquier pantalla nueva se maquete solo con clases y tokens.</dd></div>
+        </dl>
+        <p class="result">Logré pantallas densas que se leen de un vistazo y vistas nuevas que se montan con piezas existentes.</p>
+        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/cobros">Probar la demo interactiva →</a><a class="btn btn-ghost demo-link" routerLink="/demos/cobros/recaptacion">Ver el detalle de la tabla fija</a><a class="btn btn-ghost demo-link" routerLink="/responsive/cobros">Ver en móvil y tablet</a></span>
+      </div>
+    </article>
+
+    <!-- Caso 3 · design system -->
+    <article class="case" aria-labelledby="c3">
+      <div class="plate">
+        <div class="card-head">
+          <span class="file"><i aria-hidden="true"><b></b><b></b><b></b></i>design-system</span>
+          <div class="tabs" role="tablist" appTabs aria-label="Vistas del design system">
+            <button role="tab" id="c3-v" aria-selected="true" aria-controls="c3-pv">fundamentos</button>
+            <button role="tab" id="c3-c" aria-selected="false" aria-controls="c3-pc" tabindex="-1">código</button>
+          </div>
+        </div>
+        <div class="plate-body">
+          <div role="tabpanel" id="c3-pv" aria-labelledby="c3-v" tabindex="0">
+            <div class="ds-grid">
+              <div class="swatches" role="img" aria-label="Tokens de color: primario, primario suave, texto, superficie y error.">
+                <div style="background:var(--ultra);color:var(--on-ultra)">primary</div>
+                <div style="background:var(--ultra-soft);color:var(--ultra)">primary-soft</div>
+                <div style="background:var(--ink);color:var(--paper)">text</div>
+                <div style="background:var(--paper);color:var(--ink);border:1px solid var(--rule)">surface</div>
+                <div style="background:var(--spec-soft);color:var(--spec)">danger</div>
+              </div>
+              <div class="type-scale" aria-label="Escala tipográfica">
+                <div><span class="t">display/32</span><span class="x" style="font-size:2rem">Gestión</span></div>
+                <div><span class="t">title/20</span><span class="x" style="font-size:1.25rem">Fichas de cliente</span></div>
+                <div><span class="t">body/16</span><span class="x" style="font-size:1rem;font-weight:400;letter-spacing:0">Texto de lectura, interlineado 1,6</span></div>
+              </div>
+              <div class="comps" aria-label="Componentes de muestra">
+                <span class="c-btn p">Primario</span>
+                <span class="c-btn s">Secundario</span>
+                <span class="c-chip">Activo</span>
+                <span class="c-alert">Revisión pendiente</span>
+                <span class="c-input">Buscar centro…</span>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="c3-pc" aria-labelledby="c3-c" tabindex="0" hidden>
+<pre class="code"><code [innerHTML]="code['c3']"></code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="case-info">
+        <div><span class="case-no">caso 03 · design system</span><h3 id="c3">Design system para productos SaaS multiempresa</h3></div>
+        <p class="tagline">Creé y hago evolucionar el sistema de diseño que comparten varias aplicaciones de gestión, en Figma y en código.</p>
+        <dl class="ficha">
+          <div><dt>Rol</dt><dd>Creadora y responsable</dd></div>
+          <div><dt>Periodo</dt><dd class="num">2023 – hoy</dd></div>
+          <div><dt>Stack</dt><dd>Figma Variables · SCSS · Angular</dd></div>
+          <div><dt>Consumido por</dt><dd>Apps Angular e intranets</dd></div>
+        </dl>
+        <dl class="story">
+          <div><dt>problema</dt><dd>Cada producto resolvía los mismos patrones (filtros, fichas, avisos, tablas) a su manera, con interfaces incoherentes y estilos duplicados.</dd></div>
+          <div><dt>qué hice</dt><dd>Definí tokens semánticos de color, tipografía y espaciado, monté una librería atómica en Figma con su equivalente en SCSS y Angular, y escribí la documentación de uso.</dd></div>
+          <div><dt>decisión</dt><dd>Nombré los tokens por función (<code>action-primary</code>) y no por valor (<code>blue-600</code>). Así, una marca nueva o un tema oscuro cambian valores sin tocar componentes.</dd></div>
+        </dl>
+        <p class="result">Conseguí una sola fuente de verdad: diseño y desarrollo usan los mismos nombres.</p>
+        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/design-system">Probar la demo interactiva →</a><a class="btn btn-ghost demo-link" routerLink="/responsive/design-system">Ver en móvil y tablet</a></span>
+      </div>
+    </article>
+
+    <div class="more-work">
+      <h3>Otros proyectos</h3>
+      <div class="mw-item"><span class="case-no">proyecto personal · construido en público</span><b>StoryIn: una app que te entrevista para contar tu experiencia</b><p>Diseñé y programé en Angular un prototipo funcional, con tokens en claro y oscuro sincronizados con Figma, accesibilidad revisada a mano y los estados de una app con IA. Lo documenté en LinkedIn, decisión a decisión.</p><ul class="chips"><li class="chip">Angular</li><li class="chip">Figma variables</li><li class="chip">WCAG 2.2 AA</li><li class="chip">Claude Code</li></ul><a class="mw-link" routerLink="/casos/storyin">Ver el caso →</a></div>
+      <div class="mw-item"><span class="case-no">web pública · arquitectura de información</span><b>Rediseño de la web de una consultora</b><p>Replanteé la web alrededor de la plataforma de la empresa y llevé el presupuesto a tres pasos, pidiendo los datos personales al final. Más de 17 plantillas, en escritorio, tablet y móvil.</p><a class="mw-link" routerLink="/demos/web-publica">Probar la demo →</a></div>
+      <div class="mw-item"><span class="case-no">e-learning · IA generativa</span><b>Generador de actividades formativas con IA</b><p>Desarrollé en TypeScript y Vite una plataforma que genera actividades a partir de un tema y un nivel con Gemini API. Hice que el contenido llegue en un esquema JSON cerrado y se valide antes de pintarse, para que la estructura y la accesibilidad siempre las fije el código.</p><ul class="chips"><li class="chip">TypeScript</li><li class="chip">Vite</li><li class="chip">Gemini API</li><li class="chip">SCORM</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block detalles" id="detalles" aria-labelledby="det-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="path" aria-hidden="true">detalles</span>
+      <h2 id="det-title">Los detalles que nadie pide y todos notan</h2>
+      <p>Lo que separa una interfaz correcta de una que se usa a gusto ocho horas al día. Están implementados en las demos.</p>
+    </div>
+    <ul class="det-grid">
+      <li>
+        <div class="det-demo" aria-hidden="true">
+          <div class="mini-sticky"><span class="fixed">Delegación</span><span class="sh"></span><span>Nº</span><span>€</span><span>%</span><span>Nº</span><span>€</span></div>
+        </div>
+        <h3>Columnas y totales fijos</h3>
+        <p>En tablas muy anchas fijo la columna clave, la cabecera y los totales para que no se pierdan al desplazar. La sombra solo aparece cuando hay contenido oculto.</p>
+        <a routerLink="/demos/cobros/recaptacion">Verlo en la demo →</a>
+      </li>
+      <li>
+        <div class="det-demo" aria-hidden="true"><span class="mini-err"><small>Tipo de actuación *</small><i></i><em>Elige el tipo de actuación para continuar.</em></span></div>
+        <h3>Errores que te llevan al sitio</h3>
+        <p>Si un formulario tiene errores, llevo el foco al primer campo inválido con un mensaje que explica cómo corregirlo.</p>
+        <a routerLink="/demos/web-publica" [queryParams]="{ ver: 'errores' }">Verlo en la demo →</a>
+      </li>
+      <li>
+        <div class="det-demo" aria-hidden="true"><span class="mini-kbd"><kbd>←</kbd><kbd>→</kbd><kbd>Esc</kbd><kbd>↑</kbd></span></div>
+        <h3>Todo funciona con teclado</h3>
+        <p>Pestañas con flechas, modales que atrapan y devuelven el foco, tablas desplazables con teclado y atajos en el chat: todo se usa sin ratón.</p>
+        <a routerLink="/demos/cobros/expediente/185334">Verlo en la demo →</a>
+      </li>
+    </ul>
+    <a class="resp-banner" routerLink="/responsive/cobros">
+      <span class="rb-devs" aria-hidden="true"><i class="d"></i><i class="t"></i><i class="m"></i></span>
+      <span class="rb-txt"><b>También pienso en móvil y tablet</b>
+        <span>Diseño y programo las aplicaciones para las tres pantallas: en móvil la tabla de la intranet pasa a tarjetas y los filtros se pliegan, la web sigue su especificación responsive (menú, rejillas y barra inferior) y el asistente apila sus paneles.</span></span>
+      <span class="rb-go">Ver las demos en tres pantallas →</span>
+    </a>
+  </div>
+</section>
+
+<section class="block" id="trayectoria" aria-labelledby="tray-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="path" aria-hidden="true">trayectoria</span>
+      <h2 id="tray-title">Comunicación audiovisual, diseño y código</h2>
+    </div>
+    <ol class="timeline" reversed>
+      <li><span class="yr">2023 – hoy</span><div><b>Diseñadora UX/UI y desarrolladora frontend</b><span class="d">Vitaly</span></div><span class="d full">Design system, flujo Figma ↔ código con Claude Code, rediseño de la suite corporativa y accesibilidad WCAG 2.2.</span></li>
+      <li><span class="yr">2025</span><div><b>Diseño UX/UI avanzado · Docencia FPE</b><span class="d">Hackea tu Futuro · Cema Informática</span></div><span class="d full">Formación en diseño de producto y capacitación como docente de formación profesional.</span></li>
+      <li><span class="yr">2021 – 2023</span><div><b>CFGS Desarrollo de Aplicaciones Web</b><span class="d">IES Albarregas, Mérida</span></div><span class="d full">Formación técnica para dar el salto del diseño al desarrollo frontend profesional.</span></li>
+      <li><span class="yr">2005 – 2018</span><div><b>Fundadora y directora creativa</b><span class="d">Estudio web y de diseño gráfico</span></div><span class="d full">Identidad visual, manuales de marca y portales corporativos, con trato directo con clientes. Ahí aprendí a pensar en sistemas antes de que se llamaran design systems.</span></li>
+      <li><span class="yr">2000 – 2004</span><div><b>Licenciatura en Comunicación Audiovisual</b><span class="d">Universidad de Extremadura</span></div><span class="d full">Base en narrativa visual, composición e imagen.</span></li>
+    </ol>
+
+    <div class="stack-wrap">
+      <div><h3>Frontend</h3><ul class="chips"><li class="chip">Angular</li><li class="chip">TypeScript</li><li class="chip">SCSS modular</li><li class="chip">HTML semántico</li><li class="chip">CSS Grid / Flexbox</li><li class="chip">Vite</li><li class="chip">Git</li></ul></div>
+      <div><h3>Diseño</h3><ul class="chips"><li class="chip">Figma</li><li class="chip">Variables y tokens</li><li class="chip">Prototipado</li><li class="chip">Identidad visual</li><li class="chip">Arquitectura de información</li></ul></div>
+      <div><h3>Calidad e IA</h3><ul class="chips"><li class="chip">WCAG 2.1 / 2.2 AA</li><li class="chip">WAI-ARIA</li><li class="chip">Claude Code (MCP)</li><li class="chip">Gemini API</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block contact" id="contacto" aria-labelledby="contacto-title">
+  <div class="wrap contact-grid">
+    <div class="c-pitch">
+      <span class="path" aria-hidden="true">contacto</span>
+      <h2 id="contacto-title">¿Buscas a alguien que <span class="hl">diseñe y programe</span> tu producto?</h2>
+      <p class="lede">Para un puesto en tu equipo o para un proyecto concreto: cuéntame qué necesitas y lo hablamos.</p>
+      <ul class="c-points">
+        <li>Trabajo en remoto desde Extremadura (CET)</li>
+        <li>Diseño en Figma y programo en Angular</li>
+        <li>Accesibilidad WCAG 2.2 AA desde el primer boceto</li>
+      </ul>
+    </div>
+
+    <div class="c-panel">
+      <div class="c-card">
+        <img src="/retrato-foto.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Cristina Martínez Franganillo">
+        <div><b>Cristina Martínez Franganillo</b><span>Frontend UX/UI · Design Systems</span><span>Extremadura, España · remoto</span></div>
+      </div>
+
+      <div class="c-main">
+        <a class="btn btn-primary c-mail" href="mailto:crisfranganillo1982&#64;gmail.com?subject=Contacto%20desde%20tu%20portfolio">Escríbeme un email <span aria-hidden="true">→</span></a>
+        <div class="c-addr"><span class="val" #mailEl>crisfranganillo1982&#64;gmail.com</span><button class="copy" type="button" (click)="copyMail(mailEl)" aria-label="Copiar email">{{ copyLabel() }}</button></div>
+      </div>
+
+      <div class="c-secondary">
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/cristina-mart%C3%ADnez-franganillo/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a>
+        <a class="btn btn-ghost c-cv" href="/CV_Cristina_Martinez_Franganillo.pdf" download>Descargar CV <span class="c-cv-meta">PDF</span></a>
+      </div>
+
+      <div class="demo-note">
+        <p><b>Demo en directo.</b> Te enseño en una sesión técnica cómo paso un diseño de Figma a código de producción con Claude Code.</p>
+        <a class="demo-ask" href="mailto:crisfranganillo1982&#64;gmail.com?subject=Quiero%20ver%20la%20demo%20en%20directo">Pedir una demo <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="sr" aria-live="polite">{{ copyStatus() }}</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Cristina Martínez Franganillo</span><span>Diseñada en Figma y programada en Angular por mí</span></div>
+</footer>
+
