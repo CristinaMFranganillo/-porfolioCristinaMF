@@ -83,7 +83,7 @@ nav a:hover{color:var(--ink)}
 .facts{border-bottom:1px solid var(--rule);background:var(--sheet)}
 .facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:860px){.facts ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.facts li{padding:var(--s3) var(--s2);border-left:1px solid var(--rule);display:grid;gap:4px}
+.facts li{padding:var(--s3) var(--s2);border-left:1px solid var(--rule);display:grid;gap:4px;align-content:start}
 .facts li:nth-child(odd){border-left:0}
 @media (min-width:860px){.facts li:nth-child(3){border-left:1px solid var(--rule)}}
 @media (max-width:859px){.facts li:nth-child(n+3){border-top:1px solid var(--rule)}}
@@ -503,33 +503,25 @@ app-home, app-caso-storyin {
   h3[id]{scroll-margin-top:96px}
 }
 
-/* retrato ilustrado en el hero: recortado sobre una lámina de acento, con el recorrido funcional → Figma → Angular */
-.hero-art{position:relative;width:min(100%,460px);aspect-ratio:460/500;justify-self:center;--ha-accent:var(--accent,var(--ultra))}
-.ha-figure{position:absolute;inset:0}
-.ha-panel{position:absolute;left:10%;right:4%;top:16%;bottom:0;background-color:var(--ha-accent);border:2px solid var(--rule);
-  background-image:linear-gradient(to right,rgb(255 255 255 / .12) 1px,transparent 1px),linear-gradient(to bottom,rgb(255 255 255 / .12) 1px,transparent 1px);background-size:28px 28px}
-.ha-portrait{position:absolute;left:52%;bottom:0;width:82%;height:auto;transform:translateX(-50%);display:block}
-.ha-chip{position:absolute;z-index:2;display:grid;gap:7px;width:158px;padding:10px 12px;background:var(--sheet);border:2px solid var(--rule);
-  box-shadow:4px 4px 0 var(--rule);animation:ha-float 7s ease-in-out infinite}
-.ha-k{font:500 .6875rem var(--f-mono);color:var(--ink-soft);letter-spacing:.02em}
-.ha-1{left:-28px;top:4%}
-.ha-2{right:-44px;top:44%;animation-delay:-2.3s}
-.ha-3{left:-36px;bottom:9%;animation-delay:-4.6s}
-.ha-doc{display:grid;gap:5px}
-.ha-doc i{display:block;height:4px;background:var(--hair,#D6D6D6)}
-.ha-doc i:nth-child(1){width:70%;background:var(--ink)}.ha-doc i:nth-child(3){width:85%}.ha-doc i:nth-child(4){width:55%}
-.ha-frame{display:grid;grid-template-columns:1fr 1.6fr;grid-template-rows:6px 22px;gap:4px}
-.ha-frame i{display:block;background:var(--accent-soft,var(--ultra-soft));border:1px solid var(--ha-accent)}
-.ha-frame i:first-child{grid-column:1/-1;background:var(--ha-accent)}
-.ha-3 code{font:500 .8125rem var(--f-mono);color:var(--ha-accent);background:none;padding:0}
-@keyframes ha-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){.ha-chip{animation:none}}
-@media (max-width:979px){.ha-1{left:0}.ha-2{right:0}.ha-3{left:0}}
-@media (max-width:559px){
-  .hero-art{aspect-ratio:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-  .ha-figure{position:relative;inset:auto;flex:0 0 100%;max-width:320px;aspect-ratio:460/500;margin:0 auto 12px}
-  .ha-chip{position:static;width:auto;flex:1 1 30%;min-width:96px;animation:none;padding:8px}
-  .ha-k,.ha-3 code{font-size:.625rem;white-space:nowrap}
+/* hero: ficha profesional (identidad y contexto). Las cifras van en la franja .facts, sin repetirse aquí */
+.hero-card{width:min(100%,420px);justify-self:end;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-card,14px);box-shadow:var(--shadow-md,none);overflow:hidden}
+.hc-top{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center;padding:24px}
+.hc-top img{display:block;width:112px;height:140px;object-fit:cover;border-radius:10px}
+.hc-top b{display:block;font-size:var(--t-lg);letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.hc-top span{display:block;margin-top:6px;font-size:var(--t-sm);color:var(--ink-soft);line-height:1.45}
+.hc-meta{margin:0;border-top:1px solid var(--rule)}
+.hc-meta div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:12px 24px;border-bottom:1px solid var(--rule)}
+.hc-meta dt{font:500 var(--t-xs)/1.6 var(--f-mono);color:var(--ink-soft);padding-top:1px}
+.hc-meta dd{margin:0;font-size:var(--t-sm);line-height:1.5}
+.hc-links{display:flex;gap:24px;padding:14px 24px;background:var(--subtle,var(--paper))}
+.hc-links a{font-size:var(--t-sm);font-weight:500;color:var(--ink);text-decoration:none}
+.hc-links a:hover{color:var(--accent,var(--ultra));text-decoration:underline}
+@media (max-width:979px){.hero-card{justify-self:start}}
+@media (max-width:479px){
+  .hc-top{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px}
+  .hc-top img{width:72px;height:90px}
+  .hc-meta div{grid-template-columns:1fr;gap:2px;padding:10px 16px}
+  .hc-links{padding:12px 16px}
 }
 
 /* tarjeta de contacto con la foto real (la foto ya viene en b/n: sin filter, para no apagar el calco) */

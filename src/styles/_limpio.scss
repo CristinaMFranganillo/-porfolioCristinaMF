@@ -59,11 +59,6 @@
   .hero h1 .tagc{display:none}
   .lede{color:var(--ink-soft)}
   .lede strong{color:var(--ink);font-weight:600}
-  .ha-panel{border:0;border-radius:24px;background-color:var(--accent-soft);
-    background-image:radial-gradient(120% 80% at 70% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%);background-size:auto}
-  .ha-chip{border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow-md);background:var(--sheet)}
-  .ha-doc i{border-radius:2px}
-  .ha-frame i{border-radius:3px}
 
   /* botones */
   .btn{border-radius:10px;border-width:1px;font-weight:500;height:44px;transition:background-color .16s ease,border-color .16s ease,transform .16s cubic-bezier(.23,1,.32,1)}
