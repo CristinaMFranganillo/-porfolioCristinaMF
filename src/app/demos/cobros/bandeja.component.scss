@@ -69,6 +69,9 @@ tfoot .c-cli{font-weight:600;color:var(--ink-soft)}
 .c-sum{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .c-sum p{margin:0}
 .c-sort .dk-select{height:34px;width:auto;border-radius:8px}
+/* Selectores de la barra (registros por página y orden en móvil): miden lo que su opción elegida.
+   Los de la rejilla de filtros mantienen el ancho de su columna para leerse alineados. */
+@supports (field-sizing: content){.dk-select.sm,.c-sort .dk-select{field-sizing:content;max-inline-size:100%}}
 .c-active{display:flex;justify-content:space-between;align-items:center;background:var(--ultra-soft);color:var(--ultra);border-radius:8px;padding:4px 4px 4px 12px;margin-bottom:8px;font-weight:500}
 .c-sel{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 .c-sel-acts{display:flex;gap:6px}

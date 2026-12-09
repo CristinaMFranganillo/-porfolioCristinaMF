@@ -47,6 +47,8 @@ nav button.on{background:var(--ultra-soft);color:var(--ultra)}
 .composer textarea{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;resize:none;padding:6px;min-width:0}
 .composer textarea:focus{outline:none}
 .composer textarea:disabled{cursor:not-allowed}
+/* La caja crece con el texto entre 2 y 8 líneas y después desplaza (12px = su padding vertical). Sin soporte, se queda en rows="2". */
+@supports (field-sizing: content){.composer textarea{field-sizing:content;min-block-size:calc(2lh + 12px);max-block-size:calc(8lh + 12px)}}
 .foot{margin:0;text-align:center;font-size:.75rem;color:var(--ink-soft)}
 .lead{margin:0;color:var(--ink-soft);max-width:65ch}
 .recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}

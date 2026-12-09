@@ -127,9 +127,6 @@
   .contact h2 .hl{color:var(--accent)}
   .c-panel{box-shadow:var(--shadow-md);overflow:hidden}
   .c-panel > * + *{border-top:1px solid var(--rule)}
-  .c-panel .c-card{border:0;box-shadow:none}
-  .c-card img{box-shadow:none;border-radius:12px}
-  .c-points li::before{background:var(--accent);border-radius:50%;width:8px;height:8px}
   .demo-note{background:var(--accent-soft);color:var(--ink)}
   .demo-ask{color:var(--accent);text-decoration:none}
   .demo-ask:hover{text-decoration:underline}

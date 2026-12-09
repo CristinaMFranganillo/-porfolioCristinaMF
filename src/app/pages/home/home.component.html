@@ -56,8 +56,8 @@
 <div class="facts">
   <div class="wrap">
     <ul>
-      <li><strong class="num">15+ <em>años</em></strong><span>entre diseño y desarrollo: 13 dirigiendo mi estudio y, desde 2023, producto digital en Angular</span></li>
-      <li><strong class="num">70+</strong><span>pantallas diseñadas, documentadas y programadas en mi último proyecto</span></li>
+      <li><strong class="num count" style="--to: 15"><span class="count-val">15</span>+ <em>años</em></strong><span>entre diseño y desarrollo: 13 dirigiendo mi estudio y, desde 2023, producto digital en Angular</span></li>
+      <li><strong class="num count" style="--to: 70"><span class="count-val">70</span>+</strong><span>pantallas diseñadas, documentadas y programadas en mi último proyecto</span></li>
       <li><strong>días<em>,</em></strong><span>no semanas, de Figma a código de producción con Claude Code conectado a los repositorios</span></li>
       <li><strong>WCAG 2.2 <em>AA</em></strong><span>accesibilidad desde el primer boceto, no como revisión final</span></li>
     </ul>
@@ -412,6 +412,12 @@
         <p>Pestañas con flechas, modales que atrapan y devuelven el foco, tablas desplazables con teclado y atajos en el chat: todo se usa sin ratón.</p>
         <a routerLink="/demos/cobros/expediente/185334">Verlo en la demo →</a>
       </li>
+      <li>
+        <div class="det-demo" aria-hidden="true"><span class="mini-grow"><span><span>Busca cita el martes</span><span>por la mañana en la sede Norte</span></span><b>Enviar</b></span></div>
+        <h3>Campos que crecen con el texto</h3>
+        <p>La caja del chat se alarga mientras escribes hasta un tope y después desplaza; los selectores miden lo que su opción elegida. Sin huecos ni textos cortados.</p>
+        <a routerLink="/demos/asistente">Verlo en la demo →</a>
+      </li>
     </ul>
     <a class="resp-banner" routerLink="/responsive/cobros">
       <span class="rb-devs" aria-hidden="true"><i class="d"></i><i class="t"></i><i class="m"></i></span>
@@ -450,19 +456,9 @@
       <span class="path" aria-hidden="true">contacto</span>
       <h2 id="contacto-title">¿Buscas a alguien que <span class="hl">diseñe y programe</span> tu producto?</h2>
       <p class="lede">Para un puesto en tu equipo o para un proyecto concreto: cuéntame qué necesitas y lo hablamos.</p>
-      <ul class="c-points">
-        <li>Trabajo en remoto desde Extremadura (CET)</li>
-        <li>Diseño en Figma y programo en Angular</li>
-        <li>Accesibilidad WCAG 2.2 AA desde el primer boceto</li>
-      </ul>
     </div>
 
     <div class="c-panel">
-      <div class="c-card">
-        <img src="/retrato-foto-240.webp" srcset="/retrato-foto-240.webp 240w, /retrato-foto-480.webp 480w" sizes="88px" width="240" height="300" loading="lazy" decoding="async" alt="">
-        <div><b>Cristina Martínez Franganillo</b><span>Frontend UX/UI · Design Systems</span><span>Extremadura, España · remoto</span></div>
-      </div>
-
       <div class="c-main">
         <a class="btn btn-primary c-mail" href="mailto:crisfranganillo1982&#64;gmail.com?subject=Contacto%20desde%20tu%20portfolio">Escríbeme un email <span aria-hidden="true">→</span></a>
         <div class="c-addr"><span class="val" #mailEl>crisfranganillo1982&#64;gmail.com</span><button class="copy" type="button" (click)="copyMail(mailEl)" aria-label="Copiar email">{{ copyLabel() }}</button></div>
