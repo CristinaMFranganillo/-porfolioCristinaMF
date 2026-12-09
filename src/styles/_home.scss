@@ -4,15 +4,20 @@ app-home, app-caso-storyin {
 /* cabecera */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:64px}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .mark .tag{font-family:var(--f-mono);font-weight:500;color:var(--ultra)}
 .top-right{display:flex;align-items:center;gap:var(--s2);min-width:0}
-nav ul{display:flex;gap:4px 20px;list-style:none;margin:0;padding:0}
-nav a{color:var(--ink-soft);text-decoration:none;font-size:var(--t-sm);font-weight:500;padding:8px 0}
+nav ul{display:flex;align-items:center;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav a{color:var(--ink-soft);text-decoration:none;font-size:var(--t-sm);font-weight:500;display:inline-flex;align-items:center;height:36px}
 nav a:hover{color:var(--ink)}
 .theme-btn{border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:var(--radius);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none}
 .theme-btn:hover{border-color:var(--ink-soft)}
-@media (max-width:640px){nav .hide-sm{display:none}.mark .full{display:none}}
+.mark .short{display:none}
+@media (max-width:640px){nav .hide-sm{display:none}.mark .full{display:none}.mark .short{display:inline}}
+@media (max-width:420px){.mark .tag{display:none}}
+/* Acción principal siempre a la vista: «Contacto» como botón discreto, no como un enlace más */
+nav a.nav-cta{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--sheet);color:var(--ink)}
+nav a.nav-cta:hover{border-color:var(--ink-soft)}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}

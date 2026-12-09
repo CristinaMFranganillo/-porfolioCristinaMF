@@ -5,6 +5,7 @@
     <a class="mark" routerLink="/" fragment="inicio" aria-label="Cristina Martínez Franganillo, ir al inicio">
       <span class="tag" aria-hidden="true">&lt;cmf/&gt;</span>
       <span class="full">Cristina Martínez Franganillo</span>
+      <span class="short" aria-hidden="true">Cristina M. F.</span>
     </a>
     <div class="top-right">
       <nav aria-label="Principal">
@@ -12,10 +13,10 @@
           <li class="hide-sm"><a routerLink="/" fragment="como-trabajo">Cómo trabajo</a></li>
           <li><a routerLink="/" fragment="trabajo">Casos</a></li>
           <li class="hide-sm"><a routerLink="/" fragment="trayectoria">Trayectoria</a></li>
-          <li><a routerLink="/" fragment="contacto">Contacto</a></li>
+          <li><a class="nav-cta" routerLink="/" fragment="contacto">Contacto</a></li>
         </ul>
       </nav>
-      <button class="theme-btn" type="button" (click)="theme.toggle()" aria-label="Cambiar entre tema claro y oscuro">
+      <button class="theme-btn" type="button" (click)="theme.toggle()" aria-label="Tema oscuro" [attr.aria-pressed]="theme.isDark()" title="Cambiar tema">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
       </button>
     </div>

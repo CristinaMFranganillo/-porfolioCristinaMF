@@ -40,6 +40,8 @@
   .mark .tag{font-family:var(--f-mono);font-size:.875rem;color:var(--accent)}
   nav a{color:var(--ink-soft);text-decoration:none;font-size:var(--t-sm);font-weight:500}
   nav a:hover{color:var(--ink)}
+  nav a.nav-cta{color:var(--ink);box-shadow:var(--shadow-sm)}
+  nav a.nav-cta:hover{border-color:color-mix(in srgb,var(--ink) 25%,var(--rule));background:var(--subtle)}
   .theme-btn{border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink-soft)}
   .theme-btn:hover{color:var(--ink)}
 

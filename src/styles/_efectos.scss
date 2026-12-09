@@ -143,3 +143,22 @@ $pasos: 4;
 @keyframes cmf-aparecer {
   from { translate: 0 var(--s3); }
 }
+
+/* 5 · Sección actual en el menú (scroll spy sin JavaScript) ---------------------------- */
+/* scroll-target-group convierte los enlaces a #secciones en marcadores de scroll y
+   :target-current señala el de la sección que se está leyendo. El grupo incluye el enlace
+   del nombre (#inicio), así en la portada no se marca ninguna sección del menú.
+   Sin soporte, el menú se ve igual. */
+@supports (scroll-target-group: auto) {
+  :is(app-home, app-caso-storyin) header.top .wrap {
+    scroll-target-group: auto;
+  }
+  :is(app-home, app-caso-storyin) header.top nav a:target-current:not(.nav-cta) {
+    color: var(--ink);
+    text-decoration: underline 2px var(--accent, var(--ultra));
+    text-underline-offset: 8px;
+  }
+  :is(app-home, app-caso-storyin) header.top nav a.nav-cta:target-current {
+    border-color: var(--accent, var(--ultra));
+  }
+}
