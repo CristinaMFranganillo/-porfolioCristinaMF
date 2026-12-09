@@ -20,7 +20,10 @@ import { Hueco, fmtFecha, fmtHora } from './asistente.engine';
       </div>
       @if (hueco().motivos.length) {
         <ul class="why">@for (m of hueco().motivos; track m) { <li>{{ m }}</li> }</ul>
-      } @else { <p class="why ok">Cumple todos los criterios</p> }
+      } @else {
+        <p class="why ok">Cumple todos los criterios</p>
+        @if (hueco().nota) { <p class="nota">{{ hueco().nota }}</p> }
+      }
       @if (elegida()) { <span class="done">✓ Reservada</span> }
       @else { <button type="button" class="dk-btn sm" [class.primary]="recomendada()" [disabled]="bloqueada()" (click)="reservar.emit(hueco())">{{ etiqueta() }}</button> }
     </article>
@@ -41,6 +44,7 @@ import { Hueco, fmtFecha, fmtHora } from './asistente.engine';
     .why{margin:0;font-size:.75rem;color:var(--spec)}
     .why li::before{content:"· "}
     .why.ok{color:var(--ok)}
+    .nota{margin:-4px 0 0;font-size:.75rem;color:var(--ink-soft)}
     .done{font-weight:600;color:var(--ok);font-size:.8125rem}
     button{justify-self:start}
   `,

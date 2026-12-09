@@ -77,7 +77,7 @@
   <p aria-live="polite"><b>{{ s.filtrados().length }} expedientes</b> · Deuda total <b class="num">{{ eur(s.deudaTotal()) }}</b>
     @if (s.seleccion().size) { · <span class="sel">{{ s.seleccion().size }} seleccionados</span> }</p>
   <div class="acts">
-    <button type="button" class="dk-btn" (click)="s.toggleTodos()">Marcar/Desmarcar todo</button>
+    <button type="button" class="dk-btn" (click)="s.toggleTodos()" [disabled]="!s.filtrados().length">{{ s.seleccion().size && s.seleccion().size === s.filtrados().length ? 'Quitar selección' : 'Seleccionar los ' + s.filtrados().length }}</button>
     <button type="button" class="dk-btn" [disabled]="!s.seleccion().size" (click)="abrirReasignar()"><app-ico name="user-plus" /> Reasignación múltiple</button>
     <button type="button" class="dk-btn" (click)="exportar()" [disabled]="!s.filtrados().length"><app-ico name="download" /> Exportar Excel</button>
   </div>
@@ -105,11 +105,11 @@
         @for (c of columnas; track c.key) {
           <th scope="col" [attr.aria-sort]="ariaSort(c.key)"><button type="button" class="dk-sort" (click)="s.ordenar(c.key)">{{ c.label }}<span class="ar" aria-hidden="true">{{ ariaSort(c.key) === 'descending' ? '↓' : '↑' }}</span></button></th>
         }
-        <th scope="col" title="Gran cuenta">G.C.</th>
-        <th scope="col">Motivo aplaz.</th>
+        <th scope="col"><abbr title="Gran cuenta">G.C.</abbr></th>
+        <th scope="col">Motivo de aplazamiento</th>
         <th scope="col">Observaciones</th>
         <th scope="col" class="r" [attr.aria-sort]="ariaSort('deuda')"><button type="button" class="dk-sort" (click)="s.ordenar('deuda')">Deuda total<span class="ar" aria-hidden="true">{{ ariaSort('deuda') === 'descending' ? '↓' : '↑' }}</span></button></th>
-        <th scope="col" class="r" [attr.aria-sort]="ariaSort('negativo')"><button type="button" class="dk-sort" (click)="s.ordenar('negativo')">Imp. negativo<span class="ar" aria-hidden="true">{{ ariaSort('negativo') === 'descending' ? '↓' : '↑' }}</span></button></th>
+        <th scope="col" class="r" [attr.aria-sort]="ariaSort('negativo')"><button type="button" class="dk-sort" (click)="s.ordenar('negativo')">Importe negativo<span class="ar" aria-hidden="true">{{ ariaSort('negativo') === 'descending' ? '↓' : '↑' }}</span></button></th>
       </tr>
     </thead>
     <tbody>

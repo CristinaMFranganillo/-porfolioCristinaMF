@@ -27,15 +27,29 @@ import { IcoComponent, PaginadorComponent } from './ui';
         <thead><tr><th scope="col">Nº factura</th><th scope="col">CIF</th><th scope="col">Fecha factura</th><th scope="col" class="r">Importe</th><th scope="col">Emisor</th><th scope="col">Fecha extracción</th><th scope="col">Acciones</th></tr></thead>
         <tbody>
           @for (f of pagina(); track f.numero) {
-            <tr><td><b class="mono">{{ f.numero }}</b></td><td class="mono">{{ f.cif }}</td><td>{{ fecha(f.fecha) }}</td><td class="r">{{ eur(f.importe) }}</td><td>{{ f.emisor }}</td><td>{{ f.extraccion }}</td>
-              <td class="acc">
+            <tr><td><b class="mono">{{ f.numero }}</b></td><td class="mono">{{ f.cif }}</td><td>{{ fecha(f.fecha) }}</td><td class="r">{{ eur(f.importe) }}</td><td>{{ f.emisor }}</td><td>{{ fechaHora(f.extraccion) }}</td>
+              <td class="c-acc"><span class="acc">
                 <button type="button" (click)="toast.show('info', 'PDF', f.numero + '.pdf (simulado)')" [attr.aria-label]="'Ver PDF de ' + f.numero" title="Ver PDF"><app-ico name="file" [size]="15" /></button>
                 <button type="button" (click)="abrir(f)" [attr.aria-label]="'Asignar cliente a ' + f.numero" title="Asignar cliente"><app-ico name="user-plus" [size]="15" /></button>
-              </td></tr>
+              </span></td></tr>
           } @empty { <tr><td colspan="7"><div class="dk-empty"><b>Todas las facturas tienen cliente</b><span>Buen trabajo.</span></div></td></tr> }
         </tbody>
       </table>
     </div>
+    <!-- En móvil la tabla pasa a tarjetas, como la bandeja de expedientes: importe y acción principal siempre a la vista -->
+    <ul class="cards" aria-label="Facturas sin cliente">
+      @for (f of pagina(); track f.numero) {
+        <li class="card-f">
+          <div class="cf-top"><b class="mono">{{ f.numero }}</b><b class="num">{{ eur(f.importe) }}</b></div>
+          <span class="cf-meta">{{ f.emisor }} · <span class="mono">{{ f.cif }}</span></span>
+          <span class="cf-meta">Factura del {{ fecha(f.fecha) }} · extraída el {{ fechaHora(f.extraccion) }}</span>
+          <div class="cf-acts">
+            <button type="button" class="dk-btn sm" (click)="toast.show('info', 'PDF', f.numero + '.pdf (simulado)')"><app-ico name="file" [size]="14" /> Ver PDF</button>
+            <button type="button" class="dk-btn sm primary" (click)="abrir(f)"><app-ico name="user-plus" [size]="14" /> Asignar cliente</button>
+          </div>
+        </li>
+      } @empty { <li class="dk-empty"><b>Todas las facturas tienen cliente</b><span>Buen trabajo.</span></li> }
+    </ul>
     <app-paginador [(page)]="page" [total]="filtradas().length" [size]="10" />
 
     <app-modal heading="Asignar cliente a la factura" [open]="!!actual()" (closed)="actual.set(null)">
@@ -85,12 +99,25 @@ import { IcoComponent, PaginadorComponent } from './ui';
     .confirm{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:.8125rem}
     .btns{display:flex;gap:6px}
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .cards{display:none;list-style:none;margin:0;padding:0;gap:10px}
+    .card-f{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+    .cf-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+    .cf-top .num{font-variant-numeric:tabular-nums}
+    .cf-meta{font-size:.75rem;color:var(--ink-soft)}
+    .cf-acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+    @media (max-width:640px){
+      .dk-table-wrap{display:none}
+      .cards{display:grid}
+      .tools{display:block}.search{display:grid;gap:4px}.search input{width:100%}
+    }
   `,
 })
 export class FacturasComponent {
   readonly s = inject(CobrosStore);
   readonly toast = inject(ToastService);
   readonly eur = eur; readonly fecha = fecha;
+  /** «2026-10-31 09:15» → «31/10/2026 09:15», el mismo formato que el resto de fechas. */
+  readonly fechaHora = (s: string) => `${fecha(s)} ${s.slice(11, 16)}`.trim();
   readonly q = signal(''); readonly page = signal(1);
   readonly actual = signal<FacturaSinCliente | null>(null);
   readonly qCli = signal(''); readonly elegido = signal<number | null>(null);

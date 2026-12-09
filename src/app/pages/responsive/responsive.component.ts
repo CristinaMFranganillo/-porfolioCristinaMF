@@ -26,7 +26,7 @@ const DEMOS: Record<string, { titulo: string; ruta: string }> = {
     <header class="bar">
       <a routerLink="/" fragment="detalles" class="back">← Portfolio</a>
       <span class="t">Vista responsive · {{ demo().titulo }}</span>
-      <button type="button" class="theme" (click)="theme.toggle()" aria-label="Cambiar entre tema claro y oscuro">◐</button>
+      <button type="button" class="theme" (click)="theme.toggle()" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
     </header>
     <main class="main">
       <div class="head">
@@ -63,7 +63,7 @@ const DEMOS: Record<string, { titulo: string; ruta: string }> = {
     .bar{display:flex;align-items:center;gap:16px;padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--ink);color:var(--paper);font-size:.8125rem}
     .back{color:var(--paper);text-decoration:none;font-weight:600}
     .t{font-family:var(--f-mono);opacity:.8}
-    .theme{margin-left:auto;background:transparent;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);color:var(--paper);border-radius:6px;width:30px;height:30px;cursor:pointer}
+    .theme{margin-left:auto;background:transparent;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);color:var(--paper);border-radius:6px;width:30px;height:30px;cursor:pointer;display:grid;place-items:center}
     .main{padding:24px max(16px,env(safe-area-inset-left,0px)) 40px;max-width:1440px;margin:0 auto;display:grid;gap:20px}
     .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
     h1{font-size:1.75rem;letter-spacing:-.03em;margin:0}

@@ -74,7 +74,9 @@ nav button.on{background:var(--ultra-soft);color:var(--ultra)}
 .msg{display:flex;gap:10px;align-items:flex-start}
 .msg.me{justify-content:flex-end}
 .msg-body{display:grid;gap:10px;justify-items:start;min-width:0;flex:1}
-.me .msg-body{justify-items:end;flex:0 1 auto}
+.me .msg-body{justify-items:end;flex:0 1 auto;max-width:min(620px,90%)}
+/* La burbuja propia mide su texto: sin esto, «más tarde» se partía en dos líneas. */
+.me .bubble{max-width:100%;width:max-content}
 .avatar{flex:none;width:28px;height:28px;border-radius:8px;background:var(--ultra);color:var(--on-ultra);display:grid;place-items:center;font-size:.8rem;margin-top:2px}
 .spark.big{font-size:1.75rem;color:var(--ultra)}
 .caret{display:inline-block;width:7px;height:1em;background:var(--ultra);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(2) infinite}

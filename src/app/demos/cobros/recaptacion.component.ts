@@ -138,7 +138,7 @@ function generar(desde: string, hasta: string): Fila[] {
     .idx .start{border-left:1px solid var(--rule)}
     .idx thead .h2 th,.idx thead .h3 th{border-left:0}
     .idx thead .h2 .start,.idx thead .h3 .start{border-left:1px solid var(--rule)}
-    .c-del{left:0;min-width:210px;text-align:left!important;font-weight:600;font-size:.75rem;letter-spacing:.02em;text-transform:uppercase}
+    .c-del{left:0;min-width:210px;text-align:left!important;font-weight:600;font-size:.8125rem}
     thead .c-del{vertical-align:middle;text-align:left!important;background:var(--sheet)!important;color:var(--ink)}
     tbody .c-del{color:var(--ink)}
     .pct{color:var(--ink-soft)}

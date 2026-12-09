@@ -47,7 +47,7 @@ export class BandejaComponent {
   intento = false;
 
   readonly columnas: { key: SortKey; label: string; r?: boolean }[] = [
-    { key: 'campana', label: 'Campaña' }, { key: 'numCliente', label: 'Nº cli.' }, { key: 'entidad', label: 'Entidad' },
+    { key: 'campana', label: 'Campaña' }, { key: 'numCliente', label: 'Nº cliente' }, { key: 'entidad', label: 'Entidad' },
     { key: 'gestor', label: 'Gestor' }, { key: 'provincia', label: 'Provincia' }, { key: 'estado', label: 'Estado' },
   ];
 

@@ -47,10 +47,10 @@
     <div class="kpi"><span>Importe pendiente</span><b>{{ eur(e.deuda) }}</b></div>
     <div class="kpi"><span>Importe negativo</span><b [class.neg]="e.negativo < 0">{{ eur(e.negativo) }}</b></div>
     <div class="kpi"><span>Deuda neta</span><b>{{ eur(deudaNeta()) }}</b></div>
-    <div class="kpi"><span>Valor cliente</span><b>{{ e.valorCliente }}</b>
+    <div class="kpi"><span>Valor cliente</span><b>{{ e.valorCliente }}<small class="de"> / 5</small></b>
       <span class="stars" role="img" [attr.aria-label]="e.valorCliente + ' de 5'">@for (on of estrellas(e.valorCliente); track $index) { <app-ico name="star" [size]="12" [fill]="on" [class.on]="on" /> }</span></div>
-    <div class="kpi"><span>Scoring</span><b>{{ e.scoring }}</b>
-      <small>{{ fecha(e.fechaScoring) }} <button type="button" class="mini" (click)="recalcular()" aria-label="Recalcular scoring"><app-ico name="refresh" [size]="12" /></button></small></div>
+    <div class="kpi"><span>Scoring de cobro</span><b>{{ e.scoring }}<small class="de"> / 5</small></b>
+      <small>Calculado el {{ fecha(e.fechaScoring) }} <button type="button" class="mini" (click)="recalcular()" aria-label="Recalcular scoring"><app-ico name="refresh" [size]="12" /></button></small></div>
   </div>
 
   <div class="cards">
@@ -71,7 +71,7 @@
     <section class="card" aria-labelledby="c-cli">
       <h2 id="c-cli"><app-ico name="user" /> Cliente y contrato</h2>
       <dl>
-        <div><dt>Persona de contacto</dt><dd>{{ e.contacto }} · {{ e.telefono }}</dd></div>
+        <div><dt>Persona de contacto</dt><dd>{{ e.contacto }} · <span class="nowrap">{{ e.telefono }}</span></dd></div>
         <div class="wide"><dt>Contacto de cobro</dt><dd>{{ e.emailCobro }}</dd></div>
         <div><dt>Comercial</dt><dd>{{ e.comercial }}</dd></div>
         <div class="wide"><dt>Productos contratados</dt><dd>{{ e.productos }}</dd></div>

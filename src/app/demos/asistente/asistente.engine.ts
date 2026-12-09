@@ -140,7 +140,11 @@ export function interpretar(texto: string, previo: Contexto, hoy = new Date()): 
 
 /* ——— Disponibilidad y puntuación ——— */
 
-export interface Hueco { id: string; fecha: Date; centro: string; profesional: string; ajuste: number; motivos: string[]; }
+export interface Hueco {
+  id: string; fecha: Date; centro: string; profesional: string; ajuste: number; motivos: string[];
+  /** Qué distingue a una opción que cumple todo de las demás que también lo cumplen. */
+  nota?: string;
+}
 
 /** Huecos libres de un centro en un día: mañanas 8:00–13:30 y tardes 16:00–18:30, con ocupación pseudoaleatoria. */
 function huecosDelDia(centro: string, dia: Date): Hueco[] {
@@ -167,7 +171,8 @@ export function buscar(ctx: Contexto, hoy = new Date()): Busqueda {
     const motivos: string[] = [];
     let s = 100;
     const dd = Math.round((startOfDay(h.fecha).getTime() - startOfDay(fechaPref).getTime()) / 864e5);
-    if (dd > 0) { s -= 12 + dd * 6; if (ctx.fecha) motivos.push(dd === 1 ? 'Un día después' : `${dd} días después`); }
+    // Sin fecha pedida, un día más tarde también encaja peor: se dice siempre, para que un ajuste < 99 % nunca diga «cumple todo».
+    if (dd > 0) { s -= 12 + dd * 6; motivos.push(ctx.fecha ? (dd === 1 ? 'Un día después' : `${dd} días después`) : (dd === 1 ? 'Un día más tarde' : `${dd} días más tarde`)); }
     if (h.centro !== centroPref) { s -= 30; motivos.push(ctx.centro ? 'Otro centro' : `Centro distinto al habitual (${centroPref})`); }
     const tarde = h.fecha.getHours() >= 15;
     if (ctx.franja && (ctx.franja === 'tarde') !== tarde) { s -= 22; motivos.push(`Fuera de la franja de ${ctx.franja}`); }
@@ -182,7 +187,30 @@ export function buscar(ctx: Contexto, hoy = new Date()): Busqueda {
   const unicos = puntuados.filter((h) => { const k = h.centro + h.fecha.getTime(); if (vistos.has(k)) return false; vistos.add(k); return true; });
 
   const enFecha = unicos.some((h) => sameDay(h.fecha, fechaPref) && h.centro === centroPref);
-  return { huecos: unicos, sinHuecoEnFecha: !!ctx.fecha && !enFecha, centroCerradoTarde: centroPref === 'Sede Oeste' && ctx.franja === 'tarde' };
+  return { huecos: diversificar(unicos), sinHuecoEnFecha: !!ctx.fecha && !enFecha, centroCerradoTarde: centroPref === 'Sede Oeste' && ctx.franja === 'tarde' };
+}
+
+/**
+ * Las tres primeras opciones tienen que ser alternativas de verdad, no tres horas seguidas que
+ * encajan igual: la mejor, la mejor con otro profesional y la mejor en otro día o centro.
+ * Se mantienen ordenadas por ajuste y el resto de la lista sigue igual para «Más opciones».
+ */
+function diversificar(lista: Hueco[]): Hueco[] {
+  if (lista.length > 3) {
+    const a = lista[0];
+    const b = lista.find((h) => h !== a && h.profesional !== a.profesional && sameDay(h.fecha, a.fecha) && h.centro === a.centro)
+      ?? lista.find((h) => h !== a && h.profesional !== a.profesional) ?? lista[1];
+    const c = lista.find((h) => h !== a && h !== b && (!sameDay(h.fecha, a.fecha) || h.centro !== a.centro))
+      ?? lista.find((h) => h !== a && h !== b)!;
+    const primeras = [a, b, c].sort((x, y) => y.ajuste - x.ajuste || x.fecha.getTime() - y.fecha.getTime());
+    lista = [...primeras, ...lista.filter((h) => !primeras.includes(h))];
+  }
+  // Si varias de las tres primeras cumplen todo, cada una dice qué la diferencia.
+  const completas = lista.slice(0, 3).filter((h) => !h.motivos.length);
+  if (completas.length < 2) return lista;
+  const temprana = completas.reduce((x, y) => (y.fecha < x.fecha ? y : x));
+  return lista.map((h) => !completas.includes(h) ? h
+    : { ...h, nota: h === temprana ? 'La primera libre' : h.profesional !== temprana.profesional ? (PROFESIONALES.find((p) => p.nombre === h.profesional)?.genero === 'f' ? 'Con otra profesional' : 'Con otro profesional') : 'Más tarde ese mismo día' });
 }
 
 /** Bloque de citas consecutivas en un mismo centro y día para varias personas. */

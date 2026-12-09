@@ -29,6 +29,9 @@ h1{font-size:1.5rem}
 .kpi>span:first-child{font-size:.75rem;color:var(--ink-soft);background:var(--paper);border-radius:4px;padding:2px 10px;width:100%}
 .kpi b{font-size:1.5rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpi small{font-size:.6875rem;color:var(--ink-soft);display:flex;align-items:center;gap:4px}
+/* Escala explícita: «2» sin más no dice si es mucho o poco */
+.kpi b .de{display:inline;font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--ink-soft)}
+.nowrap{white-space:nowrap}
 .neg{color:var(--spec)}
 .stars{display:flex;gap:2px;color:var(--rule)}
 .stars .on{color:#D99A00}

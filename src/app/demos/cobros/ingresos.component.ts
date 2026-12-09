@@ -31,31 +31,33 @@ import { IcoComponent } from './ui';
     </section>
 
     <div class="ph">
-      <h2>Pendientes <span class="badge">{{ s.ingresos().length }} pendientes</span></h2>
+      <h2>Pendientes <span class="badge" [class.warn]="s.ingresos().length">{{ s.ingresos().length }} pendientes</span></h2>
       <div class="acts">
-        <button type="button" class="dk-btn" (click)="toggleTodos()" [disabled]="!s.ingresos().length">Marcar/Desmarcar todo</button>
         <button type="button" class="dk-btn primary" [disabled]="!sel().size" (click)="ejecutarSeleccion()"><app-ico name="check" /> Ejecutar {{ sel().size ? '(' + sel().size + ')' : 'seleccionados' }}</button>
       </div>
     </div>
+    @if (!s.ingresos().length) {
+      <!-- Fuera de la tabla: centrado en la pantalla y no en el ancho de las columnas (en móvil quedaba cortado) -->
+      <div class="dk-card dk-empty vacio"><b>No hay ingresos pendientes</b><span>Importa el fichero del banco para empezar.</span></div>
+    } @else {
     <div class="dk-table-wrap">
       <table class="dk-table dense">
         <caption class="sr">Ingresos pendientes de aplicar</caption>
-        <thead><tr><th scope="col">Acciones</th><th scope="col">CIF cliente</th><th scope="col">Entidad</th><th scope="col">Nº cliente</th><th scope="col">Concepto</th><th scope="col">Expediente</th><th scope="col" class="r">Importe</th></tr></thead>
+        <thead><tr><th scope="col"><span class="acc"><input type="checkbox" aria-label="Seleccionar todos los ingresos" [checked]="sel().size === s.ingresos().length" [indeterminate]="sel().size > 0 && sel().size < s.ingresos().length" (change)="toggleTodos()"> Acciones</span></th><th scope="col">CIF cliente</th><th scope="col">Entidad</th><th scope="col">Nº cliente</th><th scope="col">Concepto</th><th scope="col">Expediente</th><th scope="col" class="r">Importe</th></tr></thead>
         <tbody>
           @for (i of s.ingresos(); track i.id) {
             <tr [class.is-selected]="sel().has(i.id)">
-              <td class="acc"><input type="checkbox" [checked]="sel().has(i.id)" (change)="toggle(i.id)" [attr.aria-label]="'Seleccionar ingreso ' + i.concepto">
-                <button type="button" (click)="ejecutar([i.id])" [attr.aria-label]="'Ejecutar ingreso ' + i.concepto" title="Ejecutar"><app-ico name="play" [size]="14" /></button></td>
+              <td class="c-acc"><span class="acc"><input type="checkbox" [checked]="sel().has(i.id)" (change)="toggle(i.id)" [attr.aria-label]="'Seleccionar ingreso ' + i.concepto">
+                <button type="button" (click)="ejecutar([i.id])" [attr.aria-label]="'Ejecutar ingreso ' + i.concepto" title="Ejecutar"><app-ico name="play" [size]="14" /></button></span></td>
               <td class="mono">{{ i.cif }}</td><td>{{ i.entidad }}</td><td class="mono">{{ i.numCliente }}</td><td class="concept">{{ i.concepto }}</td>
               <td>@if (i.expediente) { <a [routerLink]="['/demos/cobros/expediente', i.expediente]" class="mono">{{ i.expediente }}</a> } @else { <span class="nomatch">Sin coincidencia</span> }</td>
               <td class="r">{{ eur(i.importe) }}</td>
             </tr>
-          } @empty {
-            <tr><td colspan="7"><div class="dk-empty"><b>No hay ingresos pendientes</b><span>Importa el fichero del banco para empezar.</span></div></td></tr>
           }
         </tbody>
       </table>
     </div>
+    }
     @if (s.ingresos().length) { <p class="total">Total pendiente: <b>{{ eur(total()) }}</b></p> }
   `,
   styles: `
@@ -71,7 +73,10 @@ import { IcoComponent } from './ui';
     .row-r,.acts{display:flex;gap:8px;flex-wrap:wrap}
     .muted{color:var(--ink-soft);font-size:.75rem}
     .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    .badge{font:600 .625rem var(--f-mono);text-transform:uppercase;background:color-mix(in srgb,#C77700 18%,transparent);color:var(--ink);border-radius:999px;padding:2px 8px}
+    .badge{font:600 .625rem var(--f-mono);text-transform:uppercase;background:var(--paper);border:1px solid var(--rule);color:var(--ink-soft);border-radius:999px;padding:2px 8px}
+    /* Solo avisa (ámbar) cuando hay algo pendiente */
+    .badge.warn{background:color-mix(in srgb,#C77700 18%,transparent);border-color:transparent;color:var(--ink)}
+    .vacio{padding:32px 16px}
     .dense th,.dense td{padding:8px 10px}
     .acc{display:flex;gap:6px;align-items:center}
     .acc input{accent-color:var(--ultra);width:15px;height:15px}

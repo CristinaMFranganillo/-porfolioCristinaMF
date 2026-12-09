@@ -14,7 +14,7 @@ import { ThemeService } from '../../core/theme.service';
       <span class="title">{{ title() }}</span>
       <span class="note">Demo interactiva · datos ficticios</span>
       @if (responsive()) { <a class="resp" [routerLink]="['/responsive', responsive()]">Ver en móvil y tablet</a> }
-      <button type="button" class="theme" (click)="theme.toggle()" aria-label="Cambiar entre tema claro y oscuro">
+      <button type="button" class="theme" (click)="theme.toggle()" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
       </button>
     </nav>
