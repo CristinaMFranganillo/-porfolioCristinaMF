@@ -7,8 +7,11 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .mark .tag{font-family:var(--f-mono);font-weight:500;color:var(--ultra)}
 .top-right{display:flex;align-items:center;gap:var(--s2);min-width:0}
-nav ul{display:flex;align-items:center;gap:4px 20px;list-style:none;margin:0;padding:0}
-nav a{color:var(--ink-soft);text-decoration:none;font-size:var(--t-sm);font-weight:500;display:inline-flex;align-items:center;height:36px}
+nav ul{display:flex;gap:4px 20px;list-style:none;margin:0;padding:0}
+.top nav ul{align-items:center}
+nav a{color:var(--ink-soft);text-decoration:none;font-size:var(--t-sm);font-weight:500;padding:8px 0}
+/* Solo en el header: el índice de casos también es un <nav> y sus tarjetas no pueden medir 36 px */
+.top nav a{display:inline-flex;align-items:center;height:36px;padding:0}
 nav a:hover{color:var(--ink)}
 .theme-btn{border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:var(--radius);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none}
 .theme-btn:hover{border-color:var(--ink-soft)}
@@ -451,7 +454,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 app-home, app-caso-storyin {
   .demo-links{display:flex;gap:10px;flex-wrap:wrap}
   .det-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s2)}
-  .det-grid li{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:var(--s3);display:grid;gap:10px;align-content:start}
+  /* demo · título · texto (ocupa el sobrante) · enlace: los «Verlo en la demo» quedan alineados abajo */
+  .det-grid li{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:var(--s3);display:grid;gap:10px;grid-template-rows:auto auto 1fr auto}
   .det-grid h3{font-size:var(--t-lg);letter-spacing:-.02em}
   .det-grid p{color:var(--ink-soft);font-size:var(--t-sm)}
   .det-grid a{font-size:var(--t-sm);font-weight:500;text-decoration:none}

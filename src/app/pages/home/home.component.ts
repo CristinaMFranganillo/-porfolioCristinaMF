@@ -3,6 +3,7 @@ import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ThemeService } from '../../core/theme.service';
+import { RetornoService } from '../../core/retorno.service';
 import { TabsDirective } from '../../shared/tabs.directive';
 import { CODE } from './code-snippets';
 
@@ -16,6 +17,7 @@ export class HomeComponent {
   readonly theme = inject(ThemeService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly doc = inject(DOCUMENT);
+  private readonly retorno = inject(RetornoService);
 
   /** Fragmentos de código estáticos y escritos por mí: se marcan como seguros. */
   readonly code: Record<string, SafeHtml> = Object.fromEntries(
@@ -29,6 +31,13 @@ export class HomeComponent {
     // Estilo «producto limpio» solo mientras se ve la home (las demos mantienen el suyo)
     this.doc.documentElement.classList.add('limpio');
     inject(DestroyRef).onDestroy(() => this.doc.documentElement.classList.remove('limpio'));
+  }
+
+  /** Al salir a una demo o un caso, guarda el bloque más cercano con id (caso-02, detalles…) para volver ahí. */
+  recordarSalida(ev: MouseEvent): void {
+    const a = (ev.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="/demos"], a[href^="/responsive"], a[href^="/casos"]');
+    const bloque = a?.parentElement?.closest('[id]:not(main)');
+    if (bloque) this.retorno.recordar(bloque.id);
   }
 
   copyMail(el: HTMLElement): void {

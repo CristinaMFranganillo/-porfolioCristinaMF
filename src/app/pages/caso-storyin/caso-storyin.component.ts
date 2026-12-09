@@ -2,6 +2,7 @@ import { Component, DestroyRef, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../core/theme.service';
+import { RetornoService } from '../../core/retorno.service';
 
 /** Caso de estudio de StoryIn: proyecto personal construido y documentado en público. */
 @Component({
@@ -12,6 +13,7 @@ import { ThemeService } from '../../core/theme.service';
 })
 export class CasoStoryinComponent {
   readonly theme = inject(ThemeService);
+  readonly retorno = inject(RetornoService);
   private readonly doc = inject(DOCUMENT);
 
   constructor() {

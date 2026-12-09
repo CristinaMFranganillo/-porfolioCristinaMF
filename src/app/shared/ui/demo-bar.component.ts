@@ -1,6 +1,7 @@
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../core/theme.service';
+import { RetornoService } from '../../core/retorno.service';
 
 /** Barra común a todas las demos: volver al portfolio, aviso de datos ficticios y tema. */
 @Component({
@@ -10,7 +11,7 @@ import { ThemeService } from '../../core/theme.service';
   imports: [RouterLink],
   template: `
     <nav class="demo-bar" aria-label="Demo del portfolio">
-      <a routerLink="/" fragment="trabajo" class="back">← Portfolio</a>
+      <a routerLink="/" [fragment]="retorno.volverA('trabajo')" class="back">← Portfolio</a>
       <span class="title">{{ title() }}</span>
       <span class="note">Demo interactiva · datos ficticios</span>
       @if (responsive()) { <a class="resp" [routerLink]="['/responsive', responsive()]">Ver en móvil y tablet</a> }
@@ -37,6 +38,8 @@ export class DemoBarComponent {
   /** slug de la demo para el enlace a la vista responsive */
   readonly responsive = input<string | null>(null);
   readonly theme = inject(ThemeService);
+  /** «← Portfolio» vuelve al bloque desde el que se entró */
+  readonly retorno = inject(RetornoService);
   /** Dentro de la vista responsive (iframe) la barra se oculta para mostrar solo la app. */
   readonly embebida = window.self !== window.top;
 }

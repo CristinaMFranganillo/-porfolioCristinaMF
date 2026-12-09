@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { inject } from '@angular/core';
 import { ThemeService } from '../../core/theme.service';
+import { RetornoService } from '../../core/retorno.service';
 
 type Disp = 'movil' | 'tablet' | 'escritorio';
 interface Dispositivo { k: Disp; label: string; w: number; h: number; escala: number; }
@@ -24,7 +25,7 @@ const DEMOS: Record<string, { titulo: string; ruta: string }> = {
   imports: [RouterLink],
   template: `
     <header class="bar">
-      <a routerLink="/" fragment="detalles" class="back">← Portfolio</a>
+      <a routerLink="/" [fragment]="retorno.volverA('detalles')" class="back">← Portfolio</a>
       <span class="t">Vista responsive · {{ demo().titulo }}</span>
       <button type="button" class="theme" (click)="theme.toggle()" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
     </header>
@@ -87,6 +88,7 @@ const DEMOS: Record<string, { titulo: string; ruta: string }> = {
 })
 export class ResponsiveComponent {
   readonly theme = inject(ThemeService);
+  readonly retorno = inject(RetornoService);
   private readonly san = inject(DomSanitizer);
   /** Parámetro de ruta :demo */
   readonly slug = input<string>('web-publica', { alias: 'demo' });

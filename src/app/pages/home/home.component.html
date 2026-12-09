@@ -23,7 +23,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" (click)="recordarSalida($event)">
 <section class="hero" id="inicio" aria-labelledby="hero-title">
   <div class="wrap">
     <div>
@@ -108,7 +108,7 @@
     </nav>
 
     <!-- Caso 1 · asistente IA -->
-    <article class="case" aria-labelledby="c1">
+    <article class="case" id="caso-01" aria-labelledby="c1">
       <div class="plate">
         <div class="card-head">
           <span class="file"><i aria-hidden="true"><b></b><b></b><b></b></i>asistente-ia</span>
@@ -215,7 +215,7 @@
     </article>
 
     <!-- Caso 2 · cobros -->
-    <article class="case" aria-labelledby="c2">
+    <article class="case" id="caso-02" aria-labelledby="c2">
       <div class="plate">
         <div class="card-head">
           <span class="file"><i aria-hidden="true"><b></b><b></b><b></b></i>gestion-cobros</span>
@@ -319,7 +319,7 @@
     </article>
 
     <!-- Caso 3 · design system -->
-    <article class="case" aria-labelledby="c3">
+    <article class="case" id="caso-03" aria-labelledby="c3">
       <div class="plate">
         <div class="card-head">
           <span class="file"><i aria-hidden="true"><b></b><b></b><b></b></i>design-system</span>
@@ -376,7 +376,7 @@
       </div>
     </article>
 
-    <div class="more-work">
+    <div class="more-work" id="otros-proyectos">
       <h3>Otros proyectos</h3>
       <div class="mw-item"><span class="case-no">proyecto personal · construido en público</span><b>StoryIn: una app que te entrevista para contar tu experiencia</b><p>Diseñé y programé en Angular un prototipo funcional, con tokens en claro y oscuro sincronizados con Figma, accesibilidad revisada a mano y los estados de una app con IA. Lo documenté en LinkedIn, decisión a decisión.</p><ul class="chips"><li class="chip">Angular</li><li class="chip">Figma variables</li><li class="chip">WCAG 2.2 AA</li><li class="chip">Claude Code</li></ul><a class="mw-link" routerLink="/casos/storyin">Ver el caso →</a></div>
       <div class="mw-item"><span class="case-no">web pública · arquitectura de información</span><b>Rediseño de la web de una consultora</b><p>Replanteé la web alrededor de la plataforma de la empresa y llevé el presupuesto a tres pasos, pidiendo los datos personales al final. Más de 17 plantillas, en escritorio, tablet y móvil.</p><a class="mw-link" routerLink="/demos/web-publica">Probar la demo →</a></div>
