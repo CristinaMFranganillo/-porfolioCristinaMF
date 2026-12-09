@@ -37,6 +37,9 @@ yarn-error.log
 testem.log
 /typings
 
+# Material de trabajo local (capturas, copias de seguridad): no se publica
+/Claude outputs
+
 # System files
 .DS_Store
 Thumbs.db

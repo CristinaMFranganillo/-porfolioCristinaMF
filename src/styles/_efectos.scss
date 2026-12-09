@@ -127,7 +127,7 @@ $pasos: 4;
   }
 }
 
-/* 4 · Aparición de la trayectoria al hacer scroll ------------------------------------ */
+/* 4 · Entrada de la trayectoria al hacer scroll -------------------------------------- */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     app-home .timeline > li {
@@ -138,9 +138,8 @@ $pasos: 4;
   }
 }
 
+// Solo desplazamiento, sin opacidad: el texto mantiene su contraste AA en todo momento
+// (con opacidad parcial, axe y Lighthouse marcan los hitos aún fuera de pantalla).
 @keyframes cmf-aparecer {
-  from {
-    opacity: .5;
-    translate: 0 var(--s3);
-  }
+  from { translate: 0 var(--s3); }
 }
