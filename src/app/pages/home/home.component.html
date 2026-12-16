@@ -3,20 +3,19 @@
 <header class="top">
   <div class="wrap">
     <a class="mark" routerLink="/" fragment="inicio" aria-label="Cristina Martínez Franganillo, ir al inicio">
-      <span class="tag" aria-hidden="true">&lt;cmf/&gt;</span>
       <span class="full">Cristina Martínez Franganillo</span>
       <span class="short" aria-hidden="true">Cristina M. F.</span>
     </a>
     <div class="top-right">
       <nav aria-label="Principal">
         <ul>
-          <li class="hide-sm"><a routerLink="/" fragment="como-trabajo">Cómo trabajo</a></li>
           <li><a routerLink="/" fragment="trabajo">Casos</a></li>
-          <li class="hide-sm"><a routerLink="/" fragment="trayectoria">Trayectoria</a></li>
+          <li class="hide-sm"><a routerLink="/" fragment="como-trabajo">Cómo trabajo</a></li>
+          <li class="hide-sm"><a routerLink="/" fragment="sobre-mi">Sobre mí</a></li>
           <li><a class="nav-cta" routerLink="/" fragment="contacto">Contacto</a></li>
         </ul>
       </nav>
-      <button class="theme-btn" type="button" (click)="theme.toggle()" aria-label="Tema oscuro" [attr.aria-pressed]="theme.isDark()" title="Cambiar tema">
+      <button class="theme-btn" type="button" (click)="theme.toggle($event)" aria-label="Tema oscuro" [attr.aria-pressed]="theme.isDark()" title="Cambiar tema">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
       </button>
     </div>
@@ -26,92 +25,83 @@
 <main id="main" (click)="recordarSalida($event)">
 <section class="hero" id="inicio" aria-labelledby="hero-title">
   <div class="wrap">
-    <div>
-      <h1 id="hero-title">Diseño la interfaz y la <span class="hl">programo</span>. <span class="tagc" aria-hidden="true">&lt;/&gt;</span></h1>
-      <p class="lede">Desarrollo en <strong>Angular y TypeScript</strong> las interfaces que diseño en <strong>Figma</strong>: componentes sobre design system, aplicaciones de gestión con mucha densidad de datos y accesibilidad por defecto.</p>
+    <div class="hero-txt">
+      <h1 id="hero-title"><span class="h-line">Diseño la interfaz</span> <span class="h-line">y la programo.</span></h1>
+      <p class="lede">Soy Cristina Martínez Franganillo. Diseño en Figma aplicaciones de gestión y después las programo en Angular y TypeScript. Ahora trabajo en Vitaly, una empresa de prevención de riesgos laborales, y antes dirigí durante 13 años mi propio estudio de diseño.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" routerLink="/" fragment="trabajo">Ver casos de estudio</a>
-        <a class="btn btn-ghost" href="/CV_Cristina_Martinez_Franganillo.pdf" download>Descargar CV <span class="c-cv-meta">PDF</span></a>
+        <a class="btn btn-primary" routerLink="/" fragment="trabajo">Ver los casos</a>
+        <a class="btn btn-ghost" href="/CV_Cristina_Martinez_Franganillo.pdf" download>Descargar el CV <span class="c-cv-meta">(PDF)</span></a>
       </div>
+      <p class="hero-meta">Trabajo en remoto desde Extremadura.</p>
     </div>
 
-    <aside class="hero-card" aria-label="Ficha profesional">
-      <div class="hc-top">
-        <img src="/retrato-foto-240.webp" srcset="/retrato-foto-240.webp 240w, /retrato-foto-480.webp 480w" sizes="(max-width: 479px) 72px, 112px"
-             width="240" height="300" decoding="async" alt="Fotografía de Cristina Martínez Franganillo">
-        <div><b>Cristina Martínez Franganillo</b><span>Frontend UX/UI &amp; Design Systems Engineer</span></div>
+    <figure class="compare-wrap">
+      <div class="cmp-legend" aria-hidden="true"><span>Figma</span><span>Angular</span></div>
+      <div class="compare" [class.hint]="!touched()" [style.--pos]="pos() + '%'">
+        <img class="cmp-code" [src]="theme.isDark() ? '/casos/storyin/comparar-codigo-oscuro.webp' : '/casos/storyin/comparar-codigo-claro.webp'"
+             width="780" height="1688" fetchpriority="high" decoding="async" alt="Pantalla de StoryIn programada en Angular.">
+        <img class="cmp-figma" [src]="theme.isDark() ? '/casos/storyin/comparar-figma-oscuro.webp' : '/casos/storyin/comparar-figma-claro.webp'"
+             width="780" height="1688" decoding="async" alt="La misma pantalla diseñada en Figma.">
+        <span class="cmp-handle" aria-hidden="true"><i></i></span>
+        <input class="cmp-range" type="range" min="0" max="100" step="1" [value]="pos()" (input)="onCompare($event)"
+               aria-label="Comparar el diseño en Figma con la pantalla programada" [attr.aria-valuetext]="pos() + ' % de la pantalla en Figma'">
       </div>
-      <dl class="hc-meta">
-        <div><dt>Ahora</dt><dd>Vitaly · grupo de prevención de riesgos laborales</dd></div>
-        <div><dt>Base</dt><dd>Extremadura · remoto (CET)</dd></div>
-        <div><dt>Stack</dt><dd>Angular · TypeScript · SCSS · Figma · Git · Liferay DXP</dd></div>
-      </dl>
-      <div class="hc-links">
-        <a href="https://www.linkedin.com/in/cristina-mart%C3%ADnez-franganillo/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a>
-        <a routerLink="/" fragment="contacto">Contacto <span aria-hidden="true">→</span></a>
-      </div>
-    </aside>
+      <figcaption>Arrastra para comparar el diseño en Figma con la pantalla ya programada. Es StoryIn, mi proyecto personal.</figcaption>
+    </figure>
   </div>
 </section>
 
-<div class="facts">
+<nav class="case-list" aria-label="Casos de estudio">
   <div class="wrap">
     <ul>
-      <li><strong class="num count" style="--to: 15"><span class="count-val">15</span>+ <em>años</em></strong><span>entre diseño y desarrollo: 13 dirigiendo mi estudio y, desde 2023, producto digital en Angular</span></li>
-      <li><strong class="num count" style="--to: 4"><span class="count-val">4</span>&nbsp;<em>demos</em></strong><span>interactivas que puedes probar aquí mismo, en escritorio, tablet y móvil</span></li>
-      <li><strong>días<em>,</em></strong><span>no semanas, de Figma a código de producción con Claude Code conectado a los repositorios</span></li>
-      <li><strong>WCAG 2.2 <em>AA</em></strong><span>accesibilidad desde el primer boceto, no como revisión final</span></li>
+      <li><a routerLink="/" fragment="caso-storyin"><b>StoryIn</b><span>App que te entrevista para contar tu experiencia</span><em>Proyecto personal, 2026</em></a></li>
+      <li><a routerLink="/" fragment="caso-01"><b>Asistente de planificación</b><span>Peticiones en lenguaje natural sobre una agenda real</span><em>Diseño UX/UI, 2026</em></a></li>
+      <li><a routerLink="/" fragment="caso-02"><b>Intranet de cobros</b><span>Pantallas con muchos datos, filtros y fichas</span><em>Diseño y frontend, desde 2023</em></a></li>
+      <li><a routerLink="/" fragment="caso-03"><b>Design system</b><span>Tokens y componentes para varias empresas</span><em>Creadora, desde 2023</em></a></li>
     </ul>
   </div>
-</div>
-
-<section class="block como" id="como-trabajo" aria-labelledby="como-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="path" aria-hidden="true">cómo trabajo</span>
-      <h2 id="como-title">Del documento funcional al producto, sin perder el hilo</h2>
-      <p>Mi punto fuerte es el recorrido completo: analizo, diseño, documento y programo. Uso Claude como compañero de análisis; las decisiones de producto y de diseño son mías.</p>
-    </div>
-    <ol class="steps">
-      <li><h3>Analizar</h3><p>Desmonto el funcional con Claude: perfiles, permisos, estados y reglas. Detecto huecos y riesgos antes de dibujar nada.</p></li>
-      <li><h3>Diseñar</h3><p>Diseño en Figma sobre el design system, con estados de error, vacío y carga, y prototipos navegables.</p></li>
-      <li><h3>Documentar</h3><p>Cada pantalla queda ligada al requisito que cubre, con las decisiones pendientes y su impacto. Desarrollo no tiene que adivinar.</p></li>
-      <li><h3>Programar</h3><p>Programo en Angular y TypeScript, y me adapto a otros stacks cuando el proyecto lo pide. Con Claude Code vía MCP paso de <code>frame</code> a <code>componente</code> y reviso la accesibilidad antes de publicar.</p></li>
-    </ol>
-    <div class="proof">
-      <div class="proof-txt">
-        <span class="case-no">ejemplo reciente · portal interno de trámites de RR. HH.</span>
-        <p>Del funcional técnico al diseño completo y documentado, <b>en horas</b>; el paso a código vino después. Es un proyecto interno, así que no muestro pantallas: cuento el proceso y las cifras.</p>
-      </div>
-      <ul class="proof-stats">
-        <li><strong>6</strong><span>perfiles con permisos distintos</span></li>
-        <li><strong>70+</strong><span>pantallas con estados y errores</span></li>
-        <li><strong>100&nbsp;%</strong><span>requisitos trazados a su pantalla</span></li>
-        <li><strong>12</strong><span>riesgos detectados antes de programar</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
+</nav>
 
 <section class="block" id="trabajo" aria-labelledby="trabajo-title">
   <div class="wrap">
     <div class="sec-head">
-      <span class="path" aria-hidden="true">casos de estudio</span>
-      <h2 id="trabajo-title">Tres proyectos, del análisis a producción</h2>
-      <p>Son productos internos en los que he trabajado: recreo las interfaces con datos ficticios, pero el proceso y las decisiones son reales.</p>
+      <h2 id="trabajo-title">Casos</h2>
+      <p>Empiezo por un proyecto personal porque es el único en el que puedo enseñar pantallas reales. Los otros tres son aplicaciones internas: las he recreado con datos ficticios, pero el proceso y las decisiones son los que tomé.</p>
     </div>
 
-    <nav class="case-index" aria-label="Resumen de los casos">
-      <a routerLink="/" fragment="c1"><span class="ci-n">01</span><b>Asistente IA de planificación</b><span>UX conversacional · respuestas comparables y reservables</span><em>Demo interactiva</em></a>
-      <a routerLink="/" fragment="c2"><span class="ci-n">02</span><b>Intranet de gestión y cobros</b><span>Pantallas densas, filtros, fichas y tablas con columnas fijas</span><em>Demo interactiva</em></a>
-      <a routerLink="/" fragment="c3"><span class="ci-n">03</span><b>Design system multiempresa</b><span>Tokens semánticos en Figma y en código · tres marcas, una librería</span><em>Demo interactiva</em></a>
-    </nav>
+    <article class="case case-real" id="caso-storyin" aria-labelledby="c0">
+      <figure class="plate states">
+        <img src="/casos/storyin/estado-generando.webp" width="600" height="1298" loading="lazy" alt="Estado en curso: pasos hechos, en curso y pendientes.">
+        <img src="/casos/storyin/estado-falta-dato.webp" width="600" height="1298" loading="lazy" alt="Estado falta un dato: la app cita la respuesta y pregunta lo que falta.">
+        <img src="/casos/storyin/estado-error.webp" width="600" height="1298" loading="lazy" alt="Estado de error: explica que se cortó la conexión y que las respuestas están guardadas.">
+        <img src="/casos/storyin/estado-listo.webp" width="600" height="1298" loading="lazy" alt="Estado listo: borrador con los datos de la persona subrayados.">
+        <figcaption>Los cuatro estados del borrador: en curso, falta un dato, error y listo.</figcaption>
+      </figure>
+      <div class="case-info">
+        <p class="case-meta">Proyecto personal, 2026</p>
+        <h3 id="c0">StoryIn, una app que te entrevista para contar tu experiencia</h3>
+        <dl class="summary">
+          <div><dt>Problema</dt><dd>Mucha gente tiene buena experiencia y no sabe contarla en LinkedIn. Las herramientas de IA escriben por ti y acaban sonando todas igual.</dd></div>
+          <div><dt>Solución</dt><dd>Una pregunta por pantalla y un borrador escrito solo con lo que respondes. Si falta un dato, la app lo pregunta en lugar de inventarlo.</dd></div>
+          <div><dt>Mi rol</dt><dd>Producto, diseño en Figma y desarrollo en Angular, en solitario y con Claude Code como apoyo en el código.</dd></div>
+          <div><dt>Resultado</dt><dd>Prototipo funcional y 8 publicaciones contando el proceso. Los 32 valores de los tokens coinciden en Figma y en código, y el contraste cumple AA en los dos temas.</dd></div>
+        </dl>
+        <div class="fails">
+          <h4>Lo que salió mal y cómo lo arreglé</h4>
+          <ul>
+            <li>Al añadir el tema oscuro, un chip se quedó con un contraste de 1,1:1 porque tenía un <code>#fff</code> escrito a mano. Desde entonces los componentes solo usan tokens.</li>
+            <li>axe daba 0 incidencias, pero probando a mano encontré tres fallos, como el foco tapado por la barra fija. Convertí esa revisión en 6 pruebas automáticas.</li>
+          </ul>
+        </div>
+        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/casos/storyin">Leer el caso completo</a><a class="btn btn-ghost demo-link" href="/storyin/index.html">Probar el prototipo</a></span>
+      </div>
+    </article>
 
-    <!-- Caso 1 · asistente IA -->
+    <!-- Caso · asistente IA -->
     <article class="case" id="caso-01" aria-labelledby="c1">
       <div class="plate">
         <div class="card-head">
-          <span class="file"><i aria-hidden="true"><b></b><b></b><b></b></i>asistente-ia</span>
+          <span class="file">asistente-ia</span>
           <div class="tabs" role="tablist" appTabs aria-label="Pantallas del asistente">
             <button role="tab" id="c1-s" aria-selected="false" aria-controls="c1-ps" tabindex="-1">inicio</button>
             <button role="tab" id="c1-v" aria-selected="true" aria-controls="c1-pv">chat</button>
@@ -196,21 +186,21 @@
         </div>
       </div>
       <div class="case-info">
-        <div><span class="case-no">caso 01 · UX conversacional con IA</span><h3 id="c1">Asistente IA para planificar citas</h3></div>
-        <p class="tagline">Diseñé un asistente que entiende peticiones en lenguaje natural, consulta la agenda real y devuelve opciones comparables listas para reservar.</p>
-        <dl class="ficha">
-          <div><dt>Rol</dt><dd>Diseño UX/UI</dd></div>
-          <div><dt>Año</dt><dd class="num">2026</dd></div>
-          <div><dt>Herramientas</dt><dd>Figma · componentes y variantes</dd></div>
-          <div><dt>Usuarios</dt><dd>Equipo interno de planificación</dd></div>
+        <p class="case-meta">Diseño UX/UI, 2026. Para el equipo interno de planificación.</p>
+        <h3 id="c1">Asistente con IA para planificar citas</h3>
+        <dl class="summary">
+          <div><dt>Problema</dt><dd>Para planificar una cita había que cruzar en varias pantallas cliente, trabajadores, centro, fecha, profesional y restricciones.</dd></div>
+          <div><dt>Solución</dt><dd>Un asistente que entiende la petición escrita, consulta la agenda real y devuelve opciones que se pueden comparar y reservar.</dd></div>
+          <div><dt>Mi rol</dt><dd>Diseño UX/UI del flujo completo en Figma: inicio guiado, conversación, acciones recomendadas, reservas temporales e historial, con sus estados y errores.<!-- PENDIENTE: con quién trabajaste (producto, backend, negocio) --></dd></div>
+          <div><dt>Resultado</dt><dd>Buscar, comparar y reservar pasan a ser un solo flujo, sin salir de la conversación.<!-- PENDIENTE: métrica real o estimada (tiempo por cita antes y después) --></dd></div>
         </dl>
-        <dl class="story">
-          <div><dt>problema</dt><dd>Planificar una cita obligaba a cruzar en varias pantallas cliente, trabajadores, centro, fecha, profesional y restricciones. Un chat de texto libre no bastaba: la IA necesitaba contexto y el usuario, respuestas que pudiera comparar.</dd></div>
-          <div><dt>qué hice</dt><dd>Diseñé el flujo completo: inicio guiado, conversación, acciones recomendadas, reservas temporales, trazabilidad e historial, con sus estados, errores y confirmaciones como componentes.</dd></div>
-          <div><dt>decisión</dt><dd>Opté por respuestas estructuradas en vez de párrafos: cada opción es una tarjeta con su porcentaje de ajuste y el motivo de lo que no coincide. Además, hice que el usuario elija el tipo de actividad antes de escribir, para reducir la ambigüedad desde el diseño.</dd></div>
-        </dl>
-        <p class="result">Conseguí que buscar, comparar y reservar sea un solo flujo, sin salir de la conversación.</p>
-        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/asistente">Probar la demo interactiva →</a><a class="btn btn-ghost demo-link" routerLink="/responsive/asistente">Ver en móvil y tablet</a></span>
+        <div class="decisions">
+          <div class="dec-item"><h4>Tarjetas comparables en lugar de párrafos</h4><p>Cada opción muestra su porcentaje de ajuste y por qué no encaja del todo, para decidir de un vistazo. Descarté un chat de texto libre: la IA necesitaba contexto y la persona, respuestas que pudiera comparar.</p></div>
+          <div class="dec-item"><h4>Elegir el tipo de actividad antes de escribir</h4><p>El campo de texto se desbloquea al elegir el tipo de actividad. Así el asistente tiene menos que adivinar y la ambigüedad se reduce desde el diseño.</p></div>
+          <div class="dec-item"><h4>Reservas que caducan a la vista</h4><p>La opción elegida queda reservada 15 minutos hasta que se confirma, y las reservas que están a punto de caducar se resaltan para no perderlas.</p></div>
+        </div>
+        <!-- PENDIENTE: qué cambiaste tras probarlo con planificadores y qué harías distinto hoy -->
+        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/asistente">Probar la demo</a><a class="btn btn-ghost demo-link" routerLink="/responsive/asistente">Ver en móvil y tablet</a></span>
       </div>
     </article>
 
@@ -218,7 +208,7 @@
     <article class="case" id="caso-02" aria-labelledby="c2">
       <div class="plate">
         <div class="card-head">
-          <span class="file"><i aria-hidden="true"><b></b><b></b><b></b></i>gestion-cobros</span>
+          <span class="file">gestion-cobros</span>
           <div class="tabs" role="tablist" appTabs aria-label="Pantallas de la aplicación de gestión">
             <button role="tab" id="c2-v" aria-selected="true" aria-controls="c2-pv">bandeja</button>
             <button role="tab" id="c2-f" aria-selected="false" aria-controls="c2-pf" tabindex="-1">ficha</button>
@@ -300,21 +290,21 @@
         </div>
       </div>
       <div class="case-info">
-        <div><span class="case-no">caso 02 · intranet de gestión</span><h3 id="c2">Aplicaciones de intranet para gestión y cobros</h3></div>
-        <p class="tagline">Diseño y programo aplicaciones internas con mucha densidad de datos: bandejas con decenas de filtros, fichas con muchas pestañas, acciones masivas y modales, todo con componentes reutilizables.</p>
-        <dl class="ficha">
-          <div><dt>Rol</dt><dd>Diseño UX/UI y frontend</dd></div>
-          <div><dt>Periodo</dt><dd class="num">2023 – hoy</dd></div>
-          <div><dt>Stack</dt><dd>HTML semántico · SCSS · componentes</dd></div>
-          <div><dt>Pantallas</dt><dd>+20 vistas y modales</dd></div>
+        <p class="case-meta">Diseño UX/UI y frontend, desde 2023. Para los equipos de administración.</p>
+        <h3 id="c2">Aplicaciones de intranet para gestión y cobros</h3>
+        <dl class="summary">
+          <div><dt>Problema</dt><dd>Los equipos trabajan todo el día con cientos de expedientes, filtros cruzados e importes. Cada vista nueva se hacía con estilos a medida y lo importante quedaba escondido.</dd></div>
+          <div><dt>Solución</dt><dd>Una aplicación de cobros completa (bandeja, ficha con siete pestañas, importación de movimientos, ingresos diarios y facturas sin cliente) sobre componentes globales.</dd></div>
+          <div><dt>Mi rol</dt><dd>Diseño y maquetación de más de 20 vistas y modales en HTML semántico y SCSS, con piezas alineadas con las que ya usaba desarrollo.<!-- PENDIENTE: con quién trabajaste y cuántas personas la usan --></dd></div>
+          <div><dt>Resultado</dt><dd>Las pantallas nuevas se montan con piezas existentes, solo con clases y tokens.<!-- PENDIENTE: métrica (tiempo por expediente, errores o tiempo para montar una vista) --></dd></div>
         </dl>
-        <dl class="story">
-          <div><dt>problema</dt><dd>Los equipos de administración trabajan todo el día con cientos de expedientes, filtros cruzados e importes. Cada vista nueva se resolvía con estilos a medida y la información importante quedaba enterrada.</dd></div>
-          <div><dt>qué hice</dt><dd>Diseñé el flujo completo de una aplicación de cobros: bandeja de expedientes, ficha de cliente con siete pestañas, importación de movimientos, ingresos diarios y facturas sin cliente. Lo llevé a componentes globales (filtros, fichas, avisos, modales y DataTables) alineados con los iconos y piezas que ya usaba desarrollo.</dd></div>
-          <div><dt>decisión</dt><dd>Puse lo urgente arriba: avisos de estado y cifras clave en la cabecera de la ficha, importes alineados con números tabulares y acciones masivas siempre visibles. Además, preparé las piezas para que cualquier pantalla nueva se maquete solo con clases y tokens.</dd></div>
-        </dl>
-        <p class="result">Logré pantallas densas que se leen de un vistazo y vistas nuevas que se montan con piezas existentes.</p>
-        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/cobros">Probar la demo interactiva →</a><a class="btn btn-ghost demo-link" routerLink="/responsive/cobros">Ver en móvil y tablet</a></span>
+        <div class="decisions">
+          <div class="dec-item"><h4>Lo urgente, en la cabecera de la ficha</h4><p>Los avisos de estado y las cifras clave van arriba, los importes se alinean con números tabulares y las acciones masivas siempre se ven.</p></div>
+          <div class="dec-item"><h4>Filtros en borrador que se aplican al pulsar</h4><p>Con decenas de filtros, los cambios quedan en borrador, con un aviso de que hay filtros sin aplicar, y la tabla solo se actualiza al pulsar «Filtrar».<!-- PENDIENTE: el porqué real de esta decisión --></p></div>
+          <div class="dec-item"><h4>Columnas, cabecera y totales fijos</h4><p>En las tablas anchas la columna clave, la cabecera y los totales no se pierden al desplazar. La sombra solo aparece cuando hay contenido oculto.</p></div>
+        </div>
+        <!-- PENDIENTE: restricciones técnicas (Liferay, DataTables, backend) y qué harías distinto hoy -->
+        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/cobros">Probar la demo</a><a class="btn btn-ghost demo-link" routerLink="/responsive/cobros">Ver en móvil y tablet</a></span>
       </div>
     </article>
 
@@ -322,7 +312,7 @@
     <article class="case" id="caso-03" aria-labelledby="c3">
       <div class="plate">
         <div class="card-head">
-          <span class="file"><i aria-hidden="true"><b></b><b></b><b></b></i>design-system</span>
+          <span class="file">design-system</span>
           <div class="tabs" role="tablist" appTabs aria-label="Vistas del design system">
             <button role="tab" id="c3-v" aria-selected="true" aria-controls="c3-pv">fundamentos</button>
             <button role="tab" id="c3-c" aria-selected="false" aria-controls="c3-pc" tabindex="-1">código</button>
@@ -358,39 +348,61 @@
         </div>
       </div>
       <div class="case-info">
-        <div><span class="case-no">caso 03 · design system</span><h3 id="c3">Design system para productos SaaS multiempresa</h3></div>
-        <p class="tagline">Creé y hago evolucionar el sistema de diseño que comparten varias aplicaciones de gestión, en Figma y en código.</p>
-        <dl class="ficha">
-          <div><dt>Rol</dt><dd>Creadora y responsable</dd></div>
-          <div><dt>Periodo</dt><dd class="num">2023 – hoy</dd></div>
-          <div><dt>Stack</dt><dd>Figma Variables · SCSS · Angular</dd></div>
-          <div><dt>Consumido por</dt><dd>Apps Angular e intranets</dd></div>
+        <p class="case-meta">Creadora y responsable, desde 2023. Lo usan aplicaciones Angular e intranets.</p>
+        <h3 id="c3">Design system para varias empresas del grupo</h3>
+        <dl class="summary">
+          <div><dt>Problema</dt><dd>Cada producto resolvía a su manera los mismos patrones (filtros, fichas, avisos, tablas), con interfaces distintas y estilos duplicados.</dd></div>
+          <div><dt>Solución</dt><dd>Tokens semánticos de color, tipografía y espaciado, una librería atómica en Figma con su equivalente en SCSS y Angular, y documentación de uso.</dd></div>
+          <div><dt>Mi rol</dt><dd>Lo creé y lo mantengo, en Figma y en código.<!-- PENDIENTE: con quién lo acordaste y quién lo consume --></dd></div>
+          <div><dt>Resultado</dt><dd>Diseño y desarrollo usan los mismos nombres, y una marca nueva o el tema oscuro solo cambian valores.<!-- PENDIENTE: nº de apps y componentes, adopción, tiempo de maquetación antes y después --></dd></div>
         </dl>
-        <dl class="story">
-          <div><dt>problema</dt><dd>Cada producto resolvía los mismos patrones (filtros, fichas, avisos, tablas) a su manera, con interfaces incoherentes y estilos duplicados.</dd></div>
-          <div><dt>qué hice</dt><dd>Definí tokens semánticos de color, tipografía y espaciado, monté una librería atómica en Figma con su equivalente en SCSS y Angular, y escribí la documentación de uso.</dd></div>
-          <div><dt>decisión</dt><dd>Nombré los tokens por función (<code>action-primary</code>) y no por valor (<code>blue-600</code>). Así, una marca nueva o un tema oscuro cambian valores sin tocar componentes.</dd></div>
-        </dl>
-        <p class="result">Conseguí una sola fuente de verdad: diseño y desarrollo usan los mismos nombres.</p>
-        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/design-system">Probar la demo interactiva →</a><a class="btn btn-ghost demo-link" routerLink="/responsive/design-system">Ver en móvil y tablet</a></span>
+        <div class="decisions">
+          <div class="dec-item"><h4>Tokens nombrados por su función</h4><p>Los tokens se llaman por lo que hacen, como <code>action-primary</code>, y no por su valor, como <code>blue-600</code>. Así los componentes no se tocan cuando cambia la marca.</p></div>
+          <div class="dec-item"><h4>Tres marcas, una librería</h4><p>Cada marca define sus valores y la librería es la misma para todas. La demo deja cambiar de marca, de tema y de densidad, y comprueba el contraste en vivo.</p></div>
+        </div>
+        <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/design-system">Probar la demo</a><a class="btn btn-ghost demo-link" routerLink="/responsive/design-system">Ver en móvil y tablet</a></span>
       </div>
     </article>
 
     <div class="more-work" id="otros-proyectos">
       <h3>Otros proyectos</h3>
-      <div class="mw-item"><span class="case-no">proyecto personal · construido en público</span><b>StoryIn: una app que te entrevista para contar tu experiencia</b><p>Diseñé y programé en Angular un prototipo funcional, con tokens en claro y oscuro sincronizados con Figma, accesibilidad revisada a mano y los estados de una app con IA. Lo documenté en LinkedIn, decisión a decisión.</p><ul class="chips"><li class="chip">Angular</li><li class="chip">Figma variables</li><li class="chip">WCAG 2.2 AA</li><li class="chip">Claude Code</li></ul><a class="mw-link" routerLink="/casos/storyin">Ver el caso →</a></div>
-      <div class="mw-item"><span class="case-no">web pública · arquitectura de información</span><b>Rediseño de la web de una consultora</b><p>Replanteé la web alrededor de la plataforma de la empresa y llevé el presupuesto a tres pasos, pidiendo los datos personales al final. Más de 17 plantillas, en escritorio, tablet y móvil.</p><a class="mw-link" routerLink="/demos/web-publica">Probar la demo →</a></div>
-      <div class="mw-item"><span class="case-no">e-learning · IA generativa</span><b>Generador de actividades formativas con IA</b><p>Desarrollé en TypeScript y Vite una plataforma que genera actividades a partir de un tema y un nivel con Gemini API. Hice que el contenido llegue en un esquema JSON cerrado y se valide antes de pintarse, para que la estructura y la accesibilidad siempre las fije el código.</p><ul class="chips"><li class="chip">TypeScript</li><li class="chip">Vite</li><li class="chip">Gemini API</li><li class="chip">SCORM</li></ul></div>
+      <div class="mw-item"><b>Rediseño de la web de una consultora</b><p>Replanteé la web alrededor de la plataforma de la empresa y dejé el presupuesto en tres pasos, pidiendo los datos personales al final. Son más de 17 plantillas, en escritorio, tablet y móvil.</p><a class="mw-link" routerLink="/demos/web-publica">Probar la demo</a></div>
+      <div class="mw-item"><b>Generador de actividades formativas con IA</b><p>Una plataforma en TypeScript y Vite que genera actividades a partir de un tema y un nivel con la API de Gemini. El contenido llega en un esquema JSON cerrado y se valida antes de pintarse, así que la estructura y la accesibilidad las decide el código y no el modelo.</p><ul class="chips"><li class="chip">TypeScript</li><li class="chip">Vite</li><li class="chip">Gemini API</li><li class="chip">SCORM</li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="block detalles" id="detalles" aria-labelledby="det-title" style="padding-top:0">
+<section class="block como" id="como-trabajo" aria-labelledby="como-title">
   <div class="wrap">
     <div class="sec-head">
-      <span class="path" aria-hidden="true">detalles</span>
-      <h2 id="det-title">Los detalles que nadie pide y todos notan</h2>
-      <p>Lo que separa una interfaz correcta de una que se usa a gusto ocho horas al día. Están implementados en las demos.</p>
+      <h2 id="como-title">Cómo trabajo</h2>
+      <p>Normalmente recibo un documento funcional y lo llevo hasta el código. Uso Claude para analizar funcionales largos y Claude Code para pasar de Figma a componentes. Las decisiones de producto, diseño y accesibilidad las tomo yo, y reviso el resultado a mano.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Analizar</h3><p>Leo el funcional y saco perfiles, permisos, estados y reglas. Antes de dibujar, apunto los huecos y las dudas.</p></li>
+      <li><h3>Diseñar</h3><p>Diseño en Figma sobre el design system, incluidos los estados de error, vacío y carga, y preparo prototipos navegables.</p></li>
+      <li><h3>Documentar</h3><p>Enlazo cada pantalla con el requisito que cubre y anoto las decisiones pendientes y lo que implican, para que desarrollo sepa qué hacer.</p></li>
+      <li><h3>Programar</h3><p>Programo en Angular y TypeScript, o en otro stack si el proyecto lo pide, y reviso la accesibilidad antes de publicar.</p></li>
+    </ol>
+    <div class="proof">
+      <div class="proof-txt">
+        <h3>Un ejemplo reciente</h3>
+        <p>Un portal interno de trámites de recursos humanos. Partí del documento funcional y llegué al diseño completo y documentado antes de escribir código. Es un proyecto interno, así que no enseño pantallas: solo el proceso y las cifras.</p>
+      </div>
+      <ul class="proof-stats">
+        <li><strong>6</strong><span>perfiles con permisos distintos</span></li>
+        <li><strong>70+</strong><span>pantallas, con sus estados y errores</span></li>
+        <li><strong>12</strong><span>riesgos detectados antes de programar</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block detalles" id="detalles" aria-labelledby="det-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="det-title">Detalles de interfaz</h2>
+      <p>Cosas pequeñas que cuido en las aplicaciones de gestión, donde la gente pasa muchas horas seguidas. Puedes probarlas en las demos.</p>
     </div>
     <ul class="det-grid">
       <li>
@@ -399,89 +411,88 @@
         </div>
         <h3>Columnas y totales fijos</h3>
         <p>En tablas muy anchas fijo la columna clave, la cabecera y los totales para que no se pierdan al desplazar. La sombra solo aparece cuando hay contenido oculto.</p>
-        <a routerLink="/demos/cobros/recaptacion">Verlo en la demo →</a>
+        <a routerLink="/demos/cobros/recaptacion">Verlo en la demo</a>
       </li>
       <li>
         <div class="det-demo" aria-hidden="true"><span class="mini-err"><small>Tipo de actuación *</small><i></i><em>Elige el tipo de actuación para continuar.</em></span></div>
         <h3>Errores que te llevan al sitio</h3>
         <p>Si un formulario tiene errores, llevo el foco al primer campo inválido con un mensaje que explica cómo corregirlo.</p>
-        <a routerLink="/demos/web-publica" [queryParams]="{ ver: 'errores' }">Verlo en la demo →</a>
+        <a routerLink="/demos/web-publica" [queryParams]="{ ver: 'errores' }">Verlo en la demo</a>
       </li>
       <li>
         <div class="det-demo" aria-hidden="true"><span class="mini-kbd"><kbd>←</kbd><kbd>→</kbd><kbd>Esc</kbd><kbd>↑</kbd></span></div>
         <h3>Todo funciona con teclado</h3>
         <p>Pestañas con flechas, modales que atrapan y devuelven el foco, tablas desplazables con teclado y atajos en el chat: todo se usa sin ratón.</p>
-        <a routerLink="/demos/cobros/expediente/185334">Verlo en la demo →</a>
+        <a routerLink="/demos/cobros/expediente/185334">Verlo en la demo</a>
       </li>
       <li>
         <div class="det-demo" aria-hidden="true"><span class="mini-grow"><span><span>Busca cita el martes</span><span>por la mañana en la sede Norte</span></span><b>Enviar</b></span></div>
         <h3>Campos que crecen con el texto</h3>
         <p>La caja del chat se alarga mientras escribes hasta un tope y después desplaza; los selectores miden lo que su opción elegida. Sin huecos ni textos cortados.</p>
-        <a routerLink="/demos/asistente">Verlo en la demo →</a>
+        <a routerLink="/demos/asistente">Verlo en la demo</a>
       </li>
     </ul>
     <a class="resp-banner" routerLink="/responsive/cobros">
       <span class="rb-devs" aria-hidden="true"><i class="d"></i><i class="t"></i><i class="m"></i></span>
       <span class="rb-txt"><b>También pienso en móvil y tablet</b>
         <span>Diseño y programo las aplicaciones para las tres pantallas: en móvil la tabla de la intranet pasa a tarjetas y los filtros se pliegan, la web sigue su especificación responsive (menú, rejillas y barra inferior) y el asistente apila sus paneles.</span></span>
-      <span class="rb-go">Ver las demos en tres pantallas →</span>
+      <span class="rb-go">Ver las demos en tres pantallas</span>
     </a>
   </div>
 </section>
 
-<section class="block" id="trayectoria" aria-labelledby="tray-title">
+<section class="block about" id="sobre-mi" aria-labelledby="sobre-title">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="path" aria-hidden="true">trayectoria</span>
-      <h2 id="tray-title">Comunicación audiovisual, diseño y código</h2>
+    <div class="about-grid">
+      <div class="about-txt">
+        <h2 id="sobre-title">Sobre mí</h2>
+        <p>Estudié Comunicación Audiovisual en la Universidad de Extremadura y en 2005 abrí mi propio estudio de diseño gráfico y web. Durante 13 años hice identidades visuales, manuales de marca y webs corporativas, tratando directamente con cada cliente.</p>
+        <p>En 2018 paré por motivos personales. En 2021 volví a estudiar, esta vez Desarrollo de Aplicaciones Web, y desde 2023 diseño y programo aplicaciones de gestión en Vitaly.</p>
+        <p>Del estudio me traje la costumbre de pensar en sistemas. Un manual de marca y un design system sirven para lo mismo: que muchas personas hagan cosas distintas y todo siga pareciendo de la misma casa.</p>
+      </div>
+      <figure class="photo about-photo">
+        <img src="/retrato-foto-480.webp" srcset="/retrato-foto-240.webp 240w, /retrato-foto-480.webp 480w" sizes="(max-width: 719px) 180px, 280px"
+             width="480" height="600" decoding="async" alt="Fotografía de Cristina Martínez Franganillo">
+        <figcaption>Cristina Martínez Franganillo.</figcaption>
+      </figure>
     </div>
+
+    <h3 class="about-sub">Trayectoria</h3>
     <ol class="timeline" reversed>
-      <li><span class="yr">2023 – hoy</span><div><b>Diseñadora UX/UI y desarrolladora frontend</b><span class="d">Vitaly</span></div><span class="d full">Design system, flujo Figma ↔ código con Claude Code, rediseño de la suite corporativa y accesibilidad WCAG 2.2.</span></li>
-      <li><span class="yr">2025</span><div><b>Diseño UX/UI avanzado · Docencia FPE</b><span class="d">Hackea tu Futuro · Cema Informática</span></div><span class="d full">Formación en diseño de producto y capacitación como docente de formación profesional.</span></li>
+      <li><span class="yr">2023 – hoy</span><div><b>Diseñadora UX/UI y desarrolladora frontend</b><span class="d">Vitaly</span></div><span class="d full">Design system, rediseño de las aplicaciones corporativas, paso de Figma a código y accesibilidad WCAG 2.2.</span></li>
+      <li><span class="yr">2025</span><div><b>Diseño UX/UI avanzado y docencia FPE</b><span class="d">Hackea tu Futuro y Cema Informática</span></div><span class="d full">Formación en diseño de producto y capacitación como docente de formación profesional.</span></li>
       <li><span class="yr">2021 – 2023</span><div><b>CFGS Desarrollo de Aplicaciones Web</b><span class="d">IES Albarregas, Mérida</span></div><span class="d full">Formación técnica para dar el salto del diseño al desarrollo frontend profesional.</span></li>
       <li><span class="yr">2018 – 2021</span><div><b>Pausa profesional</b><span class="d">Motivos personales, ya resueltos</span></div><span class="d full">En 2021 retomo con el CFGS de Desarrollo de Aplicaciones Web.</span></li>
-      <li><span class="yr">2005 – 2018</span><div><b>Fundadora y directora creativa</b><span class="d">Estudio web y de diseño gráfico</span></div><span class="d full">Identidad visual, manuales de marca y portales corporativos, con trato directo con clientes. Ahí aprendí a pensar en sistemas antes de que se llamaran design systems.</span></li>
+      <li><span class="yr">2005 – 2018</span><div><b>Fundadora y directora creativa</b><span class="d">Estudio web y de diseño gráfico</span></div><span class="d full">Identidad visual, manuales de marca y portales corporativos, con trato directo con clientes.</span></li>
       <li><span class="yr">2000 – 2004</span><div><b>Licenciatura en Comunicación Audiovisual</b><span class="d">Universidad de Extremadura</span></div><span class="d full">Base en narrativa visual, composición e imagen.</span></li>
     </ol>
 
     <div class="stack-wrap">
-      <div><h3>Frontend</h3><ul class="chips"><li class="chip">Angular</li><li class="chip">TypeScript</li><li class="chip">SCSS modular</li><li class="chip">HTML semántico</li><li class="chip">CSS Grid / Flexbox</li><li class="chip">Vite</li><li class="chip">Git</li><li class="chip">Liferay DXP</li></ul></div>
+      <div><h3>Frontend</h3><ul class="chips"><li class="chip">Angular</li><li class="chip">TypeScript</li><li class="chip">SCSS modular</li><li class="chip">HTML semántico</li><li class="chip">CSS Grid y Flexbox</li><li class="chip">Vite</li><li class="chip">Git</li><li class="chip">Liferay DXP</li></ul></div>
       <div><h3>Diseño</h3><ul class="chips"><li class="chip">Figma</li><li class="chip">Variables y tokens</li><li class="chip">Prototipado</li><li class="chip">Identidad visual</li><li class="chip">Arquitectura de información</li></ul></div>
-      <div><h3>Calidad e IA</h3><ul class="chips"><li class="chip">WCAG 2.2 AA</li><li class="chip">WAI-ARIA</li><li class="chip">Claude Code (MCP)</li><li class="chip">Gemini API</li></ul></div>
+      <div><h3>Accesibilidad e IA</h3><ul class="chips"><li class="chip">WCAG 2.2 AA</li><li class="chip">WAI-ARIA</li><li class="chip">Claude Code</li><li class="chip">Gemini API</li></ul></div>
     </div>
   </div>
 </section>
 
 <section class="block contact" id="contacto" aria-labelledby="contacto-title">
-  <div class="wrap contact-grid">
-    <div class="c-pitch">
-      <span class="path" aria-hidden="true">contacto</span>
-      <h2 id="contacto-title">¿Buscas a alguien que <span class="hl">diseñe y programe</span> tu producto?</h2>
-      <p class="lede">Para un puesto en tu equipo o para un proyecto concreto: cuéntame qué necesitas y lo hablamos.</p>
+  <div class="wrap">
+    <h2 id="contacto-title">¿Buscas a alguien que diseñe y programe tu producto?</h2>
+    <p class="lede">Para un puesto en tu equipo o para un proyecto concreto: escríbeme y lo hablamos.</p>
+    <div class="c-big">
+      <a class="c-email" href="mailto:crisfranganillo1982&#64;gmail.com?subject=Contacto%20desde%20tu%20portfolio" #mailEl>crisfranganillo1982&#64;gmail.com</a>
+      <button class="copy" type="button" (click)="copyMail(mailEl)" aria-label="Copiar email">{{ copyLabel() }}</button>
     </div>
-
-    <div class="c-panel">
-      <div class="c-main">
-        <a class="btn btn-primary c-mail" href="mailto:crisfranganillo1982&#64;gmail.com?subject=Contacto%20desde%20tu%20portfolio">Escríbeme un email <span aria-hidden="true">→</span></a>
-        <div class="c-addr"><span class="val" #mailEl>crisfranganillo1982&#64;gmail.com</span><button class="copy" type="button" (click)="copyMail(mailEl)" aria-label="Copiar email">{{ copyLabel() }}</button></div>
-      </div>
-
-      <div class="c-secondary">
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/cristina-mart%C3%ADnez-franganillo/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a>
-        <a class="btn btn-ghost c-cv" href="/CV_Cristina_Martinez_Franganillo.pdf" download>Descargar CV <span class="c-cv-meta">PDF</span></a>
-      </div>
-
-      <div class="demo-note">
-        <p><b>Demo en directo.</b> Te enseño en una sesión técnica cómo paso un diseño de Figma a código de producción con Claude Code.</p>
-        <a class="demo-ask" href="mailto:crisfranganillo1982&#64;gmail.com?subject=Quiero%20ver%20la%20demo%20en%20directo">Pedir una demo <span aria-hidden="true">→</span></a>
-      </div>
-      <p class="sr" aria-live="polite">{{ copyStatus() }}</p>
-    </div>
+    <ul class="c-links">
+      <li><a href="https://www.linkedin.com/in/cristina-mart%C3%ADnez-franganillo/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (se abre en otra pestaña)</span></a></li>
+      <li><a href="/CV_Cristina_Martinez_Franganillo.pdf" download>Descargar el CV (PDF)</a></li>
+      <li><a href="mailto:crisfranganillo1982&#64;gmail.com?subject=Quiero%20ver%20la%20demo%20en%20directo">Pedir una demo en directo de Figma a código</a></li>
+    </ul>
+    <p class="sr" aria-live="polite">{{ copyStatus() }}</p>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Cristina Martínez Franganillo</span><span>Diseñada en Figma y programada en Angular por mí</span></div>
+  <div class="wrap"><span>© 2026 Cristina Martínez Franganillo</span></div>
 </footer>
-

@@ -1,51 +1,8 @@
-/* Efectos de CSS moderno para la home, sin JavaScript.
-   Reglas comunes a los cuatro:
-   - Mejora progresiva: todo va dentro de @supports; sin soporte la página se ve igual que antes.
-   - Movimiento solo con prefers-reduced-motion: no-preference. Con movimiento reducido los
-     contadores muestran directamente su valor final y la trayectoria no se desplaza
-     (además, _tokens-base.scss anula cualquier animación o transición en ese modo).
-   - Solo decoración: el contenido, el orden de lectura y el foco no cambian. */
+/* CSS moderno para la home, sin JavaScript y como mejora progresiva:
+   cada regla va dentro de @supports y sin soporte la página se ve igual.
+   El contenido, el orden de lectura y el foco no cambian. */
 
-/* 1 · Contadores de la franja de cifras ------------------------------------------------ */
-/* El número real sigue en el HTML (.count-val) para lectores de pantalla y buscadores.
-   El ::before lo pinta con counter(); su texto alternativo vacío (content: … / "") evita
-   que se lea dos veces. --to llega en el atributo style del propio <strong>. */
-@property --n {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@supports (content: "" / "") {
-  app-home .facts .count {
-    --n: var(--to);
-    counter-reset: n var(--n);
-  }
-  app-home .facts .count::before {
-    content: counter(n) / "";
-  }
-  app-home .facts .count-val {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    // La franja ya se ve al cargar en escritorio: se anima con la carga, no con el scroll.
-    app-home .facts .count {
-      animation: cmf-contar 1.2s cubic-bezier(.22, 1, .36, 1) .2s both;
-    }
-  }
-}
-
-@keyframes cmf-contar {
-  from { --n: 0; }
-}
-
-/* 2 · field-sizing: tarjeta nueva en «Detalles» -------------------------------------- */
+/* 1 · Rejilla de «Detalles» ------------------------------------------------------------ */
 // Cuatro tarjetas: 4 columnas en escritorio, 2 + 2 en tablet y 1 en móvil.
 app-home .det-grid {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -75,76 +32,7 @@ app-home .mini-grow b {
   color: var(--on-accent, var(--on-ultra));
 }
 
-/* 3 · Líneas entre los pasos de «Cómo trabajo» ---------------------------------------- */
-/* Cada paso es un ancla con nombre propio y el ::after de cada uno traza la línea hasta el
-   siguiente, así que se recolocan solas a cualquier ancho. anchor-scope encierra los nombres
-   en esta lista. Las <li> no tienen position: el bloque contenedor de las líneas es el <ol>. */
-$pasos: 4;
-
-@supports (anchor-name: --a) {
-  app-home .steps {
-    position: relative;
-    anchor-scope: --paso-1, --paso-2, --paso-3, --paso-4;
-    gap: var(--s3);
-
-    @for $i from 1 through $pasos {
-      > li:nth-child(#{$i}) { anchor-name: --paso-#{$i}; }
-    }
-
-    > li::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      border: 0 dashed color-mix(in srgb, var(--accent, var(--ultra)) 55%, transparent);
-    }
-    > li:last-child::after { content: none; }
-
-    // Apilados (móvil y tablet): línea vertical que baja por la izquierda.
-    @for $i from 1 through $pasos - 1 {
-      > li:nth-child(#{$i})::after {
-        left: calc(anchor(--paso-#{$i} left) + var(--s3));
-        top: anchor(--paso-#{$i} bottom);
-        bottom: anchor(--paso-#{$i + 1} top);
-        border-inline-start-width: 2px;
-      }
-    }
-
-    // En fila (desde 860 px): línea horizontal a la altura de la etiqueta «paso».
-    @media (min-width: 860px) {
-      gap: var(--s4);
-
-      @for $i from 1 through $pasos - 1 {
-        > li:nth-child(#{$i})::after {
-          left: anchor(--paso-#{$i} right);
-          right: anchor(--paso-#{$i + 1} left);
-          top: calc(anchor(--paso-#{$i} top) + var(--s4));
-          bottom: auto;
-          border-inline-start-width: 0;
-          border-block-start-width: 2px;
-        }
-      }
-    }
-  }
-}
-
-/* 4 · Entrada de la trayectoria al hacer scroll -------------------------------------- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    app-home .timeline > li {
-      animation: cmf-aparecer linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-  }
-}
-
-// Solo desplazamiento, sin opacidad: el texto mantiene su contraste AA en todo momento
-// (con opacidad parcial, axe y Lighthouse marcan los hitos aún fuera de pantalla).
-@keyframes cmf-aparecer {
-  from { translate: 0 var(--s3); }
-}
-
-/* 5 · Sección actual en el menú (scroll spy sin JavaScript) ---------------------------- */
+/* 2 · Sección actual en el menú (scroll spy sin JavaScript) ---------------------------- */
 /* scroll-target-group convierte los enlaces a #secciones en marcadores de scroll y
    :target-current señala el de la sección que se está leyendo. El grupo incluye el enlace
    del nombre (#inicio), así en la portada no se marca ninguna sección del menú.

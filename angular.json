@@ -61,6 +61,8 @@
             "styles": [
               "@fontsource-variable/geist/index.css",
               "@fontsource-variable/geist-mono/index.css",
+              "@fontsource-variable/atkinson-hyperlegible-next/index.css",
+              "@fontsource-variable/atkinson-hyperlegible-mono/index.css",
               "src/styles.scss"
             ],
             "scripts": []

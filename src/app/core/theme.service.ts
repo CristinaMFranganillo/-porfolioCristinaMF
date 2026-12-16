@@ -24,10 +24,25 @@ export class ThemeService {
     this.apply();
   }
 
-  toggle(): void {
-    this.choice.set(this.isDark() ? 'light' : 'dark');
-    this.apply();
-    try { localStorage.setItem(KEY, this.choice()!); } catch { /* almacenamiento no disponible */ }
+  /**
+   * Cambia el tema. Si el navegador tiene View Transitions y no se ha pedido movimiento reducido,
+   * el tema nuevo se revela en un círculo que nace del botón pulsado.
+   */
+  toggle(ev?: MouseEvent): void {
+    const run = () => {
+      this.choice.set(this.isDark() ? 'light' : 'dark');
+      this.apply();
+      try { localStorage.setItem(KEY, this.choice()!); } catch { /* almacenamiento no disponible */ }
+    };
+    const doc = this.doc as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const reduce = this.browser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!this.browser || !doc.startViewTransition || reduce) return run();
+    const el = ev?.currentTarget as HTMLElement | undefined;
+    const r = el?.getBoundingClientRect();
+    const root = this.doc.documentElement;
+    root.style.setProperty('--vt-x', r ? `${r.left + r.width / 2}px` : '100%');
+    root.style.setProperty('--vt-y', r ? `${r.top + r.height / 2}px` : '0px');
+    doc.startViewTransition(run);
   }
 
   private apply(): void {

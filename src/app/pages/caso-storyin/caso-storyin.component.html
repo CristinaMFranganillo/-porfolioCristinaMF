@@ -3,7 +3,6 @@
 <header class="top">
   <div class="wrap">
     <a class="mark" routerLink="/" aria-label="Cristina Martínez Franganillo, ir al inicio">
-      <span class="tag" aria-hidden="true">&lt;cmf/&gt;</span>
       <span class="full">Cristina Martínez Franganillo</span>
       <span class="short" aria-hidden="true">Cristina M. F.</span>
     </a>
@@ -14,7 +13,7 @@
           <li><a class="nav-cta" routerLink="/" fragment="contacto">Contacto</a></li>
         </ul>
       </nav>
-      <button class="theme-btn" type="button" (click)="theme.toggle()" aria-label="Tema oscuro" [attr.aria-pressed]="theme.isDark()" title="Cambiar tema">
+      <button class="theme-btn" type="button" (click)="theme.toggle($event)" aria-label="Tema oscuro" [attr.aria-pressed]="theme.isDark()" title="Cambiar tema">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
       </button>
     </div>
@@ -25,13 +24,13 @@
   <section class="caso-hero" aria-labelledby="caso-title">
     <div class="wrap caso-hero-grid">
       <div>
-        <a class="caso-back" routerLink="/" [fragment]="retorno.volverA('otros-proyectos')">← Todos los casos</a>
-        <span class="case-no">proyecto personal · construido en público</span>
-        <h1 id="caso-title">StoryIn: una app que te <span class="hl">entrevista</span> para contar tu experiencia</h1>
+        <a class="caso-back" routerLink="/" [fragment]="retorno.volverA('caso-storyin')">Volver a los casos</a>
+        <span class="case-no">Proyecto personal</span>
+        <h1 id="caso-title">StoryIn, una app que te entrevista para contar tu experiencia</h1>
         <p class="lede">Es un concepto de rediseño basado en uno de mis trabajos. Lo diseñé y lo programé en Angular como <strong>prototipo funcional</strong>, con ayuda de IA, y documenté cada decisión en LinkedIn.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/storyin/index.html">Probar el prototipo →</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/cristina-mart%C3%ADnez-franganillo/recent-activity/all/" target="_blank" rel="noopener">Ver la serie en LinkedIn <span aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a>
+          <a class="btn btn-primary" href="/storyin/index.html">Probar el prototipo</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/cristina-mart%C3%ADnez-franganillo/recent-activity/all/" target="_blank" rel="noopener">Ver la serie en LinkedIn<span class="sr"> (se abre en otra pestaña)</span></a>
         </div>
         <p class="caso-note">El prototipo está pensado para móvil: en escritorio se ve en una columna.</p>
       </div>
@@ -56,16 +55,15 @@
   <section class="block" aria-labelledby="ficha-title">
     <div class="wrap caso-cols">
       <div class="sec-head">
-        <span class="path" aria-hidden="true">el proyecto</span>
         <h2 id="ficha-title">El problema</h2>
         <p>Mucha gente tiene buena experiencia y no sabe contarla en LinkedIn. Las herramientas de IA escriben por ti y acaban sonando igual. StoryIn hace lo contrario: te <b>entrevista</b>, una pregunta por pantalla, y escribe un borrador solo con lo que tú dices.</p>
       </div>
       <dl class="ficha caso-ficha">
         <div><dt>Rol</dt><dd>Diseño UX/UI y desarrollo frontend</dd></div>
         <div><dt>Año</dt><dd class="num">2026</dd></div>
-        <div><dt>Stack</dt><dd>Angular 19 · signals · formularios tipados · SCSS con tokens</dd></div>
-        <div><dt>Diseño</dt><dd>Figma · variables con modo claro y oscuro</dd></div>
-        <div><dt>Calidad</dt><dd>WCAG 2.2 AA · axe y Playwright</dd></div>
+        <div><dt>Stack</dt><dd>Angular 19, signals, formularios tipados y SCSS con tokens</dd></div>
+        <div><dt>Diseño</dt><dd>Figma, variables con modo claro y oscuro</dd></div>
+        <div><dt>Calidad</dt><dd>WCAG 2.2 AA, axe y Playwright</dd></div>
         <div><dt>IA</dt><dd>Claude Code y Claude con el conector de Figma</dd></div>
       </dl>
     </div>
@@ -74,28 +72,27 @@
   <section class="block caso-decisiones" aria-labelledby="dec-title">
     <div class="wrap">
       <div class="sec-head">
-        <span class="path" aria-hidden="true">decisiones</span>
         <h2 id="dec-title">Seis decisiones, con lo que salió mal</h2>
       </div>
 
       <ol class="dec-list">
         <li class="dec">
           <div class="dec-txt">
-            <span class="case-no">01 · producto</span>
+            <span class="case-no">Producto</span>
             <h3>Entrevistar, no escribir por ti</h3>
             <p>Lo dejé escrito como regla en el <code>CLAUDE.md</code> del proyecto: StoryIn nunca inventa datos y nunca publica en nombre de nadie. Esa regla decidió muchas pantallas después.</p>
           </div>
         </li>
         <li class="dec">
           <div class="dec-txt">
-            <span class="case-no">02 · componentes</span>
+            <span class="case-no">Componentes</span>
             <h3>Romper la pantalla en piezas antes de pedir código</h3>
             <p>Progreso, campo, chip y aviso: definí cada pieza y su API, y pedí a la IA un plan antes que código. El campo asocia su error con <code>aria-describedby</code> y el foco va al error o a la nueva pregunta.</p>
           </div>
         </li>
         <li class="dec dec-img">
           <div class="dec-txt">
-            <span class="case-no">03 · tokens y tema oscuro</span>
+            <span class="case-no">Tokens y tema oscuro</span>
             <h3>El modo oscuro encontró dos colores sueltos</h3>
             <p>Al añadir el tema oscuro, el chip activo se quedó con un contraste de 1,1:1. Tenía un <code>#fff</code> escrito a mano. Desde entonces, los componentes solo usan tokens semánticos y cada par de colores está medido en los dos temas.</p>
           </div>
@@ -107,7 +104,7 @@
         </li>
         <li class="dec dec-img">
           <div class="dec-txt">
-            <span class="case-no">04 · accesibilidad</span>
+            <span class="case-no">Accesibilidad</span>
             <h3>axe daba 0 incidencias, y había 3 fallos</h3>
             <p>Probando a mano encontré el foco escondido bajo la barra fija (WCAG 2.4.11), un botón que perdía su forma en el contraste alto de Windows y textos en px que ignoraban la letra del navegador. Convertí esa revisión en una <b>skill de Claude Code</b> con 6 pruebas en Playwright.</p>
           </div>
@@ -118,7 +115,7 @@
         </li>
         <li class="dec dec-img">
           <div class="dec-txt">
-            <span class="case-no">05 · Figma</span>
+            <span class="case-no">Figma</span>
             <h3>Una sola fuente de verdad para los tokens</h3>
             <p>El código manda. Con Claude y el conector de Figma llevé <code>_tokens.scss</code> a variables: primitivos ocultos, 16 tokens semánticos con modos Claro y Oscuro y su nombre de código en cada uno. Después comparé los valores: 32 de 32 coinciden.</p>
           </div>
@@ -130,7 +127,7 @@
         </li>
         <li class="dec dec-img">
           <div class="dec-txt">
-            <span class="case-no">06 · producto con IA</span>
+            <span class="case-no">Producto con IA</span>
             <h3>Diseñar los estados, no solo el resultado</h3>
             <p>En curso, falta un dato, error y listo. Cuando falta un dato, la IA pregunta en lugar de inventar. En el borrador, lo que sale de tus respuestas va subrayado. Un cambio de estado mueve el foco al título; el progreso lo anuncia una región viva, nunca las dos cosas a la vez.</p>
           </div>
@@ -148,15 +145,14 @@
   <section class="block caso-reparto" aria-labelledby="ia-title">
     <div class="wrap">
       <div class="sec-head">
-        <span class="path" aria-hidden="true">cómo uso la IA</span>
-        <h2 id="ia-title">La IA acelera el código. El criterio es mío.</h2>
+        <h2 id="ia-title">Cómo me repartí el trabajo con la IA</h2>
       </div>
       <div class="reparto">
         <div><h3>La IA</h3><ul><li>Escribe componentes, páginas y scripts</li><li>Aplica tokens y convenciones del <code>CLAUDE.md</code></li><li>Pasa las pruebas y compara Figma con el código</li></ul></div>
         <div class="me"><h3>Yo</h3><ul><li>Decido el producto y rompo cada pantalla en piezas</li><li>Defino tokens, nombres, ámbitos y la API de cada componente</li><li>Escribo lo que la IA no decide y reviso a mano la accesibilidad</li></ul></div>
       </div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/storyin/index.html">Probar el prototipo →</a>
+        <a class="btn btn-primary" href="/storyin/index.html">Probar el prototipo</a>
         <a class="btn btn-ghost" routerLink="/" fragment="contacto">Hablemos</a>
       </div>
     </div>
@@ -164,5 +160,5 @@
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Cristina Martínez Franganillo</span><span>Diseñada en Figma y programada en Angular por mí</span></div>
+  <div class="wrap"><span>© 2026 Cristina Martínez Franganillo</span></div>
 </footer>

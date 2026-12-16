@@ -24,6 +24,11 @@ export class HomeComponent {
     Object.entries(CODE).map(([k, v]) => [k, this.sanitizer.bypassSecurityTrustHtml(v)]),
   );
 
+  /** Posición del comparador Figma / código del hero, en %. */
+  readonly pos = signal(50);
+  /** Tras la primera interacción se quita la pista animada del comparador. */
+  readonly touched = signal(false);
+
   readonly copyLabel = signal('copiar');
   readonly copyStatus = signal('');
 
@@ -38,6 +43,11 @@ export class HomeComponent {
     const a = (ev.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="/demos"], a[href^="/responsive"], a[href^="/casos"]');
     const bloque = a?.parentElement?.closest('[id]:not(main)');
     if (bloque) this.retorno.recordar(bloque.id);
+  }
+
+  onCompare(ev: Event): void {
+    this.touched.set(true);
+    this.pos.set(Number((ev.target as HTMLInputElement).value));
   }
 
   copyMail(el: HTMLElement): void {

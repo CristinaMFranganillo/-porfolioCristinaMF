@@ -6,7 +6,7 @@ Frontend UX/UI & Design Systems Engineer. Este repositorio es a la vez mi portfo
 
 | Ruta | Contenido |
 | --- | --- |
-| `/` | Portfolio: ficha profesional, cifras, proceso, casos de estudio, detalles de interfaz, trayectoria y contacto. Prerenderizada. |
+| `/` | Portfolio: presentación, casos de estudio (StoryIn primero), cómo trabajo, detalles de interfaz, sobre mí con trayectoria y contacto. Prerenderizada. |
 | `/demos/asistente` | **Caso 01.** Asistente IA de planificación: conversación con memoria de contexto («más tarde», «otro centro», «con una doctora»), opciones con porcentaje de ajuste y motivos, panel editable «Lo que he entendido», bloques de citas para grupos con selección de trabajadores, deshacer, valoración de respuestas, historial y reservas temporales con cuenta atrás. |
 | `/demos/cobros` | **Caso 02.** Intranet de gestión de cobros (anonimizada): bandeja con filtros en borrador que se aplican al pulsar «Filtrar», marcadores combinables, orden, búsqueda, selección y reasignación múltiple, exportación CSV y paginación; ficha de expediente con barra de acciones, indicadores, siete pestañas y modales validados (actuación con adjunto, aplazamiento, compromiso de pago, reasignar, cerrar…); importación de ingresos diarios, asignación de facturas sin cliente e índice de recaptación con columna, cabecera de dos niveles y totales fijos. |
 | `/demos/design-system` | **Caso 03.** Design system multiempresa: tokens semánticos, varias marcas, tema claro y oscuro, densidad y contraste WCAG comprobado en vivo. |
@@ -23,7 +23,7 @@ Todos los datos son ficticios y las marcas de las demos son inventadas. Los proy
 - `SeoService`: canonical, descripción, `og:url` y `og:title` por ruta a partir de `title` y `data` en `app.routes.ts`
 - Rutas con carga diferida por demo y `withComponentInputBinding()`
 - SCSS con design tokens en custom properties, tema claro y oscuro
-- Geist y Geist Mono servidas desde el propio proyecto (`@fontsource-variable`)
+- Home y caso StoryIn en Atkinson Hyperlegible Next (y su Mono para el código); las demos usan Geist. Todas servidas desde el propio proyecto (`@fontsource-variable`)
 - Sin librerías de componentes: modal sobre `<dialog>` nativo, patrón ARIA tabs, avisos con `aria-live`
 
 ## Detalles de interfaz
@@ -33,14 +33,12 @@ Todos los datos son ficticios y las marcas de las demos son inventadas. Los proy
 - Filtros en borrador con aviso de cambios sin aplicar.
 - Deshacer en lugar de pedir confirmación cuando la acción es reversible.
 
-## Efectos con CSS moderno (`src/styles/_efectos.scss`)
+## CSS moderno (`src/styles/_efectos.scss`)
 
-Sin JavaScript y como mejora progresiva: cada efecto va dentro de `@supports` y solo se anima con `prefers-reduced-motion: no-preference`. Sin soporte, la página se ve igual.
+Sin JavaScript y como mejora progresiva: cada regla va dentro de `@supports` y, sin soporte, la página se ve igual.
 
-- **Contadores** de la franja de cifras con `@property` y `counter()`. El número real sigue en el HTML; el pseudo-elemento lleva texto alternativo vacío para no leerse dos veces.
-- **Líneas entre los pasos** de «Cómo trabajo» con anchor positioning (`anchor-name`, `anchor()`, `anchor-scope`): horizontales en fila y verticales al apilarse.
-- **Entrada de la trayectoria** con `animation-timeline: view()`: solo desplazamiento, sin opacidad, para no bajar el contraste.
 - **`field-sizing: content`** en la caja del chat del asistente (de 2 a 8 líneas) y en los selectores de la barra de la bandeja de cobros.
+- **Sección actual en el menú** con `scroll-target-group` y `:target-current`.
 
 ## Responsive
 
