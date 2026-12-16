@@ -33,12 +33,18 @@ Todos los datos son ficticios y las marcas de las demos son inventadas. Los proy
 - Filtros en borrador con aviso de cambios sin aplicar.
 - Deshacer en lugar de pedir confirmación cuando la acción es reversible.
 
-## CSS moderno (`src/styles/_efectos.scss`)
+## Interacción y CSS moderno
 
-Sin JavaScript y como mejora progresiva: cada regla va dentro de `@supports` y, sin soporte, la página se ve igual.
-
-- **`field-sizing: content`** en la caja del chat del asistente (de 2 a 8 líneas) y en los selectores de la barra de la bandeja de cobros.
+- **Comparador del hero:** la misma pantalla de StoryIn en Figma y programada, con un `input type="range"` accesible (teclado, táctil y lector de pantalla con `aria-valuetext`) que recorta la capa de Figma con `clip-path`. Al cargar hace una pista animada con `@property --pos`, que desaparece con la primera interacción o con `prefers-reduced-motion`.
+- **Cambio de tema con View Transitions:** el tema nuevo se revela en un círculo que nace del botón. Sin soporte o con movimiento reducido, cambia al instante.
+- **`field-sizing: content`** en la caja del chat del asistente y en los selectores de la bandeja de cobros.
 - **Sección actual en el menú** con `scroll-target-group` y `:target-current`.
+
+## Identidad visual (`src/styles/_limpio.scss`)
+
+- Casi monocromo, con bermellón solo en los detalles que guían (comparador, foco, números de los pasos, hover de enlaces).
+- Atkinson Hyperlegible Next con una escala de tercera mayor (1,25) sobre 17 px: 14, 17, 21, 26, 33, 52 y 84 px, definida en variables `--fs-0` a `--fs-6`.
+- Fotografía en blanco y negro con grano de película (SVG `feTurbulence`) y pie editorial.
 
 ## Responsive
 
@@ -54,6 +60,7 @@ Sin JavaScript y como mejora progresiva: cada regla va dentro de `@supports` y, 
 - Modales con foco atrapado, Escape y retorno del foco
 - Errores de formulario asociados con `aria-describedby` y foco en el primer campo con error
 - Respeta `prefers-reduced-motion` y `prefers-color-scheme`
+- axe-core (WCAG 2.2 AA y buenas prácticas): 0 incidencias en la home y en el caso StoryIn, en claro y en oscuro. Sin desbordes de 320 a 1440 px
 
 ## Desarrollo
 

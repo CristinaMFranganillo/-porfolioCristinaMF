@@ -70,6 +70,10 @@
   nav a:hover{color:var(--ink)}
   nav a.nav-cta{color:var(--on-ultra);background:var(--ultra);border-color:var(--ultra);font-weight:600;border-radius:999px;padding:0 16px}
   nav a.nav-cta:hover{color:var(--on-ultra)}
+  @media (max-width:380px){
+    .top .wrap{gap:8px}.top-right{gap:8px}.top nav ul{gap:12px}
+    nav a.nav-cta{padding:0 12px}
+  }
   .theme-btn{border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);transition:border-color .15s ease}
   .theme-btn:hover{border-color:var(--ink)}
   .theme-btn svg{transition:transform .5s var(--ease-out)}
@@ -243,7 +247,7 @@
   /* detalles */
   .det-grid li{border:1px solid var(--rule);border-radius:var(--r-card);box-shadow:none;background:var(--paper);transition:border-color .2s ease}
   .det-grid li:hover{border-color:var(--ink)}
-  .det-demo{border-radius:8px;background:var(--subtle);border:0;height:96px}
+  .det-demo{border-radius:8px;background:var(--subtle);border:0;height:96px;overflow:hidden}
   .det-grid a{color:var(--ink);font-weight:600}
   .det-grid a:hover{color:var(--accent)}
   .mini-sticky .fixed{background:var(--ultra-soft);color:var(--ink)}
@@ -271,6 +275,15 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
     mix-blend-mode:overlay;opacity:.55}
   .photo figcaption{font-size:var(--fs-0);color:var(--ink-soft);font-style:italic}
+  /* foto del monitor junto a la cabecera de «Cómo trabajo» */
+  .como-head{display:grid;gap:var(--s5);margin-bottom:var(--s6);align-items:end}
+  .como-head .sec-head{margin-bottom:0}
+  @media (min-width:980px){.como-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8)}}
+  /* banda a todo el ancho entre «Detalles» y «Sobre mí» */
+  .photo-band{margin:0;gap:12px;padding-bottom:var(--s2)}
+  .photo-band figcaption{text-align:left;width:100%}
+  .photo-band img{border-radius:0;max-height:78vh;object-fit:cover}
+  .photo-band::before{border-radius:0;max-height:78vh}
   .about-photo{width:180px}
   @media (min-width:720px){.about-photo{width:280px;margin-top:var(--s2)}}
   .about-sub{font-size:var(--fs-3);margin:var(--s10) 0 var(--s2)}
