@@ -89,7 +89,7 @@
       <div class="case-info">
         <p class="case-meta"><span class="facets" aria-hidden="true"><i data-facet="design"></i><i data-facet="code"></i></span>Proyecto personal, 2026</p>
         <h3 id="c0">StoryIn, una app que te entrevista para contar tu experiencia</h3>
-        <dl class="summary">
+        <dl class="summary historia">
           <div><dt>Problema</dt><dd>Mucha gente tiene buena experiencia y no sabe contarla en LinkedIn. Las herramientas de IA escriben por ti y acaban sonando todas igual.</dd></div>
           <div><dt>Solución</dt><dd>Una pregunta por pantalla y un borrador escrito solo con lo que respondes. Si falta un dato, la app lo pregunta en lugar de inventarlo.</dd></div>
           <div><dt>Mi rol</dt><dd>Producto, diseño en Figma y desarrollo en Angular, en solitario y con Claude Code como apoyo en el código.</dd></div>
@@ -198,7 +198,7 @@
       <div class="case-info">
         <p class="case-meta"><span class="facets" aria-hidden="true"><i data-facet="design"></i></span>Diseño UX/UI, 2026. Para el equipo interno de planificación.</p>
         <h3 id="c1">Asistente con IA para planificar citas</h3>
-        <dl class="summary">
+        <dl class="summary antes-despues">
           <div><dt>Problema</dt><dd>Para planificar una cita había que cruzar en varias pantallas cliente, trabajadores, centro, fecha, profesional y restricciones.</dd></div>
           <div><dt>Solución</dt><dd>Un asistente que entiende la petición escrita, consulta la agenda real y devuelve opciones que se pueden comparar y reservar.</dd></div>
           <div><dt>Mi rol</dt><dd>Diseño UX/UI del flujo completo en Figma: inicio guiado, conversación, acciones recomendadas, reservas temporales e historial, con sus estados y errores.<!-- PENDIENTE: con quién trabajaste (producto, backend, negocio) --></dd></div>
@@ -240,13 +240,13 @@
                 <div class="erp-h">Expedientes <span class="ai-hint">datos ficticios</span></div>
                 <div class="erp-filters" aria-hidden="true">
                   <span><small>Gestor</small>Todos ▾</span><span><small>Campaña</small>Octubre ▾</span><span><small>Estado</small>Abierto ▾</span>
-                  <span><small>Zona</small>Todas ▾</span><span><small>Importe (€)</small>Desde – hasta</span><span class="more">+14 filtros</span>
+                  <span><small>Zona</small>Todas ▾</span><span><small>Importe (€)</small>Desde – hasta</span><span class="more">+14 filtros</span><span class="marca m-filtros" aria-hidden="true">2</span>
                 </div>
-                <div class="erp-sum"><b class="num">248 expedientes · deuda total 1.284.392,17 €</b><span class="erp-acts"><span>Reasignación múltiple</span><span>Exportar Excel</span></span></div>
+                <div class="erp-sum"><b class="num">248 expedientes · deuda total 1.284.392,17 €</b><span class="erp-acts"><span class="marca" aria-hidden="true">1</span><span>Reasignación múltiple</span><span>Exportar Excel</span></span></div>
                 <div class="res-wrap" aria-hidden="true">
                   <table class="res">
                     <caption class="sr">Bandeja de expedientes de ejemplo</caption>
-                    <thead><tr><th scope="col"><span class="cb on"></span></th><th scope="col">Exp.</th><th scope="col">Cliente</th><th scope="col">Provincia</th><th scope="col">Estado</th><th scope="col" style="text-align:right">Deuda</th></tr></thead>
+                    <thead><tr><th scope="col"><span class="cb on"></span></th><th scope="col">Exp.<span class="marca m-col" aria-hidden="true">3</span></th><th scope="col">Cliente</th><th scope="col">Provincia</th><th scope="col">Estado</th><th scope="col" style="text-align:right">Deuda</th></tr></thead>
                     <tbody>
                       <tr><td><span class="cb"></span></td><td>184520</td><td><b>Talleres Ribera S.L.</b></td><td>Badajoz</td><td><span class="est ab">Abierto</span></td><td class="r">1.200,00 €</td></tr>
                       <tr class="sel"><td><span class="cb on"></span></td><td>184557</td><td><b>Construcciones Alcántara</b></td><td>Cáceres</td><td><span class="est ap">Aplazado</span></td><td class="r">2.073,45 €</td></tr>
@@ -308,13 +308,13 @@
       <div class="case-info">
         <p class="case-meta"><span class="facets" aria-hidden="true"><i data-facet="design"></i><i data-facet="code"></i></span>Diseño UX/UI y frontend, desde 2023. Para los equipos de administración.</p>
         <h3 id="c2">Aplicaciones de intranet para gestión y cobros</h3>
-        <dl class="summary">
+        <dl class="summary ficha-tec">
           <div><dt>Problema</dt><dd>Los equipos trabajan todo el día con cientos de expedientes, filtros cruzados e importes. Cada vista nueva se hacía con estilos a medida y lo importante quedaba escondido.</dd></div>
           <div><dt>Solución</dt><dd>Una aplicación de cobros completa (bandeja, ficha con siete pestañas, importación de movimientos, ingresos diarios y facturas sin cliente) sobre componentes globales.</dd></div>
           <div><dt>Mi rol</dt><dd>Diseño y maquetación de más de 20 vistas y modales en HTML semántico y SCSS, con piezas alineadas con las que ya usaba desarrollo.<!-- PENDIENTE: con quién trabajaste y cuántas personas la usan --></dd></div>
           <div><dt>Resultado</dt><dd>Las pantallas nuevas se montan con piezas existentes, solo con clases y tokens.<!-- PENDIENTE: métrica (tiempo por expediente, errores o tiempo para montar una vista) --></dd></div>
         </dl>
-        <div class="decisions">
+        <div class="decisions numeradas">
           <div class="dec-item"><h4>Lo urgente, en la cabecera de la ficha</h4><p>Los avisos de estado y las cifras clave van arriba, los importes se alinean con números tabulares y las acciones masivas siempre se ven.</p></div>
           <div class="dec-item"><h4>Filtros en borrador que se aplican al pulsar</h4><p>Con decenas de filtros, los cambios quedan en borrador, con un aviso de que hay filtros sin aplicar, y la tabla solo se actualiza al pulsar «Filtrar».<!-- PENDIENTE: el porqué real de esta decisión --></p></div>
           <div class="dec-item"><h4>Columnas, cabecera y totales fijos</h4><p>En las tablas anchas la columna clave, la cabecera y los totales no se pierden al desplazar. La sombra solo aparece cuando hay contenido oculto.</p></div>
@@ -369,6 +369,17 @@
           <div><dt>Mi rol</dt><dd>Lo creé y lo mantengo, en Figma y en código.<!-- PENDIENTE: con quién lo acordaste y quién lo consume --></dd></div>
           <div><dt>Resultado</dt><dd>Diseño y desarrollo usan los mismos nombres, y una marca nueva o el tema oscuro solo cambian valores.<!-- PENDIENTE: nº de apps y componentes, adopción, tiempo de maquetación antes y después --></dd></div>
         </dl>
+        <div class="valor-token" tabindex="0" role="region" aria-label="Tabla del valor al token; en pantallas estrechas se desplaza en horizontal">
+          <table>
+            <caption>Del valor al token: marca Atalaya, tema claro. Datos de la demo.</caption>
+            <thead><tr><th scope="col">Valor</th><th scope="col">Primitivo</th><th scope="col">Token semántico</th></tr></thead>
+            <tbody>
+              @for (t of tokensDs; track t.token) {
+                <tr><td><span class="sw" [style.background]="t.valor" aria-hidden="true"></span><code>{{ t.valor }}</code></td><td><code>{{ t.ref }}</code></td><td><code>{{ t.token }}</code></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
         <div class="decisions">
           <div class="dec-item"><h4>Tokens nombrados por su función</h4><p>Los tokens se llaman por lo que hacen, como <code>action-primary</code>, y no por su valor, como <code>blue-600</code>. Así los componentes no se tocan cuando cambia la marca.</p></div>
           <app-comparacion etiquetaMal="Por su valor" etiquetaBien="Por su función">

@@ -10,6 +10,7 @@ import { ComparacionComponent } from '../../shared/ui/comparacion.component';
 import { AnotacionComponent } from '../../shared/ui/anotacion.component';
 import { CODE } from './code-snippets';
 import { FRAGMENTOS } from './fragmentos';
+import { MARCAS, semanticos } from '../../demos/design-system/ds.data';
 
 @Component({
   selector: 'app-home',
@@ -33,6 +34,9 @@ export class HomeComponent {
   readonly fragHtml: Record<string, SafeHtml> = Object.fromEntries(
     Object.entries(FRAGMENTOS).map(([k, v]) => [k, this.sanitizer.bypassSecurityTrustHtml(v.html)]),
   );
+
+  /** Tabla «valor → token» del caso del design system: los primeros tokens de la marca Atalaya en claro. */
+  readonly tokensDs = semanticos(MARCAS[0], 'claro').slice(0, 5);
 
   /** Posición del comparador Figma / código del hero, en %. */
   readonly pos = signal(50);

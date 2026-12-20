@@ -1,0 +1,72 @@
+/* Un formato distinto para cada caso (el texto es el mismo; cambia cómo se lee)
+   - StoryIn: historia, de arriba abajo, con una línea que une los pasos.
+   - Asistente: antes y después, lado a lado.
+   - Intranet: ficha técnica en cuatro bloques y captura anotada con números que remiten
+     a las decisiones (los números de la captura son decorativos: las decisiones ya lo dicen).
+   - Design system: el resumen clásico y la tabla «valor → token» con datos de la demo.
+   Y las cifras de «Cómo trabajo» en una tarjeta destacada. */
+
+.limpio{
+  /* — StoryIn · historia — */
+  .summary.historia{border-top:0;position:relative;padding-left:28px}
+  .summary.historia::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;background:var(--rule)}
+  .summary.historia div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;border-bottom:0;padding:0 0 var(--s3);position:relative}
+  .summary.historia div::before{content:"";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;
+    background:var(--sheet);border:2px solid var(--facet-design)}
+  .summary.historia div:last-child{padding-bottom:0}
+  .summary.historia div:last-child::before{background:var(--facet-design)}
+  .summary.historia dt{padding-top:0}
+
+  /* — Asistente · antes y después — */
+  .summary.antes-despues{border-top:0;display:grid;gap:var(--s2)}
+  @media (min-width:560px){.summary.antes-despues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .summary.antes-despues div{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start;padding:var(--s2);
+    border:1px solid var(--rule);border-radius:var(--r-card);background:var(--sheet)}
+  .summary.antes-despues div:first-child{border-style:dashed}
+  .summary.antes-despues div:nth-child(2){border-color:var(--ink)}
+  .summary.antes-despues div:nth-child(n+3){grid-column:1/-1;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:var(--s2) 0 0}
+  @media (min-width:560px){.summary.antes-despues div:nth-child(n+3){grid-template-columns:7rem minmax(0,1fr);gap:var(--s2)}}
+
+  /* — Intranet · ficha técnica — */
+  .summary.ficha-tec{border-top:0;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--r-card);overflow:hidden}
+  @media (min-width:560px){.summary.ficha-tec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .summary.ficha-tec div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;padding:var(--s2);border:0;background:var(--sheet)}
+
+  /* decisiones numeradas que remiten a las marcas de la captura */
+  .decisions.numeradas{counter-reset:dec}
+  .decisions.numeradas .dec-item{counter-increment:dec;border-left:0;padding-left:36px;position:relative}
+  .decisions.numeradas .dec-item::before{content:counter(dec);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;
+    display:grid;place-items:center;font:700 var(--fs-0)/1 var(--f-sans);background:var(--facet-design);color:var(--on-accent)}
+  .marca{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none;
+    font:700 .6875rem/1 var(--f-sans);background:var(--facet-design);color:var(--on-accent);box-shadow:0 0 0 3px var(--sheet)}
+  .erp-acts{align-items:center}
+  .erp-filters{position:relative}
+  .erp-filters .m-filtros{position:absolute;right:-8px;top:-8px}
+  .res th .m-col{margin-left:6px;vertical-align:middle}
+
+  /* — Design system · valor → token — */
+  .valor-token{overflow-x:auto}
+  .valor-token table{width:100%;border-collapse:collapse;font-size:var(--fs-0)}
+  .valor-token caption{text-align:left;color:var(--ink-soft);padding-bottom:var(--s1);caption-side:top}
+  .valor-token th{text-align:left;font-weight:700;color:var(--ink);padding:8px 8px 8px 0;border-bottom:1.5px solid var(--ink)}
+  .valor-token td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+  .valor-token td:first-child{display:flex;align-items:center;gap:8px}
+  .valor-token code{background:none;padding:0;font-size:.8125rem;color:var(--ink)}
+  .valor-token td:nth-child(2) code{color:var(--ink-soft)}
+  .valor-token td:last-child code{color:var(--facet-system);font-weight:700}
+  .valor-token td:nth-child(2)::after{content:"→";margin-left:8px;color:var(--ink-soft)}
+  .valor-token .sw{width:16px;height:16px;border-radius:4px;border:1px solid var(--rule);flex:none}
+
+  /* — Cifras de «Cómo trabajo» en una tarjeta destacada — */
+  .proof{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--facet-system);padding:var(--s5)}
+  .proof-stats{gap:0}
+  @media (min-width:640px){.proof-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .proof-stats li{padding:var(--s2) var(--s3);border-left:1px solid var(--rule)}
+  .proof-stats li:first-child{border-left:0;padding-left:0}
+  @media (max-width:639px){
+    .proof-stats{grid-template-columns:minmax(0,1fr)}
+    .proof-stats li{border-left:0;border-top:1px solid var(--rule);padding:var(--s2) 0}
+    .proof-stats li:first-child{border-top:0}
+  }
+  .proof-stats strong{font-size:var(--fs-6);line-height:.95}
+}
