@@ -9,6 +9,7 @@ import { MarcoComponent } from '../../shared/ui/marco.component';
 import { ComparacionComponent } from '../../shared/ui/comparacion.component';
 import { AnotacionComponent } from '../../shared/ui/anotacion.component';
 import { CODE } from './code-snippets';
+import { FRAGMENTOS } from './fragmentos';
 
 @Component({
   selector: 'app-home',
@@ -25,6 +26,12 @@ export class HomeComponent {
   /** Fragmentos de código estáticos y escritos por mí: se marcan como seguros. */
   readonly code: Record<string, SafeHtml> = Object.fromEntries(
     Object.entries(CODE).map(([k, v]) => [k, this.sanitizer.bypassSecurityTrustHtml(v)]),
+  );
+
+  /** Código real del repositorio para «Detalles de interfaz» (lo genera scripts/fragmentos.mjs). */
+  readonly frag = FRAGMENTOS;
+  readonly fragHtml: Record<string, SafeHtml> = Object.fromEntries(
+    Object.entries(FRAGMENTOS).map(([k, v]) => [k, this.sanitizer.bypassSecurityTrustHtml(v.html)]),
   );
 
   /** Posición del comparador Figma / código del hero, en %. */

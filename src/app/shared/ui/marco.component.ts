@@ -48,6 +48,7 @@ export type TipoMarco = 'figma' | 'editor' | 'browser';
     :host([data-tipo="editor"]) .marco-title{font-family:var(--f-mono);font-weight:500;flex:0 1 auto;
       background:var(--sheet);border:1px solid var(--rule);border-bottom-color:transparent;border-radius:6px 6px 0 0;
       padding:3px 10px;margin-bottom:-11px;padding-bottom:9px}
+    :host([data-tipo="editor"]) .marco-bar{flex-wrap:nowrap}
     :host([data-tipo="browser"]) .marco-title{flex:0 1 auto;font-weight:500;background:var(--sheet);border:1px solid var(--rule);
       border-radius:999px;padding:2px 14px}
     .marco-sello{margin-left:auto;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;

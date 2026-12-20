@@ -67,3 +67,14 @@
   /* las anotaciones se colocan sobre su contenedor */
   .states{position:relative}
 }
+
+/* Detalles de interfaz: la demo arriba y debajo el código real que la implementa */
+.limpio{
+  .det-grid{grid-template-columns:minmax(0,1fr)}
+  @media (min-width:860px){ .det-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .det-grid li{grid-template-rows:auto auto 1fr auto;align-content:start}
+  .det-pair{position:relative;display:grid;gap:var(--s3);align-content:start}
+  .det-pair app-marco{border-color:var(--rule)}
+  .det-pair .code{border-radius:0;font-size:.75rem;padding:var(--s2)}
+  .det-pair .code:focus-visible{outline-offset:-3px}
+}
