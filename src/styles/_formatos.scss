@@ -92,6 +92,11 @@
   .mosaico .tema span{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-0);font-weight:600;color:var(--ink-soft)}
   .mosaico figcaption{max-width:72ch;color:var(--ink-soft)}
   .mosaico figcaption b{color:var(--ink)}
+  .mosaico-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--subtle)}
+  .mosaico-video video:focus-visible{outline-offset:-3px}
+  .mosaico-video .video-desc{max-width:72ch;color:var(--ink-soft)}
+  .mosaico-video .video-desc summary{cursor:pointer;font-weight:600;color:var(--ink);width:fit-content}
+  .mosaico-video .video-desc p{margin:var(--s1) 0 0}
 }
 
 /* «Por qué empiezo por un design system»: principios numerados con su faceta y la librería propia como prueba */

@@ -418,6 +418,19 @@
       <li data-facet="design"><h3>Accesible por defecto</h3><p>El contraste se comprueba en cada tema y en los dos modos. Si un par de colores no llega a AA, el build falla.</p></li>
       <li data-facet="code"><h3>Pantallas más rápidas</h3><p>Las pantallas nuevas se montan con piezas que ya existen, solo con clases y tokens.</p></li>
     </ol>
+    <figure class="mosaico mosaico-video" aria-labelledby="video-pie">
+      <app-marco tipo="browser" titulo="Mi librería en vídeo · 34 s">
+        <video controls playsinline preload="none" width="1280" height="720" poster="/casos/mosaico/libreria-poster.webp" aria-describedby="video-desc">
+          <source src="/casos/mosaico/libreria.mp4" type="video/mp4">
+          <track kind="captions" src="/casos/mosaico/libreria.es.vtt" srclang="es" label="Español">
+        </video>
+      </app-marco>
+      <figcaption id="video-pie"><b>La librería en 34 segundos:</b> un cambio de marca, el modo noche, los componentes y el contraste comprobado.</figcaption>
+      <details class="video-desc" id="video-desc">
+        <summary>Qué se ve en el vídeo</summary>
+        <p>El panel de prevención de la librería aparece con el tema Base. Al elegir el tema Bosque, el mismo panel cambia de color, tipografía y esquinas sin tocar los componentes. Después pasa a modo noche. Luego se ven los botones y los cuatro avisos de la librería (información, guardado, atención y error). Por último, la paleta de colores con un sello AA para claro y noche: si un tema no llega a AA, el build falla. Cierra con «Mi librería de diseño para Angular. Diseñada en Figma. Programada en Angular.» Suena música instrumental, sin voz.</p>
+      </details>
+    </figure>
     <figure class="mosaico" aria-labelledby="mosaico-pie">
       <app-marco tipo="browser" titulo="Mi librería de componentes · Storybook">
         <div class="mosaico-temas">
