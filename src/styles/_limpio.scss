@@ -21,6 +21,11 @@
   /* los botones principales van en tinta; el bermellón es para detalles */
   --ultra:#141414;--ultra-soft:#EDEDEC;--on-ultra:#FFFFFF;
   --spec:#B3261E;--spec-soft:#FBE9E7;--ok:#1F6E45;--danger:#B3261E;
+  /* facetas: qué parte del trabajo es cada cosa. Solo como marca (punto, línea, resaltado,
+     etiqueta), nunca como fondo de un bloque. Contraste ≥ 4,5:1 sobre papel, subtle y su -soft. */
+  --facet-design:#C2321A;--facet-design-soft:#FBE9E5;   /* bermellón: el acento de siempre */
+  --facet-code:#2B44E8;--facet-code-soft:#E6E9FD;       /* cobalto */
+  --facet-system:#8A5A00;--facet-system-soft:#F5EBD6;   /* ocre */
   --code-bg:#161616;--code-fg:#EAEAEA;--code-k:#FF9A82;--code-a:#F2C07A;--code-s:#B9DDA0;--code-c:#8E8E8E;
   --radius:8px;--r-card:12px;
   --ease-out:cubic-bezier(.22,1,.36,1);
@@ -40,6 +45,9 @@
   --accent:#FF7A5C;--accent-soft:#3A1E17;--on-accent:#171717;
   --ultra:#F1F1EF;--ultra-soft:#2A2A29;--on-ultra:#171717;
   --spec:#FF9C93;--spec-soft:#3A1A17;--ok:#7FD3A4;--danger:#FF9C93;--code-bg:#0F0F0F;color-scheme:dark;
+  --facet-design:#FF7A5C;--facet-design-soft:#3A1E17;
+  --facet-code:#8C9AFF;--facet-code-soft:#1F2552;
+  --facet-system:#E0B45A;--facet-system-soft:#3A2D12;
 }
 @media (prefers-color-scheme: dark){ :root.limpio:not([data-theme="light"]){ @include limpio-oscuro; } }
 :root.limpio[data-theme="dark"]{ @include limpio-oscuro; }

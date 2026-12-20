@@ -1,0 +1,52 @@
+/* Facetas: qué parte del trabajo es cada cosa. Diseño (bermellón), código (cobalto) y
+   sistema (ocre). Los colores viven en _limpio.scss (--facet-*), en claro y en oscuro.
+
+   Reglas:
+   - El color nunca es la única pista: cada marca va junto a un texto que ya dice lo mismo
+     («Diseño UX/UI», «CFGS Desarrollo de Aplicaciones Web»…) y la leyenda de «Casos» lo explica.
+   - Solo marcas pequeñas (punto, línea, borde). Nunca fondo de un bloque.
+   - Los puntos son decorativos (aria-hidden) y en colores forzados pasan a CanvasText. */
+
+.limpio{
+  [data-facet="design"]{--f:var(--facet-design);--f-soft:var(--facet-design-soft)}
+  [data-facet="code"]{--f:var(--facet-code);--f-soft:var(--facet-code-soft)}
+  [data-facet="system"]{--f:var(--facet-system);--f-soft:var(--facet-system-soft)}
+
+  /* grupo de puntos: <span class="facets" aria-hidden="true"><i data-facet="design"></i>…</span> */
+  .facets{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+  .facets i{display:block;width:8px;height:8px;border-radius:50%;background:var(--f)}
+
+  /* leyenda en la cabecera de «Casos» */
+  .facet-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px var(--s3);font-size:var(--fs-0);font-weight:600;color:var(--ink-soft)}
+  .facet-legend li{display:inline-flex;align-items:center;gap:8px}
+  .facet-legend li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--f)}
+
+  /* índice de casos y meta de cada caso: los puntos van delante de la etiqueta */
+  .case-list em,.case-meta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .case-list em{flex-wrap:nowrap}
+  @media (min-width:860px){.case-list em{justify-content:flex-end}}
+
+  /* comparador: Figma en el color de diseño, Angular en el de código */
+  .cmp-legend span:first-child{color:var(--facet-design)}
+  .cmp-legend span:last-child{color:var(--facet-code)}
+  .cmp-legend span:first-child::before{background:var(--facet-design)}
+  .cmp-legend span:last-child::after{background:var(--facet-code)}
+  /* el tirador lleva los dos colores, uno por lado */
+  .cmp-handle{background:linear-gradient(to right,var(--facet-design) 50%,var(--facet-code) 50%)}
+  .cmp-handle i{background:linear-gradient(to right,var(--facet-design) 50%,var(--facet-code) 50%)}
+
+  /* trayectoria: el año lleva las facetas de esa etapa */
+  .timeline .yr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;align-self:start}
+
+  /* competencias: el título del grupo con su punto y los chips con borde de la faceta */
+  .stack-wrap h3[data-facet]{display:flex;align-items:center;gap:8px}
+  .stack-wrap h3[data-facet]::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--f)}
+  .chips[data-facet] .chip,.chip[data-facet]{border-color:color-mix(in srgb,var(--f) 55%,var(--rule))}
+  .chip[data-facet]{display:inline-flex;align-items:center;gap:6px}
+  .chip[data-facet]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--f)}
+
+  @media (forced-colors:active){
+    .facets i,.facet-legend li::before,.stack-wrap h3[data-facet]::before,.chip[data-facet]::before{background:CanvasText}
+    .cmp-handle,.cmp-handle i{background:CanvasText}
+  }
+}
