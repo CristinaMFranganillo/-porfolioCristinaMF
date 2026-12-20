@@ -70,3 +70,14 @@
   }
   .proof-stats strong{font-size:var(--fs-6);line-height:.95}
 }
+
+/* Sobre mí: la foto, pequeña y pegada al texto (a su izquierda en escritorio, encima en móvil) */
+.limpio{
+  .about-grid{gap:var(--s3)}
+  @media (min-width:720px){
+    .about-grid{grid-template-columns:150px minmax(0,64ch);gap:var(--s4);justify-content:start}
+    .about-photo{order:-1;width:150px;margin-top:var(--s1)}
+  }
+  @media (max-width:719px){.about-photo{order:-1;width:120px}}
+  .about-photo figcaption{font-size:.75rem}
+}
