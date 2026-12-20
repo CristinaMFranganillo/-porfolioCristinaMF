@@ -278,9 +278,9 @@
   .about-txt h2{margin-bottom:var(--s2)}
   .about-txt p{font-size:var(--fs-1)}
   .about-txt p:first-of-type{font-size:var(--fs-2);line-height:1.5;color:var(--ink);font-weight:500}
-  /* fotografía: blanco y negro con grano de película y pie editorial. Solo fotos reales. */
+  /* fotografía: tono cálido de papel (ya en el archivo), grano de película y pie editorial */
   .photo{margin:0;display:grid;gap:10px}
-  .photo img{display:block;width:100%;height:auto;border-radius:4px;filter:grayscale(1) contrast(1.12) brightness(1.02)}
+  .photo img{display:block;width:100%;height:auto;border-radius:4px}
   .photo{position:relative}
   .photo::before{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:var(--ar,4/5);pointer-events:none;z-index:1;border-radius:4px;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");

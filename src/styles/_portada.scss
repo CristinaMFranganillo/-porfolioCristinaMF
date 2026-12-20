@@ -1,4 +1,4 @@
-/* Portada, «Cómo trabajo» y huecos de foto (fase 6).
+/* Portada y «Cómo trabajo» (fase 6).
    - Resaltado de rotulador detrás de «Diseño» (faceta diseño) y «programo» (faceta código):
      un SVG irregular usado como máscara, así el color sale de los tokens -soft y el texto
      mantiene su contraste. Con prefers-reduced-motion aparece ya pintado.
@@ -28,9 +28,4 @@
     display:grid;place-items:center;font:700 var(--fs-0)/1 var(--f-sans);letter-spacing:0;
     background:var(--f,var(--ink));color:var(--sheet);box-shadow:0 0 0 4px var(--subtle)}
   .steps.linea h3{font-size:var(--fs-3);line-height:1.1}
-
-  /* huecos para fotos reales: reservan el sitio (sin saltos al cargar) hasta que lleguen */
-  .hueco-foto{aspect-ratio:var(--ar);display:grid;place-items:center;border:1.5px dashed var(--rule);border-radius:var(--r-card);
-    background:var(--sheet);color:var(--ink-soft);font-size:var(--fs-0)}
-  .hueco-foto.photo-band{border-radius:0;border-inline:0;max-height:78vh;width:100%;margin-bottom:var(--s2)}
 }
