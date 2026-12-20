@@ -2,7 +2,7 @@
    - Resaltado de rotulador detrás de «Diseño» (faceta diseño) y «programo» (faceta código):
      un SVG irregular usado como máscara, así el color sale de los tokens -soft y el texto
      mantiene su contraste. Con prefers-reduced-motion aparece ya pintado.
-   - Firma dibujándose con stroke-dasharray/dashoffset (provisional hasta tener la real).
+   - Firma original que se dibuja trazo a trazo con stroke-dasharray/dashoffset.
    - «Cómo trabajo» como línea de tiempo vertical con un punto del color de cada faceta. */
 
 .limpio{
@@ -19,9 +19,12 @@
   @keyframes rotular{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
   @media (forced-colors:active){.rotu::before{display:none}}
 
-  .firma{display:block;width:160px;height:auto;margin-top:var(--s3);fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  /* la firma va aparte de los datos: separada por aire y una línea corta, y algo girada */
+  .firma-wrap{margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--rule);width:min(100%,220px)}
+  .firma{display:block;width:200px;height:auto;transform:rotate(-4deg);transform-origin:left center;
+    fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
   @media (prefers-reduced-motion:no-preference){
-    .firma path{stroke-dasharray:1;stroke-dashoffset:1;animation:firmar 1.8s cubic-bezier(.45,.05,.3,1) 1s forwards}
+    .firma path{stroke-dasharray:1;stroke-dashoffset:1;animation:firmar var(--t) linear calc(1s + var(--d)) forwards}
   }
   @keyframes firmar{to{stroke-dashoffset:0}}
 
