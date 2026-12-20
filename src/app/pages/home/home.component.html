@@ -26,13 +26,17 @@
 <section class="hero" id="inicio" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="hero-txt">
-      <h1 id="hero-title"><span class="h-line">Diseño la interfaz</span> <span class="h-line">y la programo.</span></h1>
+      <h1 id="hero-title"><span class="h-line"><span class="rotu" data-facet="design">Diseño</span> la interfaz</span> <span class="h-line">y la <span class="rotu rotu-2" data-facet="code">programo</span>.</span></h1>
       <p class="lede">Soy Cristina Martínez Franganillo. Diseño en Figma aplicaciones de gestión y después las programo en Angular y TypeScript. Ahora trabajo en Vitaly, una empresa de prevención de riesgos laborales, y antes dirigí durante 13 años mi propio estudio de diseño.</p>
       <div class="cta-row">
         <a class="btn btn-primary" routerLink="/" fragment="trabajo">Ver los casos</a>
         <a class="btn btn-ghost" href="/CV_Cristina_Martinez_Franganillo.pdf" download>Descargar el CV <span class="c-cv-meta">(PDF)</span></a>
       </div>
       <p class="hero-meta">Trabajo en remoto desde Extremadura.</p>
+      <!-- TODO Cristina: trazo provisional. Sustitúyelo por tu firma en SVG (un trazo de línea central, sin relleno). -->
+      <svg class="firma" viewBox="0 0 240 70" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M8 46c10-22 22-30 30-24s-6 30-14 30 4-20 20-26 18 8 14 18 10-20 24-22 6 22 14 20 14-22 26-24-2 26 10 24 16-20 30-20 10 16 22 14 24-8 32-12"/>
+      </svg>
     </div>
 
     <figure class="compare-wrap">
@@ -411,18 +415,14 @@
         <h2 id="como-title">Cómo trabajo</h2>
         <p>Normalmente recibo un documento funcional y lo llevo hasta el código. Uso Claude para analizar funcionales largos y Claude Code para pasar de Figma a componentes. Las decisiones de producto, diseño y accesibilidad las tomo yo, y reviso el resultado a mano.</p>
       </div>
-      <figure class="photo como-photo" style="--ar: 1400 / 933">
-        <img src="/fotos/monitor-storyin-800.webp" srcset="/fotos/monitor-storyin-800.webp 800w, /fotos/monitor-storyin-1400.webp 1400w"
-             sizes="(min-width: 980px) 560px, 100vw" width="1400" height="933" loading="lazy" decoding="async"
-             alt="Monitor sobre una mesa con dos marcos de StoryIn abiertos en Figma, en modo claro y oscuro.">
-        <figcaption>Los marcos de StoryIn en Figma, en modo claro y oscuro.</figcaption>
-      </figure>
+      <!-- TODO Cristina: hueco para una foto real de tu proceso (proporción 3:2). Cuando la tengas, va aquí con su alt. -->
+      <div class="hueco-foto como-photo" style="--ar: 3 / 2" aria-hidden="true"><span>Foto real · 3:2</span></div>
     </div>
-    <ol class="steps">
-      <li><h3>Analizar</h3><p>Leo el funcional y saco perfiles, permisos, estados y reglas. Antes de dibujar, apunto los huecos y las dudas.</p></li>
-      <li><h3>Diseñar</h3><p>Diseño en Figma sobre el design system, incluidos los estados de error, vacío y carga, y preparo prototipos navegables.</p></li>
-      <li><h3>Documentar</h3><p>Enlazo cada pantalla con el requisito que cubre y anoto las decisiones pendientes y lo que implican, para que desarrollo sepa qué hacer.</p></li>
-      <li><h3>Programar</h3><p>Programo en Angular y TypeScript, o en otro stack si el proyecto lo pide, y reviso la accesibilidad antes de publicar.</p></li>
+    <ol class="steps linea">
+      <li class="sin-faceta"><h3>Analizar</h3><p>Leo el funcional y saco perfiles, permisos, estados y reglas. Antes de dibujar, apunto los huecos y las dudas.</p></li>
+      <li data-facet="design"><h3>Diseñar</h3><p>Diseño en Figma sobre el design system, incluidos los estados de error, vacío y carga, y preparo prototipos navegables.</p></li>
+      <li data-facet="system"><h3>Documentar</h3><p>Enlazo cada pantalla con el requisito que cubre y anoto las decisiones pendientes y lo que implican, para que desarrollo sepa qué hacer.</p></li>
+      <li data-facet="code"><h3>Programar</h3><p>Programo en Angular y TypeScript, o en otro stack si el proyecto lo pide, y reviso la accesibilidad antes de publicar.</p></li>
     </ol>
     <div class="proof">
       <div class="proof-txt">
@@ -505,12 +505,8 @@
   </div>
 </section>
 
-<figure class="photo photo-band" style="--ar: 2400 / 1350">
-  <img src="/fotos/mesa-1600.webp" srcset="/fotos/mesa-800.webp 800w, /fotos/mesa-1600.webp 1600w, /fotos/mesa-2400.webp 2400w"
-       sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async"
-       alt="Mesa de trabajo junto a una ventana con dos monitores, un teclado, una taza y un cuaderno con bocetos.">
-  <figcaption class="wrap">Espacio de trabajo.</figcaption>
-</figure>
+<!-- TODO Cristina: hueco para una foto real a todo el ancho (proporción 16:9). Cuando la tengas, va aquí con su alt. -->
+<div class="hueco-foto photo-band" style="--ar: 16 / 9" aria-hidden="true"><span>Foto real · 16:9</span></div>
 
 <section class="block about" id="sobre-mi" aria-labelledby="sobre-title">
   <div class="wrap">

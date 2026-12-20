@@ -1,0 +1,42 @@
+/* Portada, «Cómo trabajo» y huecos de foto (fase 6).
+   - Resaltado de rotulador detrás de «Diseño» (faceta diseño) y «programo» (faceta código):
+     un SVG irregular usado como máscara, así el color sale de los tokens -soft y el texto
+     mantiene su contraste. Con prefers-reduced-motion aparece ya pintado.
+   - Firma dibujándose con stroke-dasharray/dashoffset (provisional hasta tener la real).
+   - «Cómo trabajo» como línea de tiempo vertical con un punto del color de cada faceta. */
+
+.limpio{
+  .hero h1{isolation:isolate}
+  .rotu{position:relative;white-space:nowrap}
+  .rotu::before{content:"";position:absolute;z-index:-1;left:-.08em;right:-.1em;top:.18em;bottom:.02em;background:color-mix(in srgb,var(--f) 24%,var(--paper));
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M3 9C40 3 120 5 197 4c-2 9 2 21-1 31-60 3-130 1-192 2C6 27 1 18 3 9z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M3 9C40 3 120 5 197 4c-2 9 2 21-1 31-60 3-130 1-192 2C6 27 1 18 3 9z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  .rotu-2::before{transform:rotate(-1deg)}
+  @media (prefers-reduced-motion:no-preference){
+    .rotu::before{transform-origin:left center;animation:rotular .7s var(--ease-out) .55s both}
+    .rotu-2::before{animation-delay:.8s}
+  }
+  @keyframes rotular{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @media (forced-colors:active){.rotu::before{display:none}}
+
+  .firma{display:block;width:160px;height:auto;margin-top:var(--s3);fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  @media (prefers-reduced-motion:no-preference){
+    .firma path{stroke-dasharray:1;stroke-dashoffset:1;animation:firmar 1.8s cubic-bezier(.45,.05,.3,1) 1s forwards}
+  }
+  @keyframes firmar{to{stroke-dashoffset:0}}
+
+  /* «Cómo trabajo» como línea de tiempo vertical */
+  .steps.linea{grid-template-columns:minmax(0,1fr);gap:0;max-width:760px;position:relative;padding-left:40px}
+  .steps.linea::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:var(--rule)}
+  .steps.linea li{border-top:0;padding:0 0 var(--s5);position:relative;grid-template-columns:minmax(0,1fr)}
+  .steps.linea li:last-child{padding-bottom:0}
+  .steps.linea li::before{content:counter(s);position:absolute;left:-40px;top:0;width:24px;height:24px;margin:0;border-radius:50%;
+    display:grid;place-items:center;font:700 var(--fs-0)/1 var(--f-sans);letter-spacing:0;
+    background:var(--f,var(--ink));color:var(--sheet);box-shadow:0 0 0 4px var(--subtle)}
+  .steps.linea h3{font-size:var(--fs-3);line-height:1.1}
+
+  /* huecos para fotos reales: reservan el sitio (sin saltos al cargar) hasta que lleguen */
+  .hueco-foto{aspect-ratio:var(--ar);display:grid;place-items:center;border:1.5px dashed var(--rule);border-radius:var(--r-card);
+    background:var(--sheet);color:var(--ink-soft);font-size:var(--fs-0)}
+  .hueco-foto.photo-band{border-radius:0;border-inline:0;max-height:78vh;width:100%;margin-bottom:var(--s2)}
+}
