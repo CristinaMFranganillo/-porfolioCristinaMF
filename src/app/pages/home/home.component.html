@@ -82,6 +82,7 @@
         <img src="/casos/storyin/estado-falta-dato.webp" width="600" height="1298" loading="lazy" alt="Estado falta un dato: la app cita la respuesta y pregunta lo que falta.">
         <img src="/casos/storyin/estado-error.webp" width="600" height="1298" loading="lazy" alt="Estado de error: explica que se cortó la conexión y que las respuestas están guardadas.">
         <img src="/casos/storyin/estado-listo.webp" width="600" height="1298" loading="lazy" alt="Estado listo: borrador con los datos de la persona subrayados.">
+        <app-anotacion trazo="circulo" [x]="23" [y]="-4" [ancho]="150" [giro]="-4" nota="falta un dato" />
         <figcaption>Los cuatro estados del borrador: en curso, falta un dato, error y listo.</figcaption>
       </figure>
       </app-marco>
@@ -101,6 +102,10 @@
             <li>axe daba 0 incidencias, pero probando a mano encontré tres fallos, como el foco tapado por la barra fija. Convertí esa revisión en 6 pruebas automáticas.</li>
           </ul>
         </div>
+        <app-comparacion pie="Antes, 1,1:1. Después, 16,3:1.">
+          <img mal src="/casos/storyin/chips-antes.webp" width="760" height="138" loading="lazy" alt="En tema oscuro, el texto del chip activo es blanco sobre fondo casi blanco y no se lee.">
+          <img bien src="/casos/storyin/chips-despues.webp" width="760" height="138" loading="lazy" alt="El texto del chip activo es oscuro y se lee bien.">
+        </app-comparacion>
         <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/casos/storyin">Leer el caso completo</a><a class="btn btn-ghost demo-link" href="/storyin/index.html">Probar el prototipo</a></span>
       </div>
     </article>
@@ -201,6 +206,15 @@
         </dl>
         <div class="decisions">
           <div class="dec-item"><h4>Tarjetas comparables en lugar de párrafos</h4><p>Cada opción muestra su porcentaje de ajuste y por qué no encaja del todo, para decidir de un vistazo. Descarté un chat de texto libre: la IA necesitaba contexto y la persona, respuestas que pudiera comparar.</p></div>
+          <!-- TODO Cristina: el lado «chat de texto libre» es una recreación con los mismos datos ficticios de las tarjetas. Revisa la redacción. -->
+          <app-comparacion etiquetaMal="Chat de texto libre" etiquetaBien="Tarjetas comparables" pie="Recreación con datos ficticios.">
+            <p mal class="comp-prosa">Hay hueco el 14 de junio a las 08:00 en la sede Norte con Lucía Prieto. También a las 11:30 con Andrés Gil, aunque queda fuera de la franja de mañana, o el 15 a las 08:30 en la sede Sur.</p>
+            <ul bien class="comp-opts">
+              <li><b>14 jun · 08:00</b><span>Sede Norte · Lucía Prieto</span><em>96 %</em></li>
+              <li><b>14 jun · 11:30</b><span>Sede Norte · Andrés Gil</span><em>72 %</em></li>
+              <li><b>15 jun · 08:30</b><span>Sede Sur · Lucía Prieto</span><em>48 %</em></li>
+            </ul>
+          </app-comparacion>
           <div class="dec-item"><h4>Elegir el tipo de actividad antes de escribir</h4><p>El campo de texto se desbloquea al elegir el tipo de actividad. Así el asistente tiene menos que adivinar y la ambigüedad se reduce desde el diseño.</p></div>
           <div class="dec-item"><h4>Reservas que caducan a la vista</h4><p>La opción elegida queda reservada 15 minutos hasta que se confirma, y las reservas que están a punto de caducar se resaltan para no perderlas.</p></div>
         </div>
@@ -357,6 +371,14 @@
         </dl>
         <div class="decisions">
           <div class="dec-item"><h4>Tokens nombrados por su función</h4><p>Los tokens se llaman por lo que hacen, como <code>action-primary</code>, y no por su valor, como <code>blue-600</code>. Así los componentes no se tocan cuando cambia la marca.</p></div>
+          <app-comparacion etiquetaMal="Por su valor" etiquetaBien="Por su función">
+            <pre mal class="comp-codigo"><code>.btn-primary &#123;
+  background: var(--blue-600);
+&#125;</code></pre>
+            <pre bien class="comp-codigo"><code>.btn-primary &#123;
+  background: var(--action-primary);
+&#125;</code></pre>
+          </app-comparacion>
           <div class="dec-item"><h4>Tres marcas, una librería</h4><p>Cada marca define sus valores y la librería es la misma para todas. La demo deja cambiar de marca, de tema y de densidad, y comprueba el contraste en vivo.</p></div>
         </div>
         <span class="demo-links"><a class="btn btn-primary demo-link" routerLink="/demos/design-system">Probar la demo</a><a class="btn btn-ghost demo-link" routerLink="/responsive/design-system">Ver en móvil y tablet</a></span>

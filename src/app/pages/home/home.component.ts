@@ -6,12 +6,14 @@ import { ThemeService } from '../../core/theme.service';
 import { RetornoService } from '../../core/retorno.service';
 import { TabsDirective } from '../../shared/tabs.directive';
 import { MarcoComponent } from '../../shared/ui/marco.component';
+import { ComparacionComponent } from '../../shared/ui/comparacion.component';
+import { AnotacionComponent } from '../../shared/ui/anotacion.component';
 import { CODE } from './code-snippets';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, TabsDirective, MarcoComponent],
+  imports: [RouterLink, TabsDirective, MarcoComponent, ComparacionComponent, AnotacionComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent {

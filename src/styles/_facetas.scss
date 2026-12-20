@@ -53,3 +53,17 @@
 
 /* Marco: en móvil las pestañas pasan a su propia fila y el sello se queda arriba, junto al título */
 @media (max-width:719px){ app-marco [marco-acciones]{order:2} }
+
+/* Contenido de las comparaciones ❌/✅ de la home */
+.limpio{
+  app-comparacion img{display:block;width:100%;height:auto;border-radius:6px}
+  .comp-prosa{margin:0;padding:10px 12px;border-radius:12px;background:var(--subtle);color:var(--ink);line-height:1.5}
+  .comp-opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .comp-opts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet)}
+  .comp-opts b{color:var(--ink)}
+  .comp-opts span{grid-column:1;color:var(--ink-soft)}
+  .comp-opts em{grid-column:2;grid-row:1 / span 2;align-self:center;font-style:normal;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .comp-codigo{margin:0;padding:10px 12px;border-radius:8px;background:var(--code-bg);color:var(--code-fg);font:500 var(--fs-0)/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+  /* las anotaciones se colocan sobre su contenedor */
+  .states{position:relative}
+}
