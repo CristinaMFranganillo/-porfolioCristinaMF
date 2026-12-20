@@ -45,6 +45,23 @@ export class ThemeService {
     doc.startViewTransition(run);
   }
 
+  /** Si hay un tema guardado en este navegador (lo único que guarda la web). */
+  readonly recordado = computed(() => this.choice() !== null);
+
+  /** Guarda el tema actual para la próxima visita. */
+  recordar(): void {
+    this.choice.set(this.isDark() ? 'dark' : 'light');
+    this.apply();
+    try { localStorage.setItem(KEY, this.choice()!); } catch { /* almacenamiento no disponible */ }
+  }
+
+  /** Borra el tema guardado: la web vuelve a seguir el tema del sistema. */
+  olvidar(): void {
+    try { localStorage.removeItem(KEY); } catch { /* almacenamiento no disponible */ }
+    this.choice.set(null);
+    if (this.browser) delete this.doc.documentElement.dataset['theme'];
+  }
+
   private apply(): void {
     const c = this.choice();
     if (c && this.browser) this.doc.documentElement.dataset['theme'] = c;

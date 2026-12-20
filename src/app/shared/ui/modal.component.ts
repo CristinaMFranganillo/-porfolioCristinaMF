@@ -9,23 +9,23 @@ import { Component, ElementRef, effect, input, output, viewChild } from '@angula
   standalone: true,
   template: `
     <dialog #dlg [attr.aria-labelledby]="titleId" (close)="closed.emit()" (click)="onBackdrop($event)">
-      <header>
+      <div class="hd">
         <h2 [id]="titleId">{{ heading() }}</h2>
         <button type="button" class="x" (click)="dlg.close()" aria-label="Cerrar">✕</button>
-      </header>
+      </div>
       <div class="body"><ng-content /></div>
-      <footer><ng-content select="[actions]" /></footer>
+      <div class="ft"><ng-content select="[actions]" /></div>
     </dialog>
   `,
   styles: `
     dialog{border:1px solid var(--rule);border-radius:10px;padding:0;width:min(520px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);box-shadow:0 24px 64px -24px rgb(0 0 0 / .45)}
     dialog::backdrop{background:rgb(14 15 30 / .45)}
-    header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--rule)}
+    .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--rule)}
     h2{font-size:1rem;font-weight:600;letter-spacing:-.01em;margin:0}
     .x{border:0;background:transparent;color:var(--ink-soft);font-size:1rem;cursor:pointer;width:32px;height:32px;border-radius:6px}
     .x:hover{background:var(--paper)}
     .body{padding:20px;display:grid;gap:14px;font-size:.875rem}
-    footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--rule)}
+    .ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--rule)}
   `,
 })
 export class ModalComponent {

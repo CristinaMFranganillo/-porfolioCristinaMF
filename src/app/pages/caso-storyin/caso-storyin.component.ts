@@ -1,3 +1,4 @@
+import { PrivacidadComponent } from '../../shared/ui/privacidad.component';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -8,7 +9,7 @@ import { RetornoService } from '../../core/retorno.service';
 @Component({
   selector: 'app-caso-storyin',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, PrivacidadComponent],
   templateUrl: './caso-storyin.component.html',
 })
 export class CasoStoryinComponent {

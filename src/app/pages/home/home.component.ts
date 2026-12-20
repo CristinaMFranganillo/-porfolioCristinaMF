@@ -1,3 +1,4 @@
+import { PrivacidadComponent } from '../../shared/ui/privacidad.component';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -15,7 +16,7 @@ import { MARCAS, semanticos } from '../../demos/design-system/ds.data';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, TabsDirective, MarcoComponent, ComparacionComponent, AnotacionComponent],
+  imports: [RouterLink, TabsDirective, MarcoComponent, ComparacionComponent, AnotacionComponent, PrivacidadComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent {
