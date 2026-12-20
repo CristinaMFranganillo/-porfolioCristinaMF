@@ -12,6 +12,8 @@ import { RetornoService } from '../../core/retorno.service';
   template: `
     <nav class="demo-bar" aria-label="Demo del portfolio">
       <a routerLink="/" [fragment]="retorno.volverA('trabajo')" class="back">← Portfolio</a>
+      <!-- TODO Cristina: monograma provisional; cámbialo por tu avatar o tesela cuando lo decidas -->
+      <span class="sello" aria-hidden="true" title="Cristina Martínez Franganillo">CMF</span>
       <span class="title">{{ title() }}</span>
       <span class="note">Demo interactiva · datos ficticios</span>
       @if (responsive()) { <a class="resp" [routerLink]="['/responsive', responsive()]">Ver en móvil y tablet</a> }
@@ -25,6 +27,7 @@ import { RetornoService } from '../../core/retorno.service';
     .back{color:var(--paper);text-decoration:none;font-weight:600}
     .back:hover{text-decoration:underline}
     .title{font-family:var(--f-mono);opacity:.8}
+    .sello{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;flex:none;font:700 .5625rem/1 var(--f-sans);letter-spacing:.02em;border:1px solid color-mix(in srgb,var(--paper) 45%,transparent)}
     .resp{color:var(--paper);font-size:.75rem;text-decoration:none;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);border-radius:6px;padding:4px 10px}
     .resp:hover{background:color-mix(in srgb,var(--paper) 12%,transparent)}
     :host(.embebida){display:none}

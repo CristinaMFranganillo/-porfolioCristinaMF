@@ -15,11 +15,12 @@
 :root.limpio{
   --f-sans:"Atkinson Hyperlegible Next Variable","Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"Atkinson Hyperlegible Mono Variable","Atkinson Hyperlegible Mono",ui-monospace,Consolas,monospace;
-  --paper:#FFFFFF;--sheet:#FFFFFF;--subtle:#F3F3F2;
-  --ink:#141414;--ink-soft:#575757;--rule:#E1E1DF;--hair:#E1E1DF;
+  /* papel cálido y tarjetas en blanco: las láminas, marcos y tarjetas quedan como objetos sobre la mesa */
+  --paper:#F6F2EA;--sheet:#FFFFFF;--subtle:#EEE8DC;
+  --ink:#1C1A17;--ink-soft:#57524A;--rule:#E0D9CB;--hair:#E0D9CB;
   --accent:#C2321A;--accent-soft:#FBE9E5;--on-accent:#FFFFFF;
   /* los botones principales van en tinta; el bermellón es para detalles */
-  --ultra:#141414;--ultra-soft:#EDEDEC;--on-ultra:#FFFFFF;
+  --ultra:#1C1A17;--ultra-soft:#EBE5D9;--on-ultra:#FFFFFF;
   --spec:#B3261E;--spec-soft:#FBE9E7;--ok:#1F6E45;--danger:#B3261E;
   /* facetas: qué parte del trabajo es cada cosa. Solo como marca (punto, línea, resaltado,
      etiqueta), nunca como fondo de un bloque. Contraste ≥ 4,5:1 sobre papel, subtle y su -soft. */
@@ -40,10 +41,10 @@
   --shadow-sm:none;--shadow-md:none;
 }
 @mixin limpio-oscuro{
-  --paper:#171717;--subtle:#1F1F1E;--sheet:#222221;
-  --ink:#F1F1EF;--ink-soft:#ADADAA;--rule:#333331;--hair:#333331;
+  --paper:#191714;--subtle:#201E1A;--sheet:#25221E;
+  --ink:#F2EFE9;--ink-soft:#ADA79D;--rule:#37332D;--hair:#37332D;
   --accent:#FF7A5C;--accent-soft:#3A1E17;--on-accent:#171717;
-  --ultra:#F1F1EF;--ultra-soft:#2A2A29;--on-ultra:#171717;
+  --ultra:#F2EFE9;--ultra-soft:#2D2A25;--on-ultra:#191714;
   --spec:#FF9C93;--spec-soft:#3A1A17;--ok:#7FD3A4;--danger:#FF9C93;--code-bg:#0F0F0F;color-scheme:dark;
   --facet-design:#FF7A5C;--facet-design-soft:#3A1E17;
   --facet-code:#8C9AFF;--facet-code-soft:#1F2552;
@@ -220,7 +221,7 @@
   .code{font-family:var(--f-mono)}
 
   /* StoryIn */
-  .states{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);padding:var(--s3);background:var(--subtle);border:0}
+  .states{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);padding:var(--s3);background:var(--sheet);border:0}
   .states img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);transition:transform .35s var(--ease-out)}
   @media (hover:hover) and (pointer:fine){.states img:hover{transform:translateY(-6px)}}
   .states figcaption{grid-column:1/-1;font-size:var(--t-sm);color:var(--ink-soft)}
@@ -253,7 +254,7 @@
   .proof .case-no{display:none}
 
   /* detalles */
-  .det-grid li{border:1px solid var(--rule);border-radius:var(--r-card);box-shadow:none;background:var(--paper);transition:border-color .2s ease}
+  .det-grid li{border:1px solid var(--rule);border-radius:var(--r-card);box-shadow:none;background:var(--sheet);transition:border-color .2s ease}
   .det-grid li:hover{border-color:var(--ink)}
   .det-demo{border-radius:8px;background:var(--subtle);border:0;height:96px;overflow:hidden}
   .det-grid a{color:var(--ink);font-weight:600}

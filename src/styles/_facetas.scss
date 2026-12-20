@@ -50,3 +50,6 @@
     .cmp-handle,.cmp-handle i{background:CanvasText}
   }
 }
+
+/* Marco: en móvil las pestañas pasan a su propia fila y el sello se queda arriba, junto al título */
+@media (max-width:719px){ app-marco [marco-acciones]{order:2} }

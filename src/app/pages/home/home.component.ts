@@ -5,12 +5,13 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ThemeService } from '../../core/theme.service';
 import { RetornoService } from '../../core/retorno.service';
 import { TabsDirective } from '../../shared/tabs.directive';
+import { MarcoComponent } from '../../shared/ui/marco.component';
 import { CODE } from './code-snippets';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, TabsDirective],
+  imports: [RouterLink, TabsDirective, MarcoComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent {
