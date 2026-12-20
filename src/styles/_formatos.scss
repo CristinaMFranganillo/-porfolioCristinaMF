@@ -93,3 +93,15 @@
   .mosaico figcaption{max-width:72ch;color:var(--ink-soft)}
   .mosaico figcaption b{color:var(--ink)}
 }
+
+/* «Por qué empiezo por un design system»: principios numerados con su faceta y Mosaico como prueba */
+.limpio{
+  .ds-porque{border-top:1px solid var(--rule)}
+  .principios{list-style:none;margin:0 0 var(--s6);padding:0;display:grid;gap:var(--s4) var(--s5);counter-reset:pr;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:720px){.principios{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:1100px){.principios{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .principios li{counter-increment:pr;display:grid;gap:6px;align-content:start;padding-top:var(--s2);border-top:2px solid var(--f)}
+  .principios li::before{content:counter(pr,decimal-leading-zero);font:700 var(--fs-0)/1 var(--f-sans);color:var(--f);letter-spacing:.04em}
+  .principios h3{font-size:var(--fs-2);letter-spacing:-.01em}
+  .principios p{color:var(--ink-soft)}
+}
