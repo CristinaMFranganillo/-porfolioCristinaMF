@@ -16,11 +16,11 @@
   --f-sans:"Atkinson Hyperlegible Next Variable","Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"Atkinson Hyperlegible Mono Variable","Atkinson Hyperlegible Mono",ui-monospace,Consolas,monospace;
   /* papel cálido y tarjetas en blanco: las láminas, marcos y tarjetas quedan como objetos sobre la mesa */
-  --paper:#F6F2EA;--sheet:#FFFFFF;--subtle:#EEE8DC;
-  --ink:#1C1A17;--ink-soft:#57524A;--rule:#E0D9CB;--hair:#E0D9CB;
+  --paper:#FAF8F3;--sheet:#FFFFFF;--subtle:#F3EFE6;
+  --ink:#1C1A17;--ink-soft:#57524A;--rule:#E4DED2;--hair:#E4DED2;
   --accent:#C2321A;--accent-soft:#FBE9E5;--on-accent:#FFFFFF;
   /* los botones principales van en tinta; el bermellón es para detalles */
-  --ultra:#1C1A17;--ultra-soft:#EBE5D9;--on-ultra:#FFFFFF;
+  --ultra:#1C1A17;--ultra-soft:#EFEAE0;--on-ultra:#FFFFFF;
   --spec:#B3261E;--spec-soft:#FBE9E7;--ok:#1F6E45;--danger:#B3261E;
   /* facetas: qué parte del trabajo es cada cosa. Solo como marca (punto, línea, resaltado,
      etiqueta), nunca como fondo de un bloque. Contraste ≥ 4,5:1 sobre papel, subtle y su -soft. */
