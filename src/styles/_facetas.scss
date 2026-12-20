@@ -51,7 +51,7 @@
   }
 }
 
-/* Marco: en móvil las pestañas pasan a su propia fila y el sello se queda arriba, junto al título */
+/* Marco: en móvil las pestañas pasan a su propia fila, debajo del título */
 @media (max-width:719px){ app-marco [marco-acciones]{order:2} }
 
 /* Contenido de las comparaciones ❌/✅ de la home */

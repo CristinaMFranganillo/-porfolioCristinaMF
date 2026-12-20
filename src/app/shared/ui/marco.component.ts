@@ -15,7 +15,6 @@ export type TipoMarco = 'figma' | 'editor' | 'browser';
  * - figma: el título va precedido del símbolo de marco (#).
  * - editor: el título se lee como una pestaña de archivo, en monoespaciada.
  * - browser: el título va en una barra de dirección.
- * El sello (monograma CMF) se puede quitar con [sello]="false".
  */
 @Component({
   selector: 'app-marco',
@@ -30,9 +29,6 @@ export type TipoMarco = 'figma' | 'editor' | 'browser';
         {{ titulo() }}
       </span>
       <ng-content select="[marco-acciones]" />
-      @if (sello()) {
-        <span class="marco-sello" aria-hidden="true" title="Cristina Martínez Franganillo">CMF</span>
-      }
     </div>
     <div class="marco-body"><ng-content /></div>
   `,
@@ -50,8 +46,6 @@ export type TipoMarco = 'figma' | 'editor' | 'browser';
     :host([data-tipo="editor"]) .marco-bar{flex-wrap:nowrap}
     :host([data-tipo="browser"]) .marco-title{flex:0 1 auto;font-weight:500;background:var(--sheet);border:1px solid var(--rule);
       border-radius:999px;padding:2px 14px}
-    .marco-sello{margin-left:auto;flex:none;display:grid;place-items:center;width:30px;height:22px;border-radius:6px;
-      font:700 .5625rem/1 var(--f-sans);letter-spacing:.06em;color:var(--sheet);background:var(--ink)}
     .marco-body{min-width:0}
     @media (forced-colors:active){.marco-dots i{background:CanvasText}}
   `],
@@ -59,5 +53,4 @@ export type TipoMarco = 'figma' | 'editor' | 'browser';
 export class MarcoComponent {
   readonly tipo = input<TipoMarco>('browser');
   readonly titulo = input.required<string>();
-  readonly sello = input(true);
 }

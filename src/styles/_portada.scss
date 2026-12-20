@@ -29,3 +29,18 @@
     background:var(--f,var(--ink));color:var(--sheet);box-shadow:0 0 0 4px var(--subtle)}
   .steps.linea h3{font-size:var(--fs-3);line-height:1.1}
 }
+
+/* Cabecera: nombre y rol, solo tipografía. */
+.limpio{
+  .top .wrap{height:68px}
+  .mark{align-items:center}
+  .mark-txt{display:grid;gap:3px;min-width:0;line-height:1.1}
+  .mark-name{font-size:.9375rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .mark-role{font-size:.75rem;font-weight:500;letter-spacing:0;color:var(--ink-soft)}
+  .mark:hover .mark-name{color:var(--ink)}
+  @media (max-width:979px){.mark-role{display:none}}
+  /* en móvil el nombre completo sigue ahí para el lector de pantalla; se ve el corto */
+  @media (max-width:640px){
+    .mark .full{display:inline;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  }
+}

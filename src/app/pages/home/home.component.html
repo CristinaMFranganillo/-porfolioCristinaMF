@@ -2,9 +2,12 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" routerLink="/" fragment="inicio" aria-label="Cristina Martínez Franganillo, ir al inicio">
-      <span class="full">Cristina Martínez Franganillo</span>
-      <span class="short" aria-hidden="true">Cristina M. F.</span>
+    <a class="mark" routerLink="/" fragment="inicio">
+      <span class="mark-txt">
+        <span class="mark-name"><span class="full">Cristina Martínez Franganillo</span><span class="short" aria-hidden="true">Cristina Martínez</span></span>
+        <span class="mark-role">Frontend UX/UI &amp; Design Systems</span>
+      </span>
+      <span class="sr">, ir al inicio</span>
     </a>
     <div class="top-right">
       <nav aria-label="Principal">
@@ -451,7 +454,7 @@
           <div class="mini-sticky"><span class="fixed">Delegación</span><span class="sh"></span><span>Nº</span><span>€</span><span>%</span><span>Nº</span><span>€</span></div>
         </div>
           <app-anotacion trazo="flecha-curva" [x]="74" [y]="18" [giro]="62" [ancho]="76" />
-          <app-marco tipo="editor" [titulo]="frag['sticky'].archivo + ' · ' + frag['sticky'].desde + '–' + frag['sticky'].hasta" [sello]="false">
+          <app-marco tipo="editor" [titulo]="frag['sticky'].archivo + ' · ' + frag['sticky'].desde + '–' + frag['sticky'].hasta">
             <pre class="code" tabindex="0" role="region" [attr.aria-label]="'Código real de ' + frag['sticky'].ruta + ', líneas ' + frag['sticky'].desde + ' a ' + frag['sticky'].hasta" [style.counter-reset]="'ln ' + (frag['sticky'].desde - 1)"><code [innerHTML]="fragHtml['sticky']"></code></pre>
           </app-marco>
         </div>
@@ -463,7 +466,7 @@
         <div class="det-pair">
         <div class="det-demo" aria-hidden="true"><span class="mini-err"><small>Tipo de actuación *</small><i></i><em>Elige el tipo de actuación para continuar.</em></span></div>
           <app-anotacion trazo="flecha-curva" [x]="74" [y]="18" [giro]="62" [ancho]="76" />
-          <app-marco tipo="editor" [titulo]="frag['errores'].archivo + ' · ' + frag['errores'].desde + '–' + frag['errores'].hasta" [sello]="false">
+          <app-marco tipo="editor" [titulo]="frag['errores'].archivo + ' · ' + frag['errores'].desde + '–' + frag['errores'].hasta">
             <pre class="code" tabindex="0" role="region" [attr.aria-label]="'Código real de ' + frag['errores'].ruta + ', líneas ' + frag['errores'].desde + ' a ' + frag['errores'].hasta" [style.counter-reset]="'ln ' + (frag['errores'].desde - 1)"><code [innerHTML]="fragHtml['errores']"></code></pre>
           </app-marco>
         </div>
@@ -475,7 +478,7 @@
         <div class="det-pair">
         <div class="det-demo" aria-hidden="true"><span class="mini-kbd"><kbd>←</kbd><kbd>→</kbd><kbd>Esc</kbd><kbd>↑</kbd></span></div>
           <app-anotacion trazo="flecha-curva" [x]="74" [y]="18" [giro]="62" [ancho]="76" />
-          <app-marco tipo="editor" [titulo]="frag['teclado'].archivo + ' · ' + frag['teclado'].desde + '–' + frag['teclado'].hasta" [sello]="false">
+          <app-marco tipo="editor" [titulo]="frag['teclado'].archivo + ' · ' + frag['teclado'].desde + '–' + frag['teclado'].hasta">
             <pre class="code" tabindex="0" role="region" [attr.aria-label]="'Código real de ' + frag['teclado'].ruta + ', líneas ' + frag['teclado'].desde + ' a ' + frag['teclado'].hasta" [style.counter-reset]="'ln ' + (frag['teclado'].desde - 1)"><code [innerHTML]="fragHtml['teclado']"></code></pre>
           </app-marco>
         </div>
@@ -487,7 +490,7 @@
         <div class="det-pair">
         <div class="det-demo" aria-hidden="true"><span class="mini-grow"><span><span>Busca cita el martes</span><span>por la mañana en la sede Norte</span></span><b>Enviar</b></span></div>
           <app-anotacion trazo="flecha-curva" [x]="74" [y]="18" [giro]="62" [ancho]="76" />
-          <app-marco tipo="editor" [titulo]="frag['crece'].archivo + ' · ' + frag['crece'].desde + '–' + frag['crece'].hasta" [sello]="false">
+          <app-marco tipo="editor" [titulo]="frag['crece'].archivo + ' · ' + frag['crece'].desde + '–' + frag['crece'].hasta">
             <pre class="code" tabindex="0" role="region" [attr.aria-label]="'Código real de ' + frag['crece'].ruta + ', líneas ' + frag['crece'].desde + ' a ' + frag['crece'].hasta" [style.counter-reset]="'ln ' + (frag['crece'].desde - 1)"><code [innerHTML]="fragHtml['crece']"></code></pre>
           </app-marco>
         </div>
