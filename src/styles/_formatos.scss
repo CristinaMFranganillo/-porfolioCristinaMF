@@ -1,37 +1,11 @@
-/* Un formato distinto para cada caso (el texto es el mismo; cambia cómo se lee)
-   - StoryIn: historia, de arriba abajo, con una línea que une los pasos.
-   - Asistente: antes y después, lado a lado.
-   - Intranet: ficha técnica en cuatro bloques y captura anotada con números que remiten
-     a las decisiones (los números de la captura son decorativos: las decisiones ya lo dicen).
-   - Design system: el resumen clásico y la tabla «valor → token» con datos de la demo.
+/* Los cuatro casos comparten la misma ficha (Problema, Solución, Mi rol, Resultado: filas de
+   definición, en _limpio.scss) para que se lean igual. Aquí, lo propio de cada uno:
+   - Intranet: captura anotada con números que remiten a las decisiones (los números de la
+     captura son decorativos: las decisiones ya lo dicen).
+   - Design system: la tabla «valor → token» con datos de la demo.
    Y las cifras de «Cómo trabajo» en una tarjeta destacada. */
 
 .limpio{
-  /* — StoryIn · historia — */
-  .summary.historia{border-top:0;position:relative;padding-left:28px}
-  .summary.historia::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;background:var(--rule)}
-  .summary.historia div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;border-bottom:0;padding:0 0 var(--s3);position:relative}
-  .summary.historia div::before{content:"";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;
-    background:var(--sheet);border:2px solid var(--facet-design)}
-  .summary.historia div:last-child{padding-bottom:0}
-  .summary.historia div:last-child::before{background:var(--facet-design)}
-  .summary.historia dt{padding-top:0}
-
-  /* — Asistente · antes y después — */
-  .summary.antes-despues{border-top:0;display:grid;gap:var(--s2)}
-  @media (min-width:560px){.summary.antes-despues{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .summary.antes-despues div{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start;padding:var(--s2);
-    border:1px solid var(--rule);border-radius:var(--r-card);background:var(--sheet)}
-  .summary.antes-despues div:first-child{border-style:dashed}
-  .summary.antes-despues div:nth-child(2){border-color:var(--ink)}
-  .summary.antes-despues div:nth-child(n+3){grid-column:1/-1;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:var(--s2) 0 0}
-  @media (min-width:560px){.summary.antes-despues div:nth-child(n+3){grid-template-columns:7rem minmax(0,1fr);gap:var(--s2)}}
-
-  /* — Intranet · ficha técnica — */
-  .summary.ficha-tec{border-top:0;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--r-card);overflow:hidden}
-  @media (min-width:560px){.summary.ficha-tec{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .summary.ficha-tec div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;padding:var(--s2);border:0;background:var(--sheet)}
-
   /* decisiones numeradas que remiten a las marcas de la captura */
   .decisions.numeradas{counter-reset:dec}
   .decisions.numeradas .dec-item{counter-increment:dec;border-left:0;padding-left:36px;position:relative}
@@ -71,15 +45,21 @@
   .proof-stats strong{font-size:var(--fs-6);line-height:.95}
 }
 
-/* Sobre mí: la foto, pequeña y pegada al texto (a su izquierda en escritorio, encima en móvil) */
+/* Sobre mí: la foto como avatar pequeño en la línea del título, sin protagonismo */
 .limpio{
-  .about-grid{gap:var(--s3)}
-  @media (min-width:720px){
-    .about-grid{grid-template-columns:150px minmax(0,64ch);gap:var(--s4);justify-content:start}
-    .about-photo{order:-1;width:150px;margin-top:var(--s1)}
+  .about-head{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s2)}
+  .about-head h2{margin:0}
+  .about-avatar{flex:none;width:72px;height:72px;object-fit:cover;object-position:50% 20%;border-radius:50%}
+  @media (max-width:719px){.about-avatar{width:56px;height:56px}}
+  /* imagen de ambiente a la derecha del texto: recorte limpio, sin fundidos; solo donde hay sitio */
+  .about-deco{display:none}
+  @media (min-width:980px){
+    .about-grid{grid-template-columns:minmax(0,64ch) minmax(0,1fr);gap:var(--s8);align-items:center}
+    .about-deco{display:block}
+    .about-deco::before{display:none}
+    .about-deco img{aspect-ratio:4/3;object-fit:cover;object-position:55% 50%;border-radius:var(--r-card);
+      filter:var(--deco-filtro,saturate(.6) contrast(.95));opacity:var(--deco-op,1)}
   }
-  @media (max-width:719px){.about-photo{order:-1;width:120px}}
-  .about-photo figcaption{font-size:.75rem}
 }
 
 /* Librería propia en vídeo: pestaña «librería» de la lámina del caso 03 */

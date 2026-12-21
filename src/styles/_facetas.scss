@@ -38,10 +38,9 @@
   /* trayectoria: el año lleva las facetas de esa etapa */
   .timeline .yr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;align-self:start}
 
-  /* competencias: el título del grupo con su punto y los chips con borde de la faceta */
+  /* competencias: el título del grupo lleva su punto; los chips, borde neutro */
   .stack-wrap h3[data-facet]{display:flex;align-items:center;gap:8px}
   .stack-wrap h3[data-facet]::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--f)}
-  .chips[data-facet] .chip,.chip[data-facet]{border-color:color-mix(in srgb,var(--f) 55%,var(--rule))}
   .chip[data-facet]{display:inline-flex;align-items:center;gap:6px}
   .chip[data-facet]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--f)}
 
