@@ -35,7 +35,14 @@
         <a class="btn btn-primary" routerLink="/" fragment="trabajo">Ver los casos</a>
         <a class="btn btn-ghost" href="/CV_Cristina_Martinez_Franganillo.pdf" download>Descargar el CV <span class="c-cv-meta">(PDF)</span></a>
       </div>
-      <p class="hero-meta">Trabajo en remoto desde Extremadura.</p>
+      <nav class="case-list" aria-label="Casos de estudio">
+        <ul>
+          <li><a routerLink="/" fragment="caso-storyin"><b>StoryIn</b><span>App que te entrevista para contar tu experiencia</span><em><span class="facets" aria-hidden="true"><i data-facet="design"></i><i data-facet="code"></i></span>Proyecto personal, 2026</em></a></li>
+          <li><a routerLink="/" fragment="caso-01"><b>Asistente de planificación</b><span>Peticiones en lenguaje natural sobre una agenda real</span><em><span class="facets" aria-hidden="true"><i data-facet="design"></i></span>Diseño UX/UI, 2026</em></a></li>
+          <li><a routerLink="/" fragment="caso-02"><b>Intranet de cobros</b><span>Pantallas con muchos datos, filtros y fichas</span><em><span class="facets" aria-hidden="true"><i data-facet="design"></i><i data-facet="code"></i></span>Diseño y frontend, desde 2023</em></a></li>
+          <li><a routerLink="/" fragment="caso-03"><b>Design system</b><span>Tokens y componentes para varias empresas</span><em><span class="facets" aria-hidden="true"><i data-facet="system"></i><i data-facet="code"></i></span>Creadora, desde 2023</em></a></li>
+        </ul>
+      </nav>
     </div>
 
     <figure class="compare-wrap">
@@ -54,16 +61,6 @@
   </div>
 </section>
 
-<nav class="case-list" aria-label="Casos de estudio">
-  <div class="wrap">
-    <ul>
-      <li><a routerLink="/" fragment="caso-storyin"><b>StoryIn</b><span>App que te entrevista para contar tu experiencia</span><em><span class="facets" aria-hidden="true"><i data-facet="design"></i><i data-facet="code"></i></span>Proyecto personal, 2026</em></a></li>
-      <li><a routerLink="/" fragment="caso-01"><b>Asistente de planificación</b><span>Peticiones en lenguaje natural sobre una agenda real</span><em><span class="facets" aria-hidden="true"><i data-facet="design"></i></span>Diseño UX/UI, 2026</em></a></li>
-      <li><a routerLink="/" fragment="caso-02"><b>Intranet de cobros</b><span>Pantallas con muchos datos, filtros y fichas</span><em><span class="facets" aria-hidden="true"><i data-facet="design"></i><i data-facet="code"></i></span>Diseño y frontend, desde 2023</em></a></li>
-      <li><a routerLink="/" fragment="caso-03"><b>Design system</b><span>Tokens y componentes para varias empresas</span><em><span class="facets" aria-hidden="true"><i data-facet="system"></i><i data-facet="code"></i></span>Creadora, desde 2023</em></a></li>
-    </ul>
-  </div>
-</nav>
 
 <section class="block" id="trabajo" aria-labelledby="trabajo-title">
   <div class="wrap">
@@ -334,7 +331,7 @@
           </div>
         <div class="plate-body">
           <div role="tabpanel" id="c3-pv" aria-labelledby="c3-v" tabindex="0">
-            <div class="ds-grid">
+            <div class="ds-grid" [style]="estiloDs()">
               <div class="swatches" role="img" aria-label="Tokens de color: primario, primario suave, texto, superficie y error.">
                 <div style="background:var(--ultra);color:var(--on-ultra)">primary</div>
                 <div style="background:var(--ultra-soft);color:var(--ultra)">primary-soft</div>
@@ -384,11 +381,13 @@
         <div class="decisions">
           <div class="dec-item"><h4>Tokens nombrados por su función</h4><p>Los tokens se llaman por lo que hacen, como <code>action-primary</code>, y no por su valor, como <code>blue-600</code>. Así los componentes no se tocan cuando cambia la marca.</p></div>
           <app-comparacion etiquetaMal="Por su valor" etiquetaBien="Por su función">
-            <pre mal class="comp-codigo"><code>.btn-primary &#123;
-  background: var(--blue-600);
+            <pre mal class="comp-codigo" tabindex="0" role="region" aria-label="Código: token nombrado por su valor"><code>.btn-primary &#123;
+  background:
+    var(--blue-600);
 &#125;</code></pre>
-            <pre bien class="comp-codigo"><code>.btn-primary &#123;
-  background: var(--action-primary);
+            <pre bien class="comp-codigo" tabindex="0" role="region" aria-label="Código: token nombrado por su función"><code>.btn-primary &#123;
+  background:
+    var(--action-primary);
 &#125;</code></pre>
           </app-comparacion>
           <div class="dec-item"><h4>Tres marcas, una librería</h4><p>Cada marca define sus valores y la librería es la misma para todas. La demo deja cambiar de marca, de tema y de densidad, y comprueba el contraste en vivo.</p></div>
@@ -492,7 +491,7 @@
         <div class="det-demo" aria-hidden="true">
           <div class="mini-sticky"><span class="fixed">Delegación</span><span class="sh"></span><span>Nº</span><span>€</span><span>%</span><span>Nº</span><span>€</span></div>
         </div>
-          <app-anotacion trazo="flecha-curva" [x]="74" [y]="18" [giro]="62" [ancho]="76" />
+          <app-anotacion trazo="flecha-curva" [x]="74" [y]="17" [giro]="62" [ancho]="76" />
           <app-marco tipo="editor" [titulo]="frag['sticky'].archivo + ' · ' + frag['sticky'].desde + '–' + frag['sticky'].hasta">
             <pre class="code" tabindex="0" role="region" [attr.aria-label]="'Código real de ' + frag['sticky'].ruta + ', líneas ' + frag['sticky'].desde + ' a ' + frag['sticky'].hasta" [style.counter-reset]="'ln ' + (frag['sticky'].desde - 1)"><code [innerHTML]="fragHtml['sticky']"></code></pre>
           </app-marco>
@@ -504,7 +503,7 @@
         <p>Si un formulario tiene errores, llevo el foco al primer campo inválido con un mensaje que explica cómo corregirlo.</p>
         <div class="det-pair">
         <div class="det-demo" aria-hidden="true"><span class="mini-err"><small>Tipo de actuación *</small><i></i><em>Elige el tipo de actuación para continuar.</em></span></div>
-          <app-anotacion trazo="flecha-curva" [x]="74" [y]="18" [giro]="62" [ancho]="76" />
+          <app-anotacion trazo="flecha-recta" [x]="86" [y]="28" [giro]="100" [ancho]="42" />
           <app-marco tipo="editor" [titulo]="frag['errores'].archivo + ' · ' + frag['errores'].desde + '–' + frag['errores'].hasta">
             <pre class="code" tabindex="0" role="region" [attr.aria-label]="'Código real de ' + frag['errores'].ruta + ', líneas ' + frag['errores'].desde + ' a ' + frag['errores'].hasta" [style.counter-reset]="'ln ' + (frag['errores'].desde - 1)"><code [innerHTML]="fragHtml['errores']"></code></pre>
           </app-marco>
@@ -516,7 +515,7 @@
         <p>Pestañas con flechas, modales que atrapan y devuelven el foco, tablas desplazables con teclado y atajos en el chat: todo se usa sin ratón.</p>
         <div class="det-pair">
         <div class="det-demo" aria-hidden="true"><span class="mini-kbd"><kbd>←</kbd><kbd>→</kbd><kbd>Esc</kbd><kbd>↑</kbd></span></div>
-          <app-anotacion trazo="flecha-curva" [x]="74" [y]="18" [giro]="62" [ancho]="76" />
+          <app-anotacion trazo="flecha-curva" [x]="10" [y]="12" [giro]="88" [ancho]="66" />
           <app-marco tipo="editor" [titulo]="frag['teclado'].archivo + ' · ' + frag['teclado'].desde + '–' + frag['teclado'].hasta">
             <pre class="code" tabindex="0" role="region" [attr.aria-label]="'Código real de ' + frag['teclado'].ruta + ', líneas ' + frag['teclado'].desde + ' a ' + frag['teclado'].hasta" [style.counter-reset]="'ln ' + (frag['teclado'].desde - 1)"><code [innerHTML]="fragHtml['teclado']"></code></pre>
           </app-marco>
@@ -528,7 +527,7 @@
         <p>La caja del chat se alarga mientras escribes hasta un tope y después desplaza; los selectores miden lo que su opción elegida. Sin huecos ni textos cortados.</p>
         <div class="det-pair">
         <div class="det-demo" aria-hidden="true"><span class="mini-grow"><span><span>Busca cita el martes</span><span>por la mañana en la sede Norte</span></span><b>Enviar</b></span></div>
-          <app-anotacion trazo="flecha-curva" [x]="74" [y]="18" [giro]="62" [ancho]="76" />
+          <app-anotacion trazo="flecha-recta" [x]="34" [y]="23" [giro]="64" [ancho]="44" />
           <app-marco tipo="editor" [titulo]="frag['crece'].archivo + ' · ' + frag['crece'].desde + '–' + frag['crece'].hasta">
             <pre class="code" tabindex="0" role="region" [attr.aria-label]="'Código real de ' + frag['crece'].ruta + ', líneas ' + frag['crece'].desde + ' a ' + frag['crece'].hasta" [style.counter-reset]="'ln ' + (frag['crece'].desde - 1)"><code [innerHTML]="fragHtml['crece']"></code></pre>
           </app-marco>

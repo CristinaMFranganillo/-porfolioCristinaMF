@@ -9,7 +9,7 @@ const FRAGMENTOS = [
   { id: 'sticky', archivo: 'src/app/shared/scroll-shadow.directive.ts', desde: 22, hasta: 28, empieza: "@HostListener('scroll')" },
   { id: 'errores', archivo: 'src/app/demos/web/web.component.ts', desde: 90, hasta: 98, empieza: 'siguiente(): void {' },
   { id: 'teclado', archivo: 'src/app/shared/tabs.directive.ts', desde: 26, hasta: 37, empieza: 'const next: Record<string, number> = {' },
-  { id: 'crece', archivo: 'src/app/demos/asistente/asistente.component.scss', desde: 50, hasta: 51, empieza: '/* La caja crece con el texto' },
+  { id: 'crece', archivo: 'src/app/demos/asistente/asistente.component.scss', desde: 50, hasta: 58, empieza: '/* La caja crece de 2 a 8 líneas' },
 ];
 
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

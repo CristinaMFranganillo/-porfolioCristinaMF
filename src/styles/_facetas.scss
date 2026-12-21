@@ -63,7 +63,9 @@
   .comp-opts b{color:var(--ink)}
   .comp-opts span{grid-column:1;color:var(--ink-soft)}
   .comp-opts em{grid-column:2;grid-row:1 / span 2;align-self:center;font-style:normal;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-  .comp-codigo{margin:0;padding:10px 12px;border-radius:8px;background:var(--code-bg);color:var(--code-fg);font:500 var(--fs-0)/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+  .comp-codigo{margin:0;padding:10px;border-radius:8px;background:var(--code-bg);color:var(--code-fg);font:500 .8125rem/1.6 var(--f-mono);white-space:pre;overflow-x:auto}
+  .comp-codigo code{background:none;color:inherit;padding:0;font:inherit}
+  .comp-codigo:focus-visible{outline-offset:2px}
   /* las anotaciones se colocan sobre su contenedor */
   .states{position:relative}
 }

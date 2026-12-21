@@ -1,5 +1,5 @@
 import { PrivacidadComponent } from '../../shared/ui/privacidad.component';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -38,6 +38,25 @@ export class HomeComponent {
 
   /** Tabla «valor → token» del caso del design system: los primeros tokens de la marca Atalaya en claro. */
   readonly tokensDs = semanticos(MARCAS[0], 'claro').slice(0, 5);
+
+  /**
+   * Lámina «fundamentos» del caso 03: pinta con los tokens reales de la marca Atalaya, en el tema activo,
+   * y no con los de este portfolio. Redefine las variables que usan las muestras y los componentes.
+   */
+  readonly estiloDs = computed(() => {
+    const t = Object.fromEntries(semanticos(MARCAS[0], this.theme.isDark() ? 'oscuro' : 'claro').map((s) => [s.token, s.valor]));
+    return {
+      '--ultra': t['color-action-primary'],
+      '--ultra-soft': t['color-action-subtle'],
+      '--on-ultra': t['color-on-action'],
+      '--ink': t['color-text'],
+      '--ink-soft': t['color-text-muted'],
+      '--paper': t['color-surface'],
+      '--rule': t['color-border'],
+      '--spec': t['color-danger'],
+      '--spec-soft': t['color-danger-subtle'],
+    };
+  });
 
   /** Posición del comparador Figma / código del hero, en %. */
   readonly pos = signal(50);

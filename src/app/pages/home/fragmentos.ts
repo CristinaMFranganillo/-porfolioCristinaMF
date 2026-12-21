@@ -26,7 +26,7 @@ export const FRAGMENTOS: Record<string, Fragmento> = {
     "archivo": "asistente.component.scss",
     "ruta": "src/app/demos/asistente/asistente.component.scss",
     "desde": 50,
-    "hasta": 51,
-    "html": "<span class=\"ln\"><span class=\"c\">/* La caja crece con el texto entre 2 y 8 líneas y después desplaza (12px = su padding vertical). Sin soporte, se queda en rows=\"2\". */</span></span><span class=\"ln\"><span class=\"k\">@supports</span> (<span class=\"a\">field-sizing</span>: content){.composer textarea{<span class=\"a\">field-sizing</span>:content;<span class=\"a\">min-block-size</span>:calc(<span class=\"s\">2lh</span> + <span class=\"s\">12px</span>);<span class=\"a\">max-block-size</span>:calc(<span class=\"s\">8lh</span> + <span class=\"s\">12px</span>)}}</span>"
+    "hasta": 58,
+    "html": "<span class=\"ln\"><span class=\"c\">/* La caja crece de 2 a 8 líneas y después desplaza. */</span></span><span class=\"ln\"><span class=\"c\">/* 12px = su padding vertical. Sin soporte, usa rows=\"2\". */</span></span><span class=\"ln\"><span class=\"k\">@supports</span> (<span class=\"a\">field-sizing</span>: content) {</span><span class=\"ln\">  .composer textarea {</span><span class=\"ln\">    <span class=\"a\">field-sizing</span>: content;</span><span class=\"ln\">    <span class=\"a\">min-block-size</span>: calc(<span class=\"s\">2lh</span> + <span class=\"s\">12px</span>);</span><span class=\"ln\">    <span class=\"a\">max-block-size</span>: calc(<span class=\"s\">8lh</span> + <span class=\"s\">12px</span>);</span><span class=\"ln\">  }</span><span class=\"ln\">}</span>"
   }
 };
