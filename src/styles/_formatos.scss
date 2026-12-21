@@ -82,31 +82,15 @@
   .about-photo figcaption{font-size:.75rem}
 }
 
-/* Librería propia: el mismo panel con dos marcas y en modo noche */
+/* Librería propia en vídeo: pestaña «librería» de la lámina del caso 03 */
 .limpio{
-  .mosaico{margin:0 0 var(--s8);display:grid;gap:var(--s2)}
-  .mosaico-temas{display:grid;gap:var(--s2);padding:var(--s2);grid-template-columns:minmax(0,1fr)}
-  @media (min-width:720px){.mosaico-temas{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .mosaico .tema{display:grid;gap:8px;margin:0;min-width:0}
-  .mosaico .tema img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
-  .mosaico .tema span{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-0);font-weight:600;color:var(--ink-soft)}
+  .mosaico{margin:0;display:grid;gap:var(--s2)}
   .mosaico figcaption{max-width:72ch;color:var(--ink-soft)}
   .mosaico figcaption b{color:var(--ink)}
-  .mosaico-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--subtle)}
+  .mosaico-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--subtle);border-radius:6px}
   .mosaico-video video:focus-visible{outline-offset:-3px}
   .mosaico-video .video-desc{max-width:72ch;color:var(--ink-soft)}
   .mosaico-video .video-desc summary{cursor:pointer;font-weight:600;color:var(--ink);width:fit-content}
   .mosaico-video .video-desc p{margin:var(--s1) 0 0}
 }
 
-/* «Por qué empiezo por un design system»: principios numerados con su faceta y la librería propia como prueba */
-.limpio{
-  .ds-porque{border-top:1px solid var(--rule)}
-  .principios{list-style:none;margin:0 0 var(--s6);padding:0;display:grid;gap:var(--s4) var(--s5);counter-reset:pr;grid-template-columns:minmax(0,1fr)}
-  @media (min-width:720px){.principios{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (min-width:1100px){.principios{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .principios li{counter-increment:pr;display:grid;gap:6px;align-content:start;padding-top:var(--s2);border-top:2px solid var(--f)}
-  .principios li::before{content:counter(pr,decimal-leading-zero);font:700 var(--fs-0)/1 var(--f-sans);color:var(--f);letter-spacing:.04em}
-  .principios h3{font-size:var(--fs-2);letter-spacing:-.01em}
-  .principios p{color:var(--ink-soft)}
-}

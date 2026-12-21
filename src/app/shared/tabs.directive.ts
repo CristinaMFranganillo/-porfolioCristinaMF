@@ -43,7 +43,11 @@ export class TabsDirective {
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
       const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
-      if (panel) panel.hidden = !on;
+      if (panel) {
+        panel.hidden = !on;
+        // un vídeo que se oculta no sigue sonando
+        if (!on) panel.querySelectorAll('video').forEach((v) => v.pause());
+      }
     }
   }
 }

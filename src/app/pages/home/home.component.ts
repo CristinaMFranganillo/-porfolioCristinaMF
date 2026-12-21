@@ -36,8 +36,8 @@ export class HomeComponent {
     Object.entries(FRAGMENTOS).map(([k, v]) => [k, this.sanitizer.bypassSecurityTrustHtml(v.html)]),
   );
 
-  /** Tabla «valor → token» del caso del design system: los primeros tokens de la marca Atalaya en claro. */
-  readonly tokensDs = semanticos(MARCAS[0], 'claro').slice(0, 5);
+  /** Tabla «valor → token» del caso del design system: los primeros tokens de la marca Atalaya, en el tema activo. */
+  readonly tokensDs = computed(() => semanticos(MARCAS[0], this.theme.isDark() ? 'oscuro' : 'claro').slice(0, 5));
 
   /**
    * Lámina «fundamentos» del caso 03: pinta con los tokens reales de la marca Atalaya, en el tema activo,

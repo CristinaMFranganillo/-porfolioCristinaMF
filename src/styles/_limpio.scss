@@ -300,10 +300,6 @@
   .como-head .sec-head{margin-bottom:0}
   @media (min-width:980px){.como-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8)}}
   /* banda a todo el ancho entre «Detalles» y «Sobre mí» */
-  .photo-band{margin:0;gap:12px;padding-bottom:var(--s2)}
-  .photo-band figcaption{text-align:left;width:100%}
-  .photo-band img{border-radius:0;max-height:78vh;object-fit:cover}
-  .photo-band::before{border-radius:0;max-height:78vh}
   .about-photo{width:180px}
   @media (min-width:720px){.about-photo{width:280px;margin-top:var(--s2)}}
   .about-sub{font-size:var(--fs-3);margin:var(--s10) 0 var(--s2)}
